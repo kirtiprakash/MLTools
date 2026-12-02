@@ -1,1 +1,23 @@
 *{box-sizing:border-box}body{margin:0;background:#f5f2e9;color:#0b1b3c;font:17px/1.6 system-ui,sans-serif}header{background:#0b1b3c;color:white;padding:65px max(6vw,20px)}h1{font-size:clamp(40px,7vw,78px);line-height:1;margin:15px 0}main{max-width:1100px;margin:auto;padding:40px 20px}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:18px}article{background:white;border:1px solid #dce2ea;border-radius:15px;padding:24px}small{color:#a12b35;font-weight:bold;letter-spacing:1px}a{color:#075e78;font-weight:700}header a{color:white}h2{font-size:23px;line-height:1.3}footer{padding:30px;text-align:center;color:#53647a} .ready{background:#e3f1ed;border-color:#a7d0c3}
+
+/* Shared ARU × CJLU theme, adapted from docs/assets/css/site.css. Lab-specific layout and plot colours remain local. */
+:root{--navy:#071a3d;--navy-2:#102a56;--red:#d71920;--gold:#c7a64b;--cream:#f7f2e8;--paper:#fffdf8;--sky:#dce8f3;--pink:#f5dfe2;--ink:#17243b;--muted:#5b6678;--line:#d9dde4;--border:#d9dde4;--shadow:0 18px 48px rgba(7,26,61,.12);--radius:22px}
+html{scroll-behavior:smooth}body{background:var(--paper);color:var(--ink);font-family:Arial,Helvetica,sans-serif;line-height:1.55}
+body>header,body>header.hero{background:linear-gradient(122deg,var(--navy),#102c5f 70%,#25142c);color:#fff;border-top:5px solid var(--red);padding:clamp(32px,5vw,74px) max(20px,calc((100% - 1180px)/2));min-height:0}
+body>header h1,body>header.hero h1{color:white;font-size:clamp(2.6rem,5.8vw,5rem);line-height:.98;letter-spacing:-.05em;margin:18px 0}
+body>header p,body>header .lead{color:#d8e1ed}body>header small,body>header .eyebrow,body>header .mini-heading{color:var(--gold)!important;letter-spacing:.16em;text-transform:uppercase;font-weight:800}
+body>header a.brand,body>header a.back,body>header>a{color:#e7edf6}body>header .hero-aside,body>header .hero-art{border:1px solid #ffffff33;border-left:5px solid var(--gold);border-radius:0 16px 16px 0;background:#ffffff12}
+body>header .actions a,body>header .hero-cta a{border-radius:999px}body>header .actions a:not(.secondary),body>header .hero-cta a:not(.secondary){background:white;color:var(--navy)}
+main{max-width:1180px;margin:auto;padding:32px 20px 48px}main h2,main h3{color:var(--navy)}main h2{letter-spacing:-.035em;line-height:1.16}
+main>section,#labs>section{background:white;border:1px solid var(--line);border-top:4px solid var(--red);border-radius:var(--radius);box-shadow:0 12px 34px rgba(7,26,61,.07);padding:clamp(20px,3vw,34px);margin:24px 0}
+main>.grid{gap:24px;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr))}
+main>.grid>article{background:white;border:1px solid var(--line);border-top:6px solid var(--gold)!important;border-radius:20px;box-shadow:0 12px 34px rgba(7,26,61,.09);padding:26px}
+main>.grid>article.ready{border-top-color:var(--red)!important}main>.grid>article:not(.ready){background:var(--cream);box-shadow:none}main>.grid>article p{color:var(--muted)}
+main .tag,main .step-num,main>.grid small{color:var(--red);font-family:Arial,Helvetica,sans-serif;font-weight:800;letter-spacing:.12em;background:transparent}
+main a{color:#b7151c;text-underline-offset:3px}body>nav,main>nav{background:var(--cream);border:1px solid var(--line);padding:12px;gap:8px}body>nav a,main>nav a{color:var(--navy);background:transparent;border:0;border-radius:9px;text-decoration:none}body>nav a:hover,main>nav a:hover{background:var(--sky)}
+main .callout,main .worked,main .eq{background:var(--sky);border-left:4px solid var(--navy-2);border-radius:0 12px 12px 0}main .note,main .try{background:var(--cream);border-left:4px solid var(--gold)}
+main .control-panel,main .step,main .lesson-grid article{background:var(--cream);border-color:var(--line);border-radius:14px}
+main button{border-radius:999px;font-family:inherit}main button.primary,main button.complete,body.ml-intelligence main button{background:var(--navy);color:white;border-color:var(--navy)}main button.primary:hover,main button.complete:hover,body.ml-intelligence main button:hover{background:var(--navy-2);color:white}
+main input[type=range],main input[type=checkbox]{accent-color:var(--navy-2)}main :is(a,button,input,select,summary):focus-visible{outline:3px solid var(--gold);outline-offset:3px}
+main output{background:var(--sky);border-radius:12px;color:var(--ink)}body>footer{background:#041127;color:#d6dfeb;padding:36px 20px;text-align:center}body>footer a{color:#d6dfeb}body>footer small{color:#a9b7c9}
+@media(max-width:760px){body>header,body>header.hero{padding:38px 20px}main{padding:20px 14px 36px}main>section,#labs>section{border-radius:16px}}
