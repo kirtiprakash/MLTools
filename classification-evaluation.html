@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Classification Evaluation · Week 07 | MLTools</title>
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="classification-evaluation.css">
+  <script defer src="classification-evaluation.js"></script>
+</head>
+<body class="evaluation">
+<a class="skip" href="#lab-content">Skip to activity</a>
+<header class="mast">
+  <div class="shell">
+    <div class="mastline"><a href="index.html" class="brand"><i aria-hidden="true"><b></b><b></b><b></b></i> MLTools</a><span>Advanced Machine Learning</span></div>
+    <div class="hero-layout">
+      <div><div class="week">Week 07 / Interactive lab</div><h1>Classification evaluation</h1>
+      <p>A spam filter gets 99% right. Did it catch any spam? Follow the emails and find out.</p></div>
+      <figure class="inbox-map"><figcaption><strong>Your sample inbox</strong> <span>1,000 emails</span></figcaption>
+        <canvas id="inbox-map" width="500" height="140" aria-hidden="true"></canvas>
+        <div class="map-key"><span><i class="dot hot"></i><b id="spam-count">10</b> spam</span><span><i class="dot cool"></i><b id="genuine-count">990</b> genuine</span></div>
+      </figure>
+    </div>
+  </div>
+</header>
+<nav class="activity-nav" aria-label="Lab activities"><div class="shell"><a href="#inbox">Inbox lab</a><a href="#curves">Threshold curves</a><a href="#models">Compare models</a><a href="#multiclass">Multiple classes</a><a href="#practice">Quick check</a></div></nav>
+<main id="lab-content" class="shell" tabindex="-1">
+<noscript>Enable JavaScript to move the threshold and calculate the results.</noscript>
+<section id="inbox" class="activity">
+  <div class="section-head"><div><h2 tabindex="-1">Inside the spam filter</h2><p>Move the cutoff in this simulated inbox, then select a count or metric to see which emails it includes.</p></div>
+  <button type="button" class="quiet" id="reset-inbox">Reset example</button></div>
+  <div class="workspace">
+    <div class="card settings"><h3>Filter settings</h3>
+      <div class="range-head"><label for="cutoff">Spam score cutoff</label><span class="readout" id="cutoff-value">50</span></div>
+      <input id="cutoff" type="range" min="0" max="100" value="50">
+      <div class="range-ends"><span>0 · Flag all</span><span>100 · Flag none</span></div>
+      <p class="control-hint">Flag an email when its score reaches the cutoff. Higher scores mean more suspicious.</p>
+      <label for="share">Spam in this inbox</label>
+      <select id="share"><option value="1">0.1% · 1 in 1,000</option><option selected value="10">1% · 10 in 1,000</option><option value="100">10% · 100 in 1,000</option><option value="500">50% · 500 in 1,000</option></select>
+      <div class="baseline"><button type="button" id="baseline">Try “let everything through” →</button><p>See how an always-genuine prediction scores.</p></div>
+    </div>
+    <div class="card matrix-card"><h3>Confusion matrix</h3>
+      <p class="subtle">Rows show reality. Columns show the filter’s decision.</p>
+      <table class="matrix" aria-label="Email confusion matrix"><thead><tr><th scope="col">Actual ↓</th><th scope="col">Sent to inbox</th><th scope="col">Flagged</th></tr></thead><tbody>
+        <tr><th scope="row">Genuine</th><td><button type="button" class="cell good" data-cell="tn"><strong></strong><span>TN · Delivered</span></button></td><td><button type="button" class="cell bad" data-cell="fp"><strong></strong><span>FP · False alarm</span></button></td></tr>
+        <tr><th scope="row">Spam</th><td><button type="button" class="cell bad" data-cell="fn"><strong></strong><span>FN · Missed</span></button></td><td><button type="button" class="cell good" data-cell="tp"><strong></strong><span>TP · Caught</span></button></td></tr>
+      </tbody></table>
+      <p id="matrix-reading" class="reading" aria-live="polite"></p>
+    </div>
+  </div>
+  <div class="metrics-block"><h3>How did the filter do?</h3><div id="metric-choices" class="metric-choices" role="group" aria-label="Choose a metric"></div>
+    <div class="metric-detail" aria-live="polite"><div><strong id="metric-question"></strong><p id="metric-why"></p></div><div class="equation" id="metric-math"></div></div>
+  </div>
+  <a class="next" href="#curves">Follow the cutoff onto a curve →</a>
+</section>
+<section id="curves" class="activity" hidden>
+  <div class="section-head"><div><h2 tabindex="-1">One filter, many cutoffs</h2><p>Each point represents a different cutoff on the same scored inbox. Move the slider and follow the dot.</p></div></div>
+  <div class="workspace chart-layout">
+    <div class="card settings"><h3>Explore a curve</h3>
+      <label for="curve-type">Chart</label><select id="curve-type"><option value="roc">ROC · catches and false alarms</option><option value="pr">Precision–recall · quality of flags</option><option value="det">DET · misses and false alarms</option></select>
+      <div class="range-head"><label for="curve-cutoff">Spam score cutoff</label><span class="readout" id="curve-cutoff-value">50</span></div><input id="curve-cutoff" type="range" min="0" max="100" value="50">
+      <div class="range-ends"><span>0 · Flag all</span><span>100 · Flag none</span></div>
+      <p id="curve-guide" class="control-hint"></p>
+      <div class="curve-stat"><span id="curve-stat-name"></span><strong id="curve-stat-value"></strong><p id="curve-stat-why"></p></div>
+      <a class="inline-link" href="#inbox">Change the inbox mix ↗</a>
+    </div>
+    <div class="card chart-card"><h3 id="curve-title"></h3><div class="plot-wrap"><svg id="curve-chart" viewBox="0 0 520 340" role="img" aria-labelledby="chart-desc"><title id="chart-desc">Threshold curve for the current inbox</title><g id="chart-ink"></g></svg></div>
+      <div class="chart-key"><span><i class="line-key"></i>All cutoffs</span><span><i class="dot active"></i>Selected cutoff</span><span id="reference-key"></span></div>
+      <p class="reading" id="curve-reading" aria-live="polite"></p>
+    </div>
+  </div>
+  <a class="next" href="#models">Compare the lecture models →</a>
+</section>
+<section id="models" class="activity" hidden>
+  <div class="section-head"><div><h2 tabindex="-1">Which model finds the rare cases?</h2><p>All five classifiers faced the same 450 test cases in the lecture example. Only 43 were positive. Select a model to inspect its decisions.</p></div></div>
+  <div class="card report-card"><div class="report-controls"><label for="model">Classifier</label><select id="model"></select></div>
+    <div class="decision-counts" id="model-counts"></div><p class="reading" id="model-reading" aria-live="polite"></p></div>
+  <div class="card table-card"><h3>Same test set, different mistakes</h3><div class="table-scroll" tabindex="0" role="region" aria-label="Model comparison table"><table class="data-table"><thead><tr><th scope="col">Classifier</th><th scope="col">Accuracy</th><th scope="col">Precision</th><th scope="col">Recall</th><th scope="col">F1</th></tr></thead><tbody id="model-rows"></tbody></table></div>
+  <p class="subtle">The majority dummy always chooses negative. The stratified dummy guesses using the training class proportions. A dash means the model made no positive predictions, so precision has no denominator.</p></div>
+  <a class="next" href="#multiclass">Try three classes →</a>
+</section>
+<section id="multiclass" class="activity" hidden>
+  <div class="section-head"><div><h2 tabindex="-1">What changes with three classes?</h2><p>In this worked example, an audio classifier labels each of 100 short recordings as an alarm, a dog bark or background sound. Pick one sound to count hits, misses and false alarms.</p></div></div>
+  <div class="workspace"><div class="card settings"><h3>Focus on one class</h3><label for="sound">Sound of interest</label><select id="sound"><option value="0">Alarm</option><option value="1">Dog bark</option><option value="2">Background</option></select>
+  <p class="control-hint">Read across the selected row to find missed sounds. Read down its column to find false alarms.</p><div class="curve-stat"><span id="sound-label"></span><strong id="sound-scores"></strong><p id="sound-reading" aria-live="polite"></p></div></div>
+  <div class="card table-card"><h3>Audio confusion matrix</h3><p class="subtle">Rows are actual sounds. Columns are predictions.</p><div id="sound-matrix"></div><div class="chart-key"><span><i class="dot hit"></i>Hit</span><span><i class="dot miss"></i>Miss</span><span><i class="dot alarm"></i>False alarm</span></div></div></div>
+  <details class="more"><summary>How does one score describe all three classes?</summary><p id="averages"></p></details>
+  <a class="next" href="#practice">Check your understanding →</a>
+</section>
+<section id="practice" class="activity" hidden>
+  <div class="section-head"><div><h2 tabindex="-1">Check your understanding</h2><p>Work through five short decisions. Choose an answer to see the reasoning.</p></div></div>
+  <div class="card quiz-card"><div class="quiz-top"><span id="quiz-progress"></span><button type="button" id="restart-quiz" class="quiet">Start again</button></div>
+    <h3 id="quiz-question" tabindex="-1"></h3><div class="quiz-options" id="quiz-choices"></div><p id="quiz-feedback" class="reading" aria-live="polite"></p>
+    <button type="button" class="primary" id="next-question" disabled>Next question →</button>
+  </div>
+</section>
+</main>
+<footer><a href="index.html">MLTools home</a><span> / </span><a href="logistic-regression.html">Week 06 · Logistic regression</a><p>Week 07 · Based on the Classification Error Metrics lecture by Dr Lakshmi Babu Saheer.</p></footer>
+</body></html>
