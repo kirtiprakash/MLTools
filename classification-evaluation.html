@@ -5,8 +5,8 @@
   <meta name="viewport" content="width=device-width,initial-scale=1">
   <title>Classification Evaluation · Week 07 | MLTools</title>
   <link rel="stylesheet" href="style.css">
-  <link rel="stylesheet" href="classification-evaluation.css">
-  <script defer src="classification-evaluation.js"></script>
+  <link rel="stylesheet" href="classification-evaluation.css?v=2">
+  <script defer src="classification-evaluation.js?v=2"></script>
 </head>
 <body class="evaluation">
 <a class="skip" href="#lab-content">Skip to activity</a>
@@ -15,15 +15,21 @@
     <div class="mastline"><a href="index.html" class="brand"><i aria-hidden="true"><b></b><b></b><b></b></i> MLTools</a><span>Advanced Machine Learning</span></div>
     <div class="hero-layout">
       <div><div class="week">Week 07 / Interactive lab</div><h1>Classification evaluation</h1>
-      <p>A spam filter gets 99% right. Did it catch any spam? Follow the emails and find out.</p></div>
-      <figure class="inbox-map"><figcaption><strong>Your sample inbox</strong> <span>1,000 emails</span></figcaption>
+      <p class="large-inbox-only">A spam filter gets 99% right. Did it catch any spam? Follow the emails and find out.</p>
+      <p class="sim-only">Can you catch every spam email without losing a genuine message? Try it with nine emails.</p></div>
+      <figure class="inbox-map large-inbox-only"><figcaption><strong>Your sample inbox</strong> <span>1,000 emails</span></figcaption>
         <canvas id="inbox-map" width="500" height="140" aria-hidden="true"></canvas>
         <div class="map-key"><span><i class="dot hot"></i><b id="spam-count">10</b> spam</span><span><i class="dot cool"></i><b id="genuine-count">990</b> genuine</span></div>
+      </figure>
+      <figure class="inbox-map sim-only">
+        <figcaption><strong>Simulator inbox</strong><span>9 emails</span></figcaption>
+        <div id="sim-mail" aria-hidden="true"></div>
+        <div class="map-key"><span><i class="dot hot"></i>5 spam</span><span><i class="dot cool"></i>4 genuine</span></div>
       </figure>
     </div>
   </div>
 </header>
-<nav class="activity-nav" aria-label="Lab activities"><div class="shell"><a href="#inbox">Inbox lab</a><a href="#curves">Threshold curves</a><a href="#models">Compare models</a><a href="#multiclass">Multiple classes</a><a href="#practice">Quick check</a></div></nav>
+<nav class="activity-nav" aria-label="Lab activities"><div class="shell"><a href="#inbox">Inbox lab</a><a href="#threshold-simulator">Threshold simulator</a><a href="#curves">Threshold curves</a><a href="#models">Compare models</a><a href="#multiclass">Multiple classes</a><a href="#practice">Quick check</a></div></nav>
 <main id="lab-content" class="shell" tabindex="-1">
 <noscript>Enable JavaScript to move the threshold and calculate the results.</noscript>
 <section id="inbox" class="activity">
@@ -51,7 +57,67 @@
   <div class="metrics-block"><h3>How did the filter do?</h3><div id="metric-choices" class="metric-choices" role="group" aria-label="Choose a metric"></div>
     <div class="metric-detail" aria-live="polite"><div><strong id="metric-question"></strong><p id="metric-why"></p></div><div class="equation" id="metric-math"></div></div>
   </div>
-  <a class="next" href="#curves">Follow the cutoff onto a curve →</a>
+  <a class="next" href="#threshold-simulator">Try the threshold simulator →</a>
+</section>
+<section id="threshold-simulator" class="activity" hidden>
+  <div class="section-head">
+    <div><h2 tabindex="-1">Threshold simulator</h2>
+      <p>Move the cutoff to see which of these nine emails change folders. The filter flags every score at or above the cutoff.</p>
+    </div>
+    <button type="button" class="quiet" id="sim-print">Print example</button>
+  </div>
+  <div class="sim-controls card">
+    <div class="sim-slider">
+      <div class="range-head"><label for="sim-cutoff">Spam score cutoff</label><output class="readout" for="sim-cutoff" id="sim-value">0.50</output></div>
+      <input type="range" id="sim-cutoff" min="0" max="100" step="1" value="50" aria-describedby="sim-scale">
+      <div class="range-ends" id="sim-scale"><span>0.00 · Flag all</span><span>1.00 · Flag none</span></div>
+    </div>
+    <div class="sim-presets" role="group" aria-label="Try a threshold">
+      <button type="button" data-sim="80">Strict <b>0.80</b></button>
+      <button type="button" data-sim="50">Middle <b>0.50</b></button>
+      <button type="button" data-sim="25">Lenient <b>0.25</b></button>
+    </div>
+  </div>
+  <div class="sim-grid">
+    <div class="card">
+      <h3>Where do the emails go?</h3>
+      <p class="subtle">Each dot is one email. The dashed line marks the cutoff.</p>
+      <svg viewBox="0 0 500 185" id="sim-scores" role="img" aria-labelledby="sim-score-desc"><title id="sim-score-desc">Email scores</title><g id="sim-score-ink"></g></svg>
+      <div class="chart-key"><span><i class="dot hit"></i>Correct decision</span><span><i class="dot miss"></i>Wrong folder</span></div>
+      <h3 class="sim-matrix-heading">Confusion matrix</h3>
+      <table class="matrix sim-matrix" aria-label="Nine-email confusion matrix">
+        <thead><tr><th scope="col">Actual ↓</th><th scope="col">Sent to inbox</th><th scope="col">Flagged</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">Genuine</th><td class="good"><b id="sim-tn"></b> TN · Delivered</td><td class="bad"><b id="sim-fp"></b> FP · False alarm</td></tr>
+          <tr><th scope="row">Spam</th><td class="bad"><b id="sim-fn"></b> FN · Missed</td><td class="good"><b id="sim-tp"></b> TP · Caught</td></tr>
+        </tbody>
+      </table>
+      <p class="reading" id="sim-decisions" aria-live="polite"></p>
+    </div>
+    <div class="card">
+      <h3>One cutoff, one ROC point</h3>
+      <p class="subtle">Lower the cutoff. Each extra catch moves the dot up, and each false alarm moves it right.</p>
+      <svg viewBox="0 0 520 340" role="img" aria-labelledby="sim-roc-desc"><title id="sim-roc-desc">Receiver operating characteristic (ROC)</title><g id="sim-roc-ink"></g></svg>
+      <div class="chart-key"><span><i class="line-key"></i>All cutoffs</span><span><i class="dot active"></i>Selected cutoff</span><span>Dashed line · chance</span></div>
+      <dl class="sim-rates">
+        <div><dt>False positive rate</dt><dd id="sim-fpr"></dd></div>
+        <div><dt>Recall (true positive rate)</dt><dd id="sim-tpr"></dd></div>
+        <div><dt>Precision</dt><dd id="sim-precision"></dd></div>
+        <div><dt>Accuracy</dt><dd id="sim-accuracy"></dd></div>
+      </dl>
+    </div>
+  </div>
+  <div class="card sim-auc">
+    <div><h3>Why does AUC stay at <span id="sim-area"></span>?</h3>
+      <p>The receiver operating characteristic (ROC) curve shows all possible cutoffs. The shaded area under the curve (AUC) measures how well the scores separate spam from genuine email. Moving the cutoff changes the decisions, but the order of the scores stays the same.</p>
+      <p id="sim-wins"></p>
+      <p class="reading">Try 0.80, then 0.25. How many extra spam emails did you catch? How many genuine emails did you flag along the way?</p>
+    </div>
+    <div><table id="sim-pairs"><caption>Does the spam score beat the genuine score?</caption></table>
+      <p class="sim-pair-key">Rows show spam scores. Columns show genuine scores. A tick means spam scored higher.</p>
+    </div>
+  </div>
+  <a class="next" href="#curves">Explore threshold curves for 1,000 emails →</a>
 </section>
 <section id="curves" class="activity" hidden>
   <div class="section-head"><div><h2 tabindex="-1">One filter, many cutoffs</h2><p>Each point represents a different cutoff on the same scored inbox. Move the slider and follow the dot.</p></div></div>

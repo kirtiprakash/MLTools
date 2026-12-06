@@ -163,7 +163,7 @@
     det:{title:"Detection error trade-off (DET)", x:"False alarm rate", y:"Miss rate", guide:"Lower values on both axes mean fewer mistakes. The scale spreads out small error rates. Values below 0.1% or above 99.9% sit on the chart edges.", ref:"Dashed line · equal error rates"}
   };
   const f = n => Number(n.toFixed(2));
-  function drawCurve(kind, points, selected, base) {
+  function drawCurve(kind, points, selected, base, target = "chart-ink") {
     const det = kind === "det", cfg = curveConfig[kind];
     const scale = det ? detScale : n => n;
     const x = n => f(78 + 414*scale(n)), y = n => f(276 - 251*scale(n));
@@ -177,10 +177,14 @@
     const ref = kind === "pr" ? 'M78 '+y(base)+'H492' : 'M78 276L492 25';
     art += '<path d="'+ref+'" stroke="#7e8d88" stroke-width="2" stroke-dasharray="5 4" fill="none"/>';
     const path = points.map(([a,b],i)=>(i ? 'L' : 'M')+x(a)+' '+y(b)).join(' ');
+    if (target === "sim-roc-ink") {
+      art += '<path d="'+path+' L492 276 Z" fill="#91cfbe" opacity=".32"/>';
+      art += '<path d="M78 '+y(selected[1])+'H'+x(selected[0])+'V276" fill="none" stroke="#b34d21" stroke-width="1.8" stroke-dasharray="4 4"/>';
+    }
     art += '<path d="'+path+'" stroke="#08695d" stroke-width="3.3" stroke-linejoin="round" fill="none"/>';
     if (selected[1] !== null) art += '<circle cx="'+x(selected[0])+'" cy="'+y(selected[1])+'" r="6.5" fill="#ff956c" stroke="#563322" stroke-width="2"/>';
     art += '<g fill="#233e38" font-size="14" font-weight="bold"><text x="285" y="327" text-anchor="middle">'+cfg.x+'</text><text transform="translate(18 151) rotate(-90)" text-anchor="middle">'+cfg.y+'</text></g></g>';
-    $("chart-ink").innerHTML = art;
+    $(target).innerHTML = art;
   }
   function renderCurve() {
     const kind = $("curve-type").value, cfg = curveConfig[kind];
@@ -209,6 +213,93 @@
     $("chart-desc").textContent = cfg.title + ". " + read;
   }
   $("curve-type").addEventListener("change", renderCurve);
+
+  // Use integer hundredths so a score equal to the cutoff is always flagged.
+  // This small example is independent of the prevalence and threshold in the large lab.
+  function initSimulator() {
+    const spam = [90,83,72,55,29], genuine = [10,40,60,78];
+    const decimal = score => (score / 100).toFixed(2);
+    const count = t => {
+      const tp = spam.filter(s => s >= t).length, fp = genuine.filter(s => s >= t).length;
+      return {tp, fp, fn:spam.length-tp, tn:genuine.length-fp};
+    };
+    const point = c => [c.fp/genuine.length, c.tp/spam.length];
+    const scores = [...spam, ...genuine].sort((a,b) => b-a);
+    const points = [100, ...new Set(scores)].map(t => point(count(t)));
+    const slider = $("sim-cutoff"), presets = all("[data-sim]");
+    const area = rocArea(points).toFixed(2);
+    $("sim-area").textContent = area;
+    $("sim-mail").innerHTML = scores.map(s =>
+      '<svg viewBox="0 0 30 23"><rect x="1" y="2" width="28" height="20" rx="3" fill="'+
+      (spam.includes(s) ? '#ffad83' : '#76aaa9')+'"/><path d="M2 4L15 14L28 4" fill="none" stroke="#143540" stroke-width="2"/></svg>'
+    ).join("");
+
+    // Show how the same area can be obtained by comparing each spam/genuine pair.
+    let wins = 0;
+    const rows = spam.map(s => {
+      const pairs = genuine.map(g => {
+        const win = s > g;
+        if (win) wins++;
+        return win ? '<td class="good" aria-label="Higher">✓</td>' : '<td aria-label="Lower">–</td>';
+      }).join("");
+      return '<tr><th scope="row">'+decimal(s)+'</th>'+pairs+'</tr>';
+    });
+    $("sim-pairs").insertAdjacentHTML("beforeend",
+      '<thead><tr><th scope="col">Spam ↓</th>'+genuine.map(s => '<th scope="col">'+decimal(s)+'</th>').join("")+
+      '</tr></thead><tbody>'+rows.join("")+'</tbody>');
+    $("sim-wins").textContent = "Compare each spam email with each genuine one. Spam scores higher in "+wins+
+      " of "+spam.length*genuine.length+" pairs, giving an AUC of "+area+". A random ranking averages 0.50.";
+
+    function drawScores(t) {
+      const x = score => 82 + 3.94*score, line = x(t);
+      let art = '<g font-family="Arial,sans-serif" font-size="14" text-anchor="middle" fill="#344f49">'+
+        '<rect x="82" y="24" width="394" height="124" fill="#f2f5f5"/>'+
+        '<rect x="'+line+'" y="24" width="'+(476-line)+'" height="124" fill="#e1f1ea"/>'+
+        '<path d="M82 86H476" stroke="white" stroke-width="4"/>'+
+        '<path d="M'+line+' 22V151" stroke="#a54722" stroke-width="2.5" stroke-dasharray="5 4"/>'+
+        '<text x="'+line+'" y="16" font-weight="bold" fill="#8b3f24">'+decimal(t)+'</text>';
+      const descriptions = [];
+      for (const [name,group,y,positive] of [["Spam",spam,50,true],["Genuine",genuine,112,false]]) {
+        art += '<text x="0" y="'+(y+5)+'" text-anchor="start" font-weight="bold">'+name+'</text>';
+        for (const s of group) {
+          const flagged = s >= t, correct = positive === flagged;
+          const key = (correct ? "t" : "f") + (flagged ? "p" : "n");
+          descriptions.push(name+" "+decimal(s)+", "+cellNames[key]);
+          art += '<circle cx="'+x(s)+'" cy="'+y+'" r="12.7" stroke="white" stroke-width="1.5" fill="'+(correct ? '#157368' : '#ac4827')+'"/>'+
+            '<text x="'+x(s)+'" y="'+(y+4)+'" fill="white" font-weight="bold" font-size="11">'+key.toUpperCase()+'</text>'+
+            '<text x="'+x(s)+'" y="'+(y+28)+'" stroke="white" stroke-width="3" paint-order="stroke" font-size="12.5">'+decimal(s)+'</text>';
+        }
+      }
+      $("sim-score-ink").innerHTML = art+'<text x="82" y="174" text-anchor="start">0.00 · Lower score</text>'+
+        '<text x="476" y="174" text-anchor="end">Higher score · 1.00</text></g>';
+      $("sim-score-desc").textContent = "Threshold "+decimal(t)+". "+descriptions.join(". ");
+    }
+
+    function update() {
+      const t = Number(slider.value), c = count(t), current = point(c);
+      $("sim-value").textContent = decimal(t);
+      slider.setAttribute("aria-valuetext", decimal(t));
+      presets.forEach(b => b.setAttribute("aria-pressed", Number(b.dataset.sim) === t));
+      for (const key of Object.keys(c)) $("sim-"+key).textContent = c[key];
+      const rate = (n,d) => d ? n+" / "+d+" = "+pct(n/d) : "Undefined (no flags)";
+      $("sim-fpr").textContent = rate(c.fp,genuine.length);
+      $("sim-tpr").textContent = rate(c.tp,spam.length);
+      $("sim-precision").textContent = rate(c.tp,c.tp+c.fp);
+      $("sim-accuracy").textContent = rate(c.tp+c.tn,scores.length);
+      $("sim-decisions").textContent = "Caught "+c.tp+" of "+spam.length+" spam emails. Wrongly flagged "+c.fp+" of "+genuine.length+" genuine emails.";
+      $("sim-roc-desc").textContent = "Receiver operating characteristic. At "+decimal(t)+", false positive rate is "+pct(current[0])+
+        " and true positive rate is "+pct(current[1])+". Area under the curve is "+area+".";
+      drawScores(t);
+      drawCurve("roc",points,current,null,"sim-roc-ink");
+    }
+    slider.addEventListener("input", update);
+    presets.forEach(button => button.addEventListener("click", () => {
+      slider.value = button.dataset.sim;
+      update();
+    }));
+    $("sim-print").addEventListener("click", () => window.print());
+    update();
+  }
 
   const models = [
     {name:"Majority dummy",tn:407,fp:0,fn:43,tp:0},
@@ -299,6 +390,7 @@
   function showPanel(moveFocus) {
     const hash = location.hash.slice(1);
     activePanel = activities.some(s => s.id === hash) ? hash : "inbox";
+    document.body.classList.toggle("sim-active", activePanel === "threshold-simulator");
     for (const s of activities) s.hidden = s.id !== activePanel;
     for (const link of navLinks) {
       if (link.hash === "#"+activePanel) link.setAttribute("aria-current","page");
@@ -310,6 +402,6 @@
       document.querySelector(".activity-nav").scrollIntoView({block:"start",behavior:"instant"});
     }
   }
-  buildInbox(); setThreshold(50); renderModels(); renderSounds(); renderQuiz(); showPanel(false);
+  buildInbox(); setThreshold(50); renderModels(); renderSounds(); renderQuiz(); initSimulator(); showPanel(false);
   window.addEventListener("hashchange", () => showPanel(location.hash !== "#lab-content"));
 })();

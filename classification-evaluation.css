@@ -150,3 +150,65 @@ body.evaluation {margin:0;background:var(--page);color:#182e2b;font-family:Arial
   .settings .baseline {margin-top:12px}.metrics-block {padding:16px}
 }
 @media(prefers-reduced-motion:reduce) {html {scroll-behavior:auto}}
+
+/* The simulator uses a separate nine-email inbox. */
+.evaluation:not(.sim-active) .sim-only, .sim-active .large-inbox-only {display:none}
+#sim-mail {display:flex;gap:5px;margin:17px 0}
+#sim-mail svg {flex:1;min-width:0;max-width:38px}
+#threshold-simulator {font-variant-numeric:tabular-nums;scroll-margin-top:72px}
+.sim-controls,.sim-grid,.sim-auc {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}
+.sim-controls,.sim-auc {align-items:center;gap:clamp(20px,4vw,54px)}
+.sim-controls {margin-bottom:18px;padding-block:15px}
+.sim-slider .range-head {margin:0;font-size:.93rem;font-weight:bold}
+.sim-presets {display:flex;gap:8px}
+.sim-presets button {flex:1;background:#f4f7f4;color:#294b43;font-size:.88rem;border:1px solid var(--stroke);border-radius:8px;padding:8px 4px}
+.sim-presets b {display:block;font-size:1.2rem}
+.sim-presets button:hover {border-color:var(--teal)}
+.sim-presets [aria-pressed=true] {color:#fff;background:var(--forest);border-color:var(--forest)}
+.sim-grid svg {width:100%;display:block;height:auto}
+.sim-grid .chart-key {gap:8px 14px}
+.sim-grid .hit {background:#157368}.sim-grid .miss {background:#ac4827}
+.sim-grid .sim-matrix-heading {margin:20px 0 8px}
+.sim-matrix {width:calc(100% + 10px)}
+.sim-matrix td {font-size:.78rem;border-radius:7px;text-align:center;padding:6px}
+.sim-matrix b {display:block;font-size:1.4rem;line-height:1.2}
+.sim-matrix th:first-child {width:20%}
+.sim-rates {font-size:.89rem;margin:15px 0 0}
+.sim-rates div {display:flex;align-items:center;justify-content:space-between;gap:12px;padding:7px 0;border-top:1px solid var(--stroke)}
+.sim-rates dd {font-weight:700;white-space:nowrap;margin:0;color:var(--forest)}
+.sim-auc {margin-top:18px;font-size:.91rem}
+.sim-auc p:last-child {margin-bottom:0}
+#sim-pairs {width:100%;border-spacing:4px;table-layout:fixed;text-align:center}
+#sim-pairs caption {font-weight:bold;margin-bottom:6px}
+#sim-pairs th {font-size:.85rem;color:#435953}
+#sim-pairs td {background:#f3f6f4;color:var(--soft);border-radius:4px;padding:4px}
+#sim-pairs td.good {background:var(--mint);color:var(--forest);font-weight:bold}
+.sim-pair-key {font-size:.8rem;color:var(--soft);margin:4px}
+@media(max-width:900px) {
+  .sim-grid,.sim-auc {grid-template-columns:1fr}
+  .sim-grid svg {max-width:550px;margin:auto}
+  .activity-nav>.shell {row-gap:0}
+}
+@media(max-width:650px) {
+  .sim-controls {grid-template-columns:1fr;gap:10px}
+  .sim-presets button {font-size:.8rem;padding:6px 2px}
+  .sim-presets b {font-size:1rem}
+  .sim-rates,.sim-matrix th {font-size:.8rem}
+  .sim-matrix td {font-size:.74rem;padding:6px 2px}
+  #sim-pairs th {font-size:.75rem}
+  .sim-grid .card {padding-inline:12px}
+  #threshold-simulator {scroll-margin-top:110px}
+}
+@media screen and (min-height:550px) {
+  .sim-controls {position:sticky;top:0;z-index:2;box-shadow:0 4px 12px #153f3609}
+}
+@media print {
+  .sim-active :is(.mast,.activity-nav,footer,.skip,.sim-presets,#sim-print,.next) {display:none}
+  .sim-active main.shell {width:100%;padding:0}
+  .sim-active .sim-controls {display:block;padding-block:5px}
+  .sim-active .sim-slider :is(input,.range-ends) {display:none}
+  .sim-active .sim-grid {grid-template-columns:1fr 1fr}
+  .sim-active .card {break-inside:avoid;padding:10px}
+  .sim-active .sim-auc {grid-template-columns:1fr 1fr}
+  .sim-active {print-color-adjust:exact;-webkit-print-color-adjust:exact}
+}
