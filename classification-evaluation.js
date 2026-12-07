@@ -217,7 +217,7 @@
   // Use integer hundredths so a score equal to the cutoff is always flagged.
   // This small example is independent of the prevalence and threshold in the large lab.
   function initSimulator() {
-    const spam = [90,83,72,55,29], genuine = [10,40,60,78];
+    const {spam, genuine} = InboxExample;
     const decimal = score => (score / 100).toFixed(2);
     const count = t => {
       const tp = spam.filter(s => s >= t).length, fp = genuine.filter(s => s >= t).length;

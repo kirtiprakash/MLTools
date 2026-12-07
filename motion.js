@@ -66,9 +66,21 @@ function progress(){
  $("dots").innerHTML=lessons.map(([id])=>`<i class="${tried.has(id)?"done":""}"></i>`).join("");
  try{localStorage.setItem("mltools-w12",JSON.stringify([...tried]));}catch{}
 }
+// Relate the original nine pictures to the course while preserving their shared URLs.
+const topicLinks=[
+ ["Extension · Week 07","classification-evaluation.html#threshold-simulator","The clues produce a score. Week 07 shows what happens when you use it to flag a message."],
+ ["Week 01 · Learning a rule","intelligence.html#neuron","A single neuron can move one line. Try the two-switch puzzle to see its limit."],
+ ["Week 04 · Predict a number","linear-regression.html#experiment","Sales are numbers. A spam filter makes a choice between two labels."],
+ ["Week 03 · Neighbours","knn.html#choose-k","In the final challenge, two email scores replace the bird measurements. The voting rule stays the same."],
+ ["Week 01 · Beyond one neuron","intelligence.html#neuron","Compare this pair of detectors with the single neuron in Week 01."],
+ ["Week 11 · Fewer features","dimensionality-reduction.html#projection","A short description can help, but a direction that preserves variation might lose clues needed for classification."],
+ ["Week 08 · Margins","svm.html#margin","In the final challenge, swap the two fruit measurements for the two email scores. The SVM still finds a divider."],
+ ["Week 04 · Learning from error","linear-regression.html#optimization","The bus sign needs just one number. In Week 04 the same idea adjusts the position and tilt of a line."],
+ ["Weeks 06–07 · Decisions","logistic-regression.html#threshold","A probability becomes a decision at a cut-off. In the inbox, this changes false alarms and missed spam."]
+];
 function gallery(){
- main.innerHTML=`<div class="intro"><div><h2 tabindex="-1">Pick an experiment</h2><p>Choose any picture, change one thing and see what happens. Each experiment has a small challenge.</p></div></div>
- <div class="tiles">${lessons.map(([id,name,prompt],i)=>`<a class="tile" href="#${id}"><div class="tile-top"><span class="number ${tried.has(id)?"done":""}" aria-label="${tried.has(id)?"Tried":"Experiment "+(i+1)}">${tried.has(id)?"✓":i+1}</span><h3>${name}</h3><span class="arrow" aria-hidden="true">→</span></div><p>${prompt}</p><svg aria-hidden="true" viewBox="0 0 300 115">${thumbnail(i)}</svg></a>`).join("")}</div>
+ main.innerHTML=`<div class="intro"><div><h2 tabindex="-1">Revisit the ideas behind the challenge</h2><p>Pick a picture to practise one idea. Each experiment links back to an earlier lab. Naive Bayes is an extra example of how a spam score can be built.</p></div></div>
+ <div class="tiles">${lessons.map(([id,name,prompt],i)=>`<a class="tile" href="#${id}"><div class="tile-top"><span class="number ${tried.has(id)?"done":""}" aria-label="${tried.has(id)?"Tried":"Experiment "+(i+1)}">${tried.has(id)?"✓":i+1}</span><h3>${name}</h3><span class="arrow" aria-hidden="true">→</span></div><p>${prompt}</p><svg aria-hidden="true" viewBox="0 0 300 115">${thumbnail(i)}</svg><span class="topic">${topicLinks[i][0]}</span></a>`).join("")}</div>
  <div class="info"><span>A tick means you changed something. These examples use invented data.</span>
  <button class="linkbtn" id="clear" ${tried.size?"":"hidden"}>Clear ticks</button><a href="#quiz" class="primary action">Take the quiz →</a></div>`;
  $("clear").onclick=()=>{tried.clear();progress();$("undo").hidden=false;$("clear").hidden=true;document.querySelectorAll(".tile .number").forEach((n,i)=>{n.textContent=i+1;n.classList.remove("done");n.setAttribute("aria-label","Experiment "+(i+1));});$("undo").focus();};
@@ -78,14 +90,14 @@ function gallery(){
 let current=-1,timer,draw,coords;
 function stop(){clearInterval(timer);timer=null;}
 function touched(){if(current>=0&&!tried.has(lessons[current][0])){tried.add(lessons[current][0]);progress();}}
-function frame({title,prompt,key,caption,controls,goal,explain,math,more}){
+function frame({title,prompt,key,caption,controls,goal,explain,math}){
  let [,name]=lessons[current],next=lessons[current+1];
  main.innerHTML=`<div class="intro"><div><p class="kicker">${current+1} / 9 &nbsp; · &nbsp; ${name}</p><h2 tabindex="-1">${title}</h2><p>${prompt}</p></div><button class="reset" id="reset">↺ Reset</button></div>
  <div class="split"><figure class="panel picture"><div class="legend">${key}</div>
  <svg id="plot" viewBox="0 0 600 345" role="img"></svg><figcaption>${caption}</figcaption></figure>
  <aside class="panel"><div class="metric" role="status"><b id="value"></b><small id="meaning"></small></div>
  <div id="controls">${controls}</div><p class="hint" id="hint"></p><p class="challenge" id="goal" aria-live="polite"></p></aside></div>
- <div class="learn"><h3>What’s happening?</h3>${explain}${more?`<a href="${more[0]}.html">Explore ${more[1]} in depth →</a>`:""}</div>
+ <div class="learn"><h3>What’s happening?</h3>${explain}<p><b>Course connection.</b> ${topicLinks[current][2]}</p><a href="${topicLinks[current][1]}">${topicLinks[current][0]} →</a></div>
  <details><summary>Show the maths behind the picture</summary>${math}<p id="working"></p></details>
  <div class="pager"><a href="#gallery">← All experiments</a><a class="primary action" href="#${next?next[0]:"quiz"}">${next?"Next · "+next[1]:"Take the quiz"} →</a></div>`;
  $("goal").dataset.prompt=goal;
@@ -183,8 +195,7 @@ function linear(){
  controls:slider("base","Sales at 20°C",20,36,.1,24)+slider("slope","Extra sales per degree",0,3.5,.05,.7,"0","3.5")+actions(btn("fit","Fit the best line",true)),
  goal:"Adjust both sliders to get the typical miss below 3 ice creams. Then compare with the best fit.",
  explain:"<p><b>Linear regression</b> predicts a number. Raising the line increases every prediction. Tilting it changes how much the prediction rises with each extra degree.</p><p>The best line here makes the total of the squared gaps as small as possible. Squaring gives large misses more influence. Other factors, such as rain, can still change sales.</p>",
- math:'<p class="formula">Sales = sales at 20°C + extra sales per degree × (temperature − 20)</p><p>For the typical miss, square every gap, average the nine results and take the square root. This is the root mean squared error (RMSE).</p>',
- more:["linear-regression","linear regression"]});
+ math:'<p class="formula">Sales = sales at 20°C + extra sales per degree × (temperature − 20)</p><p>For the typical miss, square every gap, average the nine results and take the square root. This is the root mean squared error (RMSE).</p>'});
  $("controls").addEventListener("input",()=>{auto=false;},true);
  bind("fit",()=>{auto=true;$("base").value=avg;$("slope").value=slope;});
  draw=()=>{
@@ -204,7 +215,7 @@ function knn(){
  controls:slider("k","Neighbours who vote",1,9,2,3)+slider("wing","Wing length score",.5,9.5,.1,5)+slider("tail","Tail length score",.5,9.5,.1,5)+actions(btn("edge","Try a close call")),
  goal:"Choose “Try a close call”, then change the vote from 1 neighbour to 5. Can you switch flocks without moving the star?",
  explain:"<p><b>K-nearest neighbours</b> looks up the K closest examples. Here we measure straight-line distance. At K = 1, one bird decides. With more voters, a single unusual neighbour has less influence.</p><p>Very large groups can bring in distant birds that have little in common with the new one. The vote count only tells us about this group of birds.</p>",
- math:'<p class="formula">Distance = √[(difference in wing scores)² + (difference in tail scores)²]</p><p>Sort the birds from nearest to farthest. Count each flock in the first K. Equal distances are settled in the original data order.</p>',more:["knn","K-nearest neighbours"]});
+ math:'<p class="formula">Distance = √[(difference in wing scores)² + (difference in tail scores)²]</p><p>Sort the birds from nearest to farthest. Count each flock in the first K. Equal distances are settled in the original data order.</p>'});
  $("plot").setAttribute("viewBox","97 0 400 345");
  $("plot").classList.add("birdmap");
  // Draw the majority vote on a fine square grid. Reuse the map while the star moves.
@@ -281,7 +292,7 @@ function pca(){
  controls:slider("angle","Ruler angle", -90,90,.1,-22,"−90°","90°")+actions(btn("flat","Horizontal"),btn("vertical","Vertical"),btn("best","Find the best angle with PCA",true)),
  goal:"Turn the ruler until it keeps at least 95% of the variation. Then compare your angle with PCA’s choice.",
  explain:"<p>Instead of writing down two measurements per leaf, we can write down its position on a ruler. This is a <b>projection</b>. Two leaves with the same shadow become indistinguishable on that ruler.</p><p><b>Principal component analysis (PCA)</b> finds the direction with the greatest spread of shadows. This direction is the first principal component, or PC1. The percentage describes spread retained across the whole group. It does not measure prediction accuracy.</p>",
- math:'<p>Subtract the average length and width from each pair. Call the resulting differences x and y. At angle θ the position on the ruler is s = x cos θ + y sin θ.</p><p class="formula">Variation kept = 100 × sum of s² ÷ sum of (x² + y²)</p><p>The direction of the best ruler is an eigenvector of the covariance matrix. That matrix records how the measurements vary together.</p>',more:["dimensionality-reduction","dimensionality reduction"]});
+ math:'<p>Subtract the average length and width from each pair. Call the resulting differences x and y. At angle θ the position on the ruler is s = x cos θ + y sin θ.</p><p class="formula">Variation kept = 100 × sum of s² ÷ sum of (x² + y²)</p><p>The direction of the best ruler is an eigenvector of the covariance matrix. That matrix records how the measurements vary together.</p>'});
  bind("flat",()=>$("angle").value=0);bind("vertical",()=>$("angle").value=90);bind("best",()=>$("angle").value=best);
  draw=()=>{
   const ang=read("angle",v=>fmt(v)+"°"),c=Math.cos(ang*Math.PI/180),s=Math.sin(ang*Math.PI/180);
@@ -308,7 +319,7 @@ function svm(){
  controls:slider("divider","Divider position",1,9,.1,4)+actions(btn("add","Add an apple at 4"),btn("solve","Find the widest path",true)),
  goal:"Find the widest path, add the extra apple and find the new centre. Can you see which apple now sets the edge?",
  explain:"<p>A <b>support vector machine (SVM)</b> can separate two groups with a line. For these fruit, the best line sits halfway between the two closest opposing points. These points are the <b>support vectors</b>. Each edge of the widest strip touches one of them.</p><p>The strip is called the <b>margin</b>. Its full width here is twice the distance from the line to the nearest fruit. The two closest fruit have equal sweetness, so we only need to slide a vertical line.</p>",
- math:'<p class="formula">Best position = (rightmost apple + leftmost orange) ÷ 2</p><p>For a separating line, the full width is twice the smaller gap to the two groups. If a fruit is on the line or on the wrong side, we show zero clear width.</p>',more:["svm","SVMs and kernels"]});
+ math:'<p class="formula">Best position = (rightmost apple + leftmost orange) ÷ 2</p><p>For a separating line, the full width is twice the smaller gap to the two groups. If a fruit is on the line or on the wrong side, we show zero clear width.</p>'});
  bind("add",()=>{extra=!extra;});bind("solve",()=>{const m=fit();$("divider").value=-m.bias/m.w[0];});
  drag(x=>$("divider").value=coords.x(x));
  draw=()=>{
@@ -360,7 +371,7 @@ function logistic(){
  controls:slider("hours","Practice time",0,10,.1,6,"0 hours","10 hours")+slider("threshold","Cut-off",5,95,1,50,"5%","95%")+actions(btn("low","Use 50%"),btn("high","Use 90%")),
  goal:"Change the recommendation by moving only the cut-off. Keep your practice time fixed.",
  explain:"<p><b>Logistic regression</b> can turn an input into a chance between 0% and 100%. The S-shaped curve describes how the estimate changes with practice time in this invented example.</p><p>A <b>threshold</b> turns that estimate into an action. Raising it makes the app more cautious. Changing it leaves the estimated chance untouched. This example describes an association and cannot guarantee a particular learner’s result.</p>",
- math:'<p class="formula">Chance = 1 ÷ (1 + e<sup>−(hours − 5)</sup>)</p><p>The number e is approximately 2.718. At 5 hours the exponent is zero, giving 1 ÷ (1 + 1) = 0.5, or 50%. We use the unrounded estimate for the decision.</p>',more:["logistic-regression","logistic regression"]});
+ math:'<p class="formula">Chance = 1 ÷ (1 + e<sup>−(hours − 5)</sup>)</p><p>The number e is approximately 2.718. At 5 hours the exponent is zero, giving 1 ÷ (1 + 1) = 0.5, or 50%. We use the unrounded estimate for the decision.</p>'});
  bind("low",()=>$("threshold").value=50);bind("high",()=>$("threshold").value=90);
  draw=()=>{
   let h=read("hours",x=>fmt(x)+" h"),cut=read("threshold",x=>x+"%"),p=sig(h-5),yes=p*100>=cut;
@@ -382,23 +393,44 @@ const questions=[
  ["A guess bounces between 90 and 10 minutes at the same error. What could help?",["Take a smaller step.","Take an even larger step.","Repeat that exact move forever."],0,"A smaller step lets the guess get closer to the bottom of the bowl."],
  ["The estimated chance stays at 73%. What happens if the cut-off rises from 50% to 90%?",["The chance rises to 90%.","The app still recommends a harder puzzle.","The recommendation switches to more practice."],2,"The estimate stays at 73%. It clears 50% but falls below 90%."]
 ];
+const reviewLinks=lessons.map(([id,name])=>["#"+id,name]);
+for(const [i,q,options,right,why] of [
+ [1,"Which emails should stay sealed until you have chosen a filter?",["The training emails","The validation emails","The test emails"],2,"Training teaches the model. Validation helps you choose. Test emails give a final independent check."],
+ [4,"A filter gets all 27 training emails right but only 6 of 9 validation emails right. What should you do?",["Compare its validation mistakes with other filters.","Choose it because training was perfect.","Tune it on the test set."],0,"A rule can remember the training examples. Validation tells you more about performance on new messages."],
+ [6,"Two filters each get 6 of 9 emails right. A false alarm costs 3 points and a missed spam costs 1. Which costs less?",["Two false alarms and one miss","No false alarms and three misses","They cost the same."],1,"The first costs 2 × 3 + 1 = 7. The second costs 3 × 1 = 3. Equal accuracy can hide very different costs."]
+]){
+ questions.push([q,options,right,why]);
+ const [number,href,title]=Finale.week[i];
+ reviewLinks.push([href,"Week "+number+" · "+title]);
+}
 let index=0,answers=[];
+const quizKey="mltools-course-quiz-v2";
+try{
+ const saved=JSON.parse(sessionStorage.getItem(quizKey));
+ if(saved&&Number.isInteger(saved.index)&&saved.index>=0&&saved.index<=questions.length&&
+    Array.isArray(saved.answers)&&saved.answers.length>=saved.index&&saved.answers.length<=Math.min(saved.index+1,questions.length)&&
+    saved.answers.every(i=>[0,1,2].includes(i))){
+  index=saved.index;answers=saved.answers;
+ }
+}catch{}
+
 function quiz(){
+ try{sessionStorage.setItem(quizKey,JSON.stringify({index,answers}));}catch{}
  const score=answers.filter((v,i)=>questions[i][2]===v).length;
- main.innerHTML=`<div class="intro quizintro"><div><h2 tabindex="-1">Quick quiz</h2><p>One question per picture. You can revisit an experiment and come back to your answer.</p></div><button id="restart" class="reset">↺ Start again</button></div><div class="panel quiz" id="quizbox"></div>`;
+ main.innerHTML=`<div class="intro quizintro"><div><h2 tabindex="-1">Course quiz</h2><p>Nine picture questions and three decisions about unseen data. Review a lab and return in this tab to continue.</p></div><button id="restart" class="reset">↺ Start again</button></div><div class="panel quiz" id="quizbox"></div>`;
  const refresh=()=>{quiz();$("quizbox").querySelector("h3").focus();};
  $("restart").onclick=()=>{index=0;answers=[];refresh();};
  if(index===questions.length){
-  const review=lessons.filter((l,i)=>answers[i]!==questions[i][2]);
-  $("quizbox").innerHTML=`<h3 tabindex="-1">You scored ${score} out of 9.</h3><p class="insight">${review.length?"Try these pictures again. Each one links to an idea you missed.":"You matched all nine ideas. Try explaining one of the pictures to a friend without using the name of the method."}</p><div class="answers">${review.map(l=>`<a href="#${l[0]}">${l[1]} →</a>`).join("")}</div><div class="pager"><a href="#gallery">← All experiments</a>${btn("retry","Try again",true)}</div>`;
+  const review=reviewLinks.filter((l,i)=>answers[i]!==questions[i][2]);
+  $("quizbox").innerHTML=`<h3 tabindex="-1">You scored ${score} out of ${questions.length}.</h3><p class="insight">${review.length?"Revisit the ideas you missed using the links below.":"You answered every question correctly. Can you explain why equal accuracy can hide different costs?"}</p><div class="answers">${review.map(l=>`<a href="${l[0]}">${l[1]} →</a>`).join("")}</div><div class="pager"><a href="#challenge" class="action primary">Return to the final challenge →</a>${btn("retry","Try again")}</div>`;
   $("retry").onclick=$("restart").onclick;return;
  }
  const [q,options,right,why]=questions[index];
- const [id,name]=lessons[index],chosen=answers[index];
- $("quizbox").innerHTML=`<div class="between"><span>Question ${index+1} of 9</span><span>${score} correct</span></div><h3 tabindex="-1">${q}</h3>
+ const [href,name]=reviewLinks[index],chosen=answers[index];
+ $("quizbox").innerHTML=`<div class="between"><span>Question ${index+1} of ${questions.length}</span><span>${score} correct</span></div><h3 tabindex="-1">${q}</h3>
  <div class="answers">${options.map((t,i)=>`<button ${chosen===undefined?"":'disabled'} class="${chosen===undefined?'':i===right?'right':chosen===i?'wrong':''}">${String.fromCharCode(65+i)}. &nbsp;${t}</button>`).join("")}</div>
  <div id="feedback" tabindex="-1">${chosen===undefined?"":`<p class="insight"><b>${chosen===right?"Correct.":"The answer is "+String.fromCharCode(65+right)+"."}</b> ${why}</p>`}</div>
- <div class="pager"><a href="#${id}">Review ${name.toLowerCase()} →</a>${chosen===undefined?"":btn("advance",index===8?"See results →":"Next question →",true)}</div>`;
+ <div class="pager"><a href="${href}">Review · ${name} →</a>${chosen===undefined?"":btn("advance",index===questions.length-1?"See results →":"Next question →",true)}</div>`;
  document.querySelectorAll(".answers button").forEach((button,i)=>button.onclick=()=>{answers[index]=i;quiz();$("feedback").focus();});
  if($("advance"))$("advance").onclick=()=>{index++;refresh();};
 }
@@ -406,12 +438,18 @@ function route(first=false){
  stop();const slug=location.hash.slice(1);
 
  const prev=current;current=lessons.findIndex(l=>l[0]===slug);
- $("home").removeAttribute("aria-current");$("quiz-link").removeAttribute("aria-current");
- $(slug==="quiz"?"quiz-link":"home").setAttribute("aria-current","page");
- document.title=(current>=0?lessons[current][1]+" · ":slug==="quiz"?"Quick quiz · ":"")+"Machine Learning in Motion | MLTools";
- if(current>=0)lessons[current][3]();else if(slug==="quiz")quiz();else gallery();
+ const pictures=current>=0||slug==="gallery",isQuiz=slug==="quiz";
+ document.querySelectorAll("nav a").forEach(a=>a.removeAttribute("aria-current"));
+ $(pictures?"home":isQuiz?"quiz-link":"challenge-link").setAttribute("aria-current","page");
+ $("progress").hidden=!pictures;
+ const title=current>=0?lessons[current][1]:isQuiz?"Course quiz":pictures?"Experiments":"Final challenge";
+ document.title=title+" · Machine Learning in Motion | MLTools";
+ if(current>=0)lessons[current][3]();
+ else if(isQuiz)quiz();
+ else if(pictures)gallery();
+ else Finale.render();
  if(!first){
-  const tile=prev>=0&&current<0&&slug!=="quiz"?document.querySelectorAll(".tile")[prev]:null;
+  const tile=prev>=0&&slug==="gallery"?document.querySelectorAll(".tile")[prev]:null;
   const focus=tile||main.querySelector("h2");
   focus.focus({preventScroll:true});
   if(tile)tile.scrollIntoView({block:"nearest"});else window.scrollTo(0,innerWidth<901?document.querySelector("nav").offsetTop:0);

@@ -4,27 +4,30 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Machine Learning in Motion · Week 12 | MLTools</title>
-<meta name="description" content="Nine visual experiments for beginners. Sort messages, train a perceptron, compare neighbours, light up a neural network and explore how machines learn.">
-<link rel="stylesheet" href="motion.css">
+<meta name="description" content="Finish the MLTools course with a spam filter challenge. Compare models, test on unseen messages and explain the result. Revisit nine visual experiments and take the course quiz.">
+<link rel="stylesheet" href="motion.css?v=2">
 <script defer src="pca-model.js"></script>
 <script defer src="svm-model.js"></script>
-<script defer src="motion.js"></script>
+<script defer src="mail-scores.js"></script>
+<script defer src="finale.js"></script>
+<script defer src="motion.js?v=2"></script>
 </head>
 <body>
 <a class="skip" href="#main">Skip to activities</a>
 <header><div class="wrap">
  <div class="brand"><a href="index.html"><i aria-hidden="true"></i> MLTools</a><span>Advanced Machine Learning</span><a href="index.html">All labs →</a></div>
  <div class="hero">
-  <div><b>WEEK 12 &nbsp; / &nbsp; INTERACTIVE LAB</b>
+  <div><b>WEEK 12 &nbsp; / &nbsp; COURSE FINALE</b>
    <h1>Machine Learning in Motion</h1>
-   <p>Nine ideas you can see and try. No maths or coding experience needed.</p></div>
+   <p>Can you choose a spam filter and explain when to trust it?</p></div>
   <svg id="art" viewBox="0 0 290 107" aria-hidden="true"></svg>
  </div>
 </div></header>
 <nav aria-label="Week 12"><div class="wrap">
+ <a href="#challenge" id="challenge-link"><svg aria-hidden="true" viewBox="0 0 20 20"><path fill="none" stroke="currentColor" stroke-width="1.9" d="M1.5 3.5h17v13h-17z M2 4l8 7 8-7"/></svg>Final challenge</a>
  <a href="#gallery" id="home"><svg aria-hidden="true" viewBox="0 0 20 20"><path fill="currentColor" d="M1 1h8v8H1zm10 0h8v8h-8zM1 11h8v8H1zm10 0h8v8h-8z"/></svg>Experiments</a>
- <a href="#quiz" id="quiz-link"><svg aria-hidden="true" viewBox="0 0 20 20"><path fill="none" stroke="currentColor" stroke-width="2" d="M16 3H3v14h14v-6M6 9l4 4 8-10"/></svg>Quick quiz</a>
- <div id="progress"><span id="count">0 of 9 tried</span><span id="dots" aria-hidden="true"></span></div>
+ <a href="#quiz" id="quiz-link"><svg aria-hidden="true" viewBox="0 0 20 20"><path fill="none" stroke="currentColor" stroke-width="2" d="M16 3H3v14h14v-6M6 9l4 4 8-10"/></svg>Course quiz</a>
+ <div id="progress" hidden><span id="count">0 of 9 tried</span><span id="dots" aria-hidden="true"></span></div>
 </div></nav>
 <main class="wrap" id="main" tabindex="-1"><noscript>Enable JavaScript to run the nine experiments. No downloads or sign-in are needed.</noscript></main>
 <footer><div class="wrap"><a href="index.html">← All MLTools labs</a><span>Week 12 &nbsp; · &nbsp; Machine Learning in Motion</span></div></footer>
