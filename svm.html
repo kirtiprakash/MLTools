@@ -1,0 +1,161 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Support Vector Machines &amp; Kernels · Week 08 | MLTools</title>
+  <meta name="description" content="A hands-on SVM lab. Sort fruit, find the widest margin, lift points into 3D and compare kernels. No coding required.">
+  <link rel="stylesheet" href="svm.css">
+  <script defer src="svm-model.js"></script>
+  <script defer src="svm.js"></script>
+</head>
+<body>
+<a class="skip" href="#lesson">Skip to activity</a>
+<header>
+  <div class="shell">
+    <div class="brandbar"><a class="brand" href="index.html"><i aria-hidden="true"><b></b><b></b><b></b></i>MLTools</a><span>Advanced Machine Learning</span><a class="home" href="index.html">All labs ↗</a></div>
+    <div class="hero"><div><p class="week">Week 08 <span>/</span> Interactive lab</p>
+      <h1>Support Vector Machines <span>&amp;</span> Kernels</h1></div>
+      <div class="progress"><span id="part"></span><div id="steps" aria-hidden="true"></div></div>
+    </div>
+  </div>
+</header>
+<nav aria-label="Learning activities"><div class="shell" id="tabs">
+ <a href="#margin">Find the margin</a><a href="#soft">Allow mistakes</a><a href="#lift">Lift the points</a><a href="#similarity">Explore similarity</a><a href="#kernels">Compare kernels</a><a href="#quiz">Quick check</a>
+</div></nav>
+<main id="lesson" class="shell" tabindex="-1">
+<noscript>This interactive lab needs JavaScript. Enable it and reload the page.</noscript>
+<section id="margin" class="lesson">
+  <div class="intro"><div><h2 tabindex="-1">Can you find a wider gap?</h2>
+    <p>Each shape represents one fruit. The line decides whether it is an apple or an orange. Keep apples above the line and oranges below it. How wide can you make the yellow strip?</p></div>
+    <button class="reset" id="margin-reset">↺ Reset</button></div>
+  <div class="workspace">
+    <figure class="panel fruit-panel">
+      <div class="legend"><span><i class="apple"></i>Apples</span><span><i class="orange"></i>Oranges</span><span><i class="line"></i>Decision boundary</span><span><i class="band"></i>Margin</span></div>
+      <canvas id="margin-view" aria-label="Apples and oranges plotted by weight and sweetness. Move the dividing line using the controls." role="img"></canvas>
+      <figcaption id="margin-caption">Drag the round handle to move the line. Use the tilt slider to change its angle.</figcaption>
+    </figure>
+    <div class="panel controls">
+      <h3>Your dividing line</h3>
+      <div class="stats"><div><small>Correctly sorted</small><b id="sorted"></b></div><div><small>Gap width</small><b id="gap"></b></div></div>
+      <div class="range"><label for="height">Move the line</label><output for="height" id="height-v"></output></div>
+      <input type="range" id="height" min="-120" max="120" step="1" value="14">
+      <div class="ends"><span>Lower</span><span>Higher</span></div>
+      <div class="range"><label for="tilt">Tilt the line</label><output for="tilt" id="tilt-v"></output></div>
+      <input type="range" id="tilt" min="-45" max="55" step="0.1" value="14">
+      <div class="ends"><span>Downhill</span><span>Uphill</span></div>
+      <button class="primary fill" id="best">Show the widest margin <span>→</span></button>
+      <p class="insight" id="margin-note" aria-live="polite"></p>
+    </div>
+  </div>
+  <div class="panel experiment"><div><h3>Which points hold the line in place?</h3><p>The line is the <strong>decision boundary</strong>. A <strong>support vector machine (SVM)</strong> finds the widest clear strip between these two groups. This is the <strong>maximum margin</strong>. The points holding its edges in place are the <strong>support vectors</strong>.</p></div>
+    <div class="options" aria-label="Change the training points" role="group"><button data-move="base">Original points</button><button data-move="far">Move a distant apple</button><button data-move="near">Move a support vector</button></div>
+  </div>
+  <details><summary>What does the gap measure?</summary><p>Imagine sliding two parallel rulers outwards from the line at the same speed. Stop when either ruler touches a fruit. The full distance between the rulers is the gap shown here. We measure at right angles to the line. If the line cuts through the groups, there is no clear gap.</p><p>Each fruit has two measurements, called <strong>features</strong>. These examples use made-up fruit and put both features on comparable scales. Otherwise, a change of units could change the distances and the fitted line.</p><p class="math">Optional maths · A line has score f(x) = w · x + b. Its normal vector w points across the line. When the two edges are f(x) = ±1, the full width is 2 / ‖w‖.</p></details>
+  <a class="next" href="#soft">What if one fruit is unusual? →</a>
+</section>
+<section id="soft" class="lesson" hidden>
+  <div class="intro"><div><h2 tabindex="-1">Should one unusual orange move the line?</h2><p>The star marks an unusually light orange. Change the cost of mistakes and watch the SVM fit a new boundary.</p></div><button class="reset" id="soft-reset">↺ Reset</button></div>
+  <div class="workspace">
+    <figure class="panel fruit-panel">
+      <div class="legend"><span><i class="apple"></i>Apples</span><span><i class="orange"></i>Oranges</span><span><i class="ring"></i>Support vector</span><span><i class="cross">×</i>Wrong side</span></div>
+      <canvas id="soft-view" role="img" aria-label="Fitted line with parallel dashed margin edges"></canvas>
+      <figcaption id="soft-caption"></figcaption>
+    </figure>
+    <div class="panel controls"><h3>How much should mistakes cost?</h3>
+      <div class="range"><label for="cost">Penalty (C)</label><output id="cost-v" for="cost"></output></div>
+      <input type="range" id="cost" min="-15" max="20" value="-10" step="1">
+      <div class="ends"><span>More forgiving</span><span>Stricter</span></div>
+      <div class="options presets"><button data-cost="-10">C = 0.1</button><button data-cost="0">C = 1</button><button data-cost="10">C = 10</button></div>
+      <label class="check"><input type="checkbox" checked id="outlier"> Include the unusual orange</label>
+      <div class="stats"><div><small>Wrong side</small><b id="mistakes"></b></div><div><small>Margin width</small><b id="width"></b></div></div>
+      <p class="insight" id="soft-note" aria-live="polite"></p>
+    </div>
+  </div>
+  <div class="panel experiment"><div><h3>Hard margin or soft margin?</h3><p>A <strong>hard margin</strong> requires every point to be on the right side and outside the strip or on its edge. If the groups overlap, that can be impossible. A <strong>soft margin</strong> allows points inside the strip and even on the wrong side, at a cost.</p></div>
+    <p>Small C gives the width of the margin more importance. Large C puts more weight on violations. Try 0.1 and 10 with the star switched on. Look at both the width and the errors.</p>
+  </div>
+  <details><summary>Why does a correctly sorted fruit sometimes carry a penalty?</summary>
+    <p>A point can be on the right side but too close to the line. The SVM charges a small penalty for that and a larger one if the point crosses the line. This is called <strong>hinge loss</strong>. A point beyond its own dashed edge has zero loss.</p>
+    <p class="math">Optional maths · Give an apple the label y = +1 and an orange y = −1. The loss is max(0, 1 − y f(x)). The SVM minimises ½‖w‖² + C × the sum of these losses.</p>
+    <p id="hinge"></p>
+  </details>
+  <a class="next" href="#lift">When a straight line cannot work →</a>
+</section>
+<section id="lift" class="lesson" hidden>
+  <div class="intro"><div><h2 tabindex="-1">Can a new measurement help?</h2><p id="lift-prompt"></p></div>
+    <div class="options" role="group" aria-label="Feature transformation"><button data-lift="row">Row to curve</button><button data-lift="circle">Ring to 3D</button></div>
+  </div>
+  <div class="panel lift-work">
+    <div class="lift-tools">
+      <button class="primary" id="play-lift">▶ Lift the points</button>
+      <div class="stretch"><div class="range"><label for="lift-level">Lift</label><output id="lift-v" for="lift-level"></output></div><input id="lift-level" type="range" value="0" min="0" max="100"></div>
+      <div class="stretch" id="rotate-tools" hidden><div class="range"><label for="rotate">Rotate view</label><output id="rotate-v" for="rotate"></output></div><input type="range" id="rotate" min="-180" max="180" value="-22"></div>
+      <button class="reset" id="lift-reset">↺ Reset</button>
+    </div>
+    <div class="duo">
+      <figure><h3>Original view</h3><canvas id="original" role="img" aria-label="Original points and the rule seen in their original coordinates"></canvas><figcaption id="original-caption"></figcaption></figure>
+      <figure><h3 id="lift-title">With a new measurement</h3><canvas id="lifted" role="img" aria-label="Lifted points separated by a horizontal boundary"></canvas><figcaption id="lifted-caption"></figcaption></figure>
+    </div>
+    <p class="insight" id="lift-note" aria-live="polite"></p>
+  </div>
+  <details><summary>How is this related to the kernel trick?</summary>
+    <p>We have built a new feature by hand. A <strong>kernel</strong> lets an SVM compare two examples as though we had added features, without having to write down all those extra measurements. A straight division in that new view can look curved in the original one.</p>
+    <p class="math" id="lift-maths"></p>
+  </details>
+  <a class="next" href="#similarity">See how a kernel compares two films →</a>
+</section>
+<section id="similarity" class="lesson" hidden>
+  <div class="intro"><div><h2 tabindex="-1">Which film is most similar?</h2><p>A kernel gives two examples a similarity score. Drag the orange marker or use the sliders to compare a new film with three fictional films using budget and audience rating.</p></div><button class="reset" id="film-reset">↺ Reset</button></div>
+  <div class="workspace">
+    <figure class="panel"><h3>Film map</h3><canvas id="films" role="img" aria-label="Film similarities by budget and audience rating"></canvas>
+    <figcaption>The shaded area shows the reach of the new film. A reference film closer to the centre gets a higher similarity score.</figcaption></figure>
+    <div class="panel controls"><h3>New film</h3>
+      <div class="range"><label for="budget">Budget</label><output id="budget-v" for="budget"></output></div><input id="budget" type="range" min="0" max="100" value="43">
+      <div class="range"><label for="rating">Audience rating</label><output id="rating-v" for="rating"></output></div><input id="rating" type="range" min="0" max="100" value="65">
+      <div class="range"><label for="reach">Reach (gamma)</label><output id="reach-v" for="reach"></output></div><input id="reach" type="range" min="-15" max="15" value="0">
+      <div class="ends"><span>Wide influence</span><span>Local influence</span></div>
+      <div id="match-bars"></div><p class="insight" id="film-note" aria-live="polite"></p>
+    </div>
+  </div>
+  <div class="panel experiment">
+    <div><h3>What does gamma do?</h3><p>The radial basis function (RBF) kernel gives identical points a similarity of 1. As they move apart, the score falls towards 0. Higher gamma makes it fall faster.</p><p>Try placing the orange marker on a film. Its score reaches 1. Now move the marker away and compare the scores at low and high gamma.</p></div>
+    <figure><canvas id="bell" role="img" aria-label="Similarity declines with distance. The green curve uses your gamma value."></canvas><figcaption class="curve-key"><span>Grey curve · gamma 1</span><strong id="curve-gamma"></strong></figcaption></figure>
+  </div>
+  <details><summary>How are the scores calculated?</summary><p>First put both features on comparable scales. Here a difference of £40 million counts the same as a difference of four rating points. Then measure the distance between the films using these scales. The map is wider than it is tall, so use the axis values when you compare distances.</p><p class="math">Optional maths · RBF similarity = exp(−γ × distance²). The symbol γ means gamma. In an RBF SVM, support vectors act as reference points with learned weights.</p></details>
+  <a class="next" href="#kernels">Compare three kernels on the same points →</a>
+</section>
+<section id="kernels" class="lesson" hidden>
+  <div class="intro"><div><h2 tabindex="-1">Which boundary fits the pattern?</h2><p>Each SVM learns from the same 36 points. The background colour shows which group it predicts in each region. Tap a graph to test the same new point on all three models.</p></div><button class="reset" id="kernel-reset">↺ Reset</button></div>
+  <div class="panel tune">
+    <div><label for="pattern">Pattern</label><select id="pattern"><option value="rings">Inner and outer rings</option><option value="moons">Two crescents</option><option value="islands">Six islands</option><option value="linear">Two groups</option></select></div>
+    <div><div class="range"><label for="all-c">Penalty C (all models)</label><output for="all-c" id="all-c-v"></output></div><input type="range" id="all-c" min="-15" max="15" value="3"></div>
+    <div><div class="range"><label for="degree">Polynomial degree</label><output for="degree" id="degree-v"></output></div><input type="range" id="degree" min="2" max="4" value="2"></div>
+    <div><div class="range"><label for="gamma">RBF gamma</label><output for="gamma" id="gamma-v"></output></div><input type="range" id="gamma" min="-15" max="20" value="0"></div>
+  </div>
+  <div class="display-options">
+    <div class="legend"><span><i class="apple"></i>Group A</span><span><i class="orange"></i>Group B</span><span><i class="probe"></i>Your point</span></div>
+    <label><input type="checkbox" id="show-sv"> Circle support vectors</label>
+    <label><input type="checkbox" id="show-check"> Show validation points</label>
+  </div>
+  <div class="comparison" id="comparison"></div>
+  <p class="insight" id="compare-note" aria-live="polite"></p>
+  <details><summary>How do I know if my model will work on new examples?</summary>
+    <p><strong>Training</strong> counts correct answers on the points used to fit the boundary. <strong>Validation</strong> checks another 120 points drawn from the same pattern and kept out of fitting. Turn on validation points to see them as small faded shapes.</p>
+    <p>A boundary can twist around training points and do worse on new ones. This is <strong>overfitting</strong>. Compare settings on validation data or with cross-validation. Save a separate test set for one final check after choosing the model.</p>
+    <p class="math">Optional maths · The linear kernel uses the dot product x · z. The polynomial model uses (1 + x · z / 2)<sup>d</sup>, where d is the degree. RBF uses exp(−γ‖x − z‖²). Every graph shows the fitted decision boundary where the model score is zero.</p>
+  </details>
+  <a class="next" href="#quiz">Check your understanding →</a>
+</section>
+<section id="quiz" class="lesson" hidden>
+  <div class="intro"><div><h2 tabindex="-1">Quick check</h2><p>Try six questions. After each answer you can revisit the experiment and come back here.</p></div><button id="restart" class="reset">↺ Start again</button></div>
+  <div class="panel quiz-body">
+    <div class="quiz-meta"><b id="q-number"></b><span id="score"></span></div>
+    <h3 id="question" tabindex="-1"></h3><div id="choices"></div>
+    <div id="feedback" role="status"></div><button class="primary" id="advance" hidden>Next question →</button>
+  </div>
+</section>
+</main>
+<footer><div class="shell"><a href="classification-evaluation.html">← Week 07 · Classification evaluation</a><a href="index.html">MLTools home ↗</a></div></footer>
+</body>
+</html>
