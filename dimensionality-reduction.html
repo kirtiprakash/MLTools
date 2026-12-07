@@ -1,0 +1,133 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Dimensionality Reduction · Week 11 | MLTools</title>
+<meta name="description" content="Turn two measurements into one, rotate a 3D cloud and rebuild faces with PCA. Learn projections, eigenvectors and Isomap by experimenting.">
+<link rel="stylesheet" href="dimensionality-reduction.css">
+<script defer src="pca-model.js"></script><script defer src="dimensionality-reduction.js"></script>
+</head>
+<body>
+<a class="skip" href="#lab">Skip to experiment</a>
+<header><div class="wrap">
+ <div class="brand"><a href="index.html"><i aria-hidden="true"></i> MLTools</a><span>Advanced Machine Learning</span><a href="index.html">All labs ↗</a></div>
+ <div class="hero"><div><b>WEEK 11 &nbsp; / &nbsp; INTERACTIVE LAB</b>
+ <h1>Dimensionality Reduction</h1><p>What can we keep when we use fewer numbers?</p></div>
+ <svg viewBox="0 0 240 99" id="hero-art" aria-hidden="true"></svg></div>
+</div></header>
+<nav aria-label="Activities"><div class="wrap" id="tabs">
+<a href="#projection"><span>1</span>Cast a shadow</a>
+<a href="#directions"><span>2</span>Eigenvectors</a>
+<a href="#plane"><span>3</span>Flatten 3D</a>
+<a href="#faces"><span>4</span>Rebuild a face</a>
+<a href="#isomap"><span>5</span>Follow a curve</a>
+<a href="#check"><span>6</span>Quick check</a>
+</div></nav>
+<main class="wrap" id="lab" tabindex="-1">
+<noscript>Please enable JavaScript to use the interactive diagrams.</noscript>
+<section id="projection">
+ <div class="intro"><div><h2 tabindex="-1">Can one number describe a leaf?</h2>
+ <p>Here are the lengths and widths of 14 imaginary leaves. Rotate the ruler until the marks on it spread out as much as possible. How close can you get to 97%?</p></div><button class="reset" id="p-reset">↺ Reset</button></div>
+ <div class="split">
+ <figure class="panel picture">
+  <div class="legend"><span><i class="dot"></i>14 leaves</span><span><i class="chosen"></i>Selected leaf</span><span><i class="shadow"></i>Shadow on ruler</span></div>
+  <svg viewBox="0 0 680 434" id="leaf-chart" role="img" aria-label="A leaf's length and width give it a position. Each dashed line leads to a mark on the ruler."></svg>
+  <figcaption>Tap a leaf to follow its shadow. Drag the blue ruler or use the angle slider.</figcaption>
+ </figure>
+ <aside class="panel">
+  <div class="metric"><div><b id="retained"></b><small>of the variation kept</small></div><svg viewBox="0 0 80 80" id="gauge" aria-hidden="true"></svg></div>
+  <div class="between"><label for="angle">Ruler angle</label><output id="angle-out" for="angle"></output></div>
+  <input type="range" id="angle" min="-90" max="90" step="0.1" value="-18">
+  <div class="ends"><span>−90°</span><span>Horizontal</span><span>90°</span></div>
+  <div class="choices"><button id="length">Length only</button><button id="width">Width only</button></div>
+  <button class="primary full" id="best">Find the best angle with PCA <span>→</span></button>
+  <p class="insight" id="p-note" aria-live="polite"></p>
+  <div class="sample"><div class="between"><label for="leaf">Follow a leaf</label><select id="leaf"></select></div>
+  <div id="leaf-score"></div></div>
+ </aside>
+ </div>
+ <div class="learn"><h3>What did we just do?</h3>
+ <p>Each measurement is a <b>dimension</b>. Dropping a leaf straight onto the ruler gives one position, its <b>projection</b>. The middle of the ruler represents the average leaf. Negative scores land to the left of zero on the scale below the graph.</p>
+ <p><b>Principal component analysis (PCA)</b> finds the direction that keeps the most variation. Variation measures how spread out the leaves are around their average. Keeping 97% of the variation still means losing some detail about each leaf.</p></div>
+ <details><summary>Where does the percentage come from?</summary><p>For each leaf, measure how far its shadow sits from the centre of the ruler. Multiply that distance by itself. Add up those results and divide by the corresponding total for the original dots in two dimensions. Multiply by 100 to get a percentage.</p><p>These are invented measurements in centimetres. Changing just one column to millimetres would change its influence. When units differ, consider putting the columns on comparable scales before using PCA.</p></details>
+ <a class="next" href="#directions">Why does PCA choose this direction? →</a>
+</section>
+<section id="directions" hidden>
+ <div class="intro"><div><h2 tabindex="-1">Which arrows keep their direction?</h2>
+ <p>Imagine stretching a picture more in directions where the dots are spread out. Try to make the gold arrow line up with the blue arrow after the stretch.</p></div><button class="reset" id="d-reset">↺ Reset</button></div>
+ <div class="split">
+ <figure class="panel picture"><div class="legend"><span><i class="dash blue"></i>Before</span><span><i class="dash gold"></i>After</span><span><i class="axes"></i>Principal directions</span></div>
+ <svg viewBox="0 0 640 390" id="eigen-chart" role="img" aria-label="A test arrow and its direction after applying the data's covariance matrix"></svg>
+ <figcaption>The arrows share a starting point. Both are drawn to a readable length so you can compare directions. The bars show how much variation lies along each principal direction.</figcaption></figure>
+ <aside class="panel">
+ <label for="pattern">Shape of the data</label><select class="wide" id="pattern"><option value="leaf">Leaf measurements</option><option value="down">Downward slope</option><option value="round">Perfect circle</option></select>
+ <div class="between"><label for="arrow">Starting direction</label><output for="arrow" id="arrow-out"></output></div>
+ <input id="arrow" type="range" min="-90" max="90" step=".1" value="-12">
+ <div class="choices"><button data-pc="0">Try PC1</button><button data-pc="1">Try PC2</button></div>
+ <div class="readout"><small>Turn after stretching</small><b id="turn"></b></div>
+ <div class="bars" id="eigen-bars"></div>
+ <p class="insight" aria-live="polite" id="d-note"></p></aside></div>
+ <div class="learn"><h3>Meet the two principal components</h3><p>An <b>eigenvector</b> is an arrow that stays on the same line after this stretch. Its <b>eigenvalue</b> tells us how much variation lies along it. PCA picks the direction with the most variation first. We call it <b>PC1</b>. The next direction, <b>PC2</b>, is at a right angle to the first and captures the remaining variation here.</p>
+ <p><b>Try the circle.</b> Every direction works equally well. There is no single best angle in this case.</p></div>
+ <details><summary>Optional maths behind the arrows</summary><p>Subtract the average of each column. The covariance matrix C summarises how much the measurements vary together. The blue arrow is v and the gold arrow points along Cv. For an eigenvector, Cv = λv. Its eigenvalue λ is the sample variance in that direction. The sign of an eigenvector can flip without changing the axis.</p></details>
+ <a class="next" href="#plane">What if we have three measurements? →</a>
+</section>
+<section id="plane" hidden>
+ <div class="intro"><div><h2 tabindex="-1">Can a flat map show a 3D cloud?</h2><p>Each dot represents a parcel with a length, width and height. Spin the cloud to see the distance to the sheet. Then flatten it to see which detail disappears.</p></div><button class="reset" id="space-reset">↺ Reset</button></div>
+ <div class="panel">
+ <div class="toolbar"><div><div class="between"><label for="rotation">Rotate the view</label><output for="rotation" id="rotation-out"></output></div><input type="range" min="-180" max="180" value="22" id="rotation"></div>
+ <div><div class="between"><label for="flatten">Move onto the sheet</label><output for="flatten" id="flatten-out"></output></div><input type="range" min="0" max="100" value="0" id="flatten"></div>
+ <button class="primary" id="play">Flatten the cloud →</button></div>
+ <div class="duo"><figure><h3>Three measurements</h3><svg viewBox="0 0 500 344" id="cloud" role="img" aria-label="Rotatable parcel cloud above and below a PC1 and PC2 sheet"></svg><figcaption>Drag to turn the view. Dashed lines trace the height lost when a dot moves to the sheet.</figcaption></figure>
+ <figure><h3>Two numbers on a map</h3><svg viewBox="0 0 500 344" id="flat" role="img" aria-label="Parcel scores on PC1 and PC2"></svg><figcaption>The gold parcel is the same in both views. Its position on the map stays fixed as its height changes.</figcaption></figure></div>
+ <div class="bars" id="cloud-bars"></div><p class="insight" id="space-note" aria-live="polite"></p>
+ </div>
+ <details><summary>How did PCA choose the sheet?</summary><p>The first two principal directions span a flat sheet called a plane. Of all such planes through the centre, this one has the least total squared distance from the dots. The third direction, PC3, sticks out of the sheet. The height we drop is a mix of the original measurements. It need not be the actual height of the parcel.</p></details>
+ <a class="next" href="#faces">Can we shrink a picture too? →</a>
+</section>
+<section id="faces" hidden>
+ <div class="intro"><div><h2 tabindex="-1">How many numbers make a smile?</h2><p>Each little face has 2,304 pixels. PCA studied 36 drawings and found patterns in how they differ. Start with the average face, then add patterns back one at a time.</p></div><button class="reset" id="face-reset">↺ Reset</button></div>
+ <div class="split">
+ <div class="panel"><div class="portraits">
+ <figure><canvas width="48" height="48" id="target" role="img" aria-label="The selected original drawing"></canvas><figcaption>Original</figcaption></figure>
+ <figure><canvas width="48" height="48" id="average" role="img" aria-label="Average of all 36 drawings"></canvas><figcaption>Average face</figcaption></figure>
+ <figure><canvas width="48" height="48" id="rebuilt" role="img" aria-label="Reconstruction using the chosen number of PCA components"></canvas><figcaption id="face-cap"></figcaption></figure>
+ </div><div class="between"><h3>Variation kept across all faces</h3><output id="percent"></output></div>
+ <svg viewBox="0 0 600 186" id="curve" role="img" aria-label="Cumulative explained variance as more principal components are included"></svg>
+ <p class="caption">The steeper the climb, the more variation each extra component captures.</p></div>
+ <aside class="panel"><label for="portrait">Choose a face</label><select class="wide" id="portrait"></select>
+ <div class="between"><label for="amount">Components kept</label><output for="amount" id="amount-out"></output></div>
+ <input type="range" id="amount" min="0" max="35" value="3">
+ <div class="choices"><button data-num="0">0</button><button data-num="3">3</button><button data-num="10">10</button><button data-num="35">35</button></div>
+ <button class="primary full" id="ninety">Keep at least 90% <span>→</span></button>
+ <div class="readout"><small>Average pixel error for this face</small><b id="face-error"></b></div>
+ <p class="insight" aria-live="polite" id="face-note"></p></aside></div>
+ <div class="learn"><h3>What is one component worth?</h3><p>Each component is a pattern of pixels that tend to change together. Each face gets one number per pattern, telling us how much to add or subtract from the average. With zero components every drawing becomes the same average face.</p>
+ <p>The curve measures the whole collection. For your picture, we average the size of each pixel’s brightness error and show it as a percentage of the full brightness range. Look at the eyes and mouth as you add patterns. Which detail can you recognise first?</p></div>
+ <details><summary>Does this tell us the file size?</summary><p>Rebuilding a face also requires the shared average and the patterns. The slider counts only the numbers for one face once those shared parts are available. Because the average was removed, these 36 drawings have at most 35 independent directions of variation. All 35 recover these training drawings up to rounding. A new drawing could still lose detail.</p></details>
+ <a class="next" href="#isomap">When does a straight ruler fall short? →</a>
+</section>
+<section id="isomap" hidden>
+ <div class="intro"><div><h2 tabindex="-1">Can you unroll a curved trail?</h2><p>Imagine a walk around a lake. Two stops can be close across the water but far apart on foot. How could one number tell you where you are on the walk?</p></div><button class="reset" id="path-reset">↺ Reset</button></div>
+ <div class="split"><figure class="panel picture">
+ <svg viewBox="0 0 630 430" id="path-chart" role="img" aria-label="A curved path with neighbour links, compared with 1D PCA and Isomap scores"></svg>
+ <figcaption>The colours follow the walk from A to B. Each row is stretched to its own width. Look at the order of the dots. Tap a stop to track it.</figcaption></figure>
+ <aside class="panel">
+ <div class="between"><label for="stop">Selected stop</label><output id="stop-out" for="stop"></output></div><input type="range" min="1" max="35" value="4" id="stop">
+ <div class="between"><label for="neighbours">Neighbours per stop</label><output for="neighbours" id="n-out"></output></div><input type="range" min="2" max="10" value="2" id="neighbours">
+ <div class="choices"><button data-k="2">2 neighbours</button><button data-k="8">8 neighbours</button></div>
+ <div class="readout"><small>Shortest connected walk from A to B</small><b id="distance"></b></div>
+ <p class="insight" id="path-note" aria-live="polite"></p>
+ </aside></div>
+ <div class="learn"><h3>Two ways to make a one-number map</h3><p><b>PCA</b> casts shadows onto a straight line. Different parts of the bend can land almost together. <b>Isomap</b> connects each dot to a few nearby dots, measures the shortest walks along those links and tries to keep those distances in the new map.</p><p>With too many neighbours, the computer can invent a shortcut across the lake. A method that can follow curves still needs a sensible idea of which places count as neighbours.</p></div>
+ <details><summary>What does the computer actually know?</summary><p>Both methods see only the two map coordinates. The stop numbers and colours are clues for you. The program builds an undirected graph, measures the shortest routes and uses classical multidimensional scaling to put those distances on one line. The units are invented for this example.</p></details>
+ <a class="next" href="#check">Check your understanding →</a>
+</section>
+<section id="check" hidden>
+ <div class="intro"><div><h2 tabindex="-1">What did the pictures show?</h2><p>Answer six questions. Follow a review link to repeat an experiment without losing your place.</p></div><button id="restart" class="reset">↺ Start again</button></div>
+ <div class="panel quiz"><div class="between"><b id="number"></b><b id="score"></b></div><h3 id="question" tabindex="-1"></h3><div id="answers"></div><p id="feedback" role="status"></p><button id="advance" class="primary" hidden>Next question →</button></div>
+</section>
+</main>
+<footer><div class="wrap"><a href="index.html">← All MLTools labs</a><span>Week 11 &nbsp; · &nbsp; Dimensionality Reduction</span></div></footer>
+</body></html>
