@@ -4,110 +4,105 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
   <title>Support Vector Machines &amp; Kernels · Week 08 | MLTools</title>
-  <meta name="description" content="A hands-on SVM lab. Sort fruit, find the widest margin, lift points into 3D and compare kernels. No coding required.">
-  <link rel="stylesheet" href="svm.css">
-  <script defer src="svm-model.js"></script>
-  <script defer src="svm.js"></script>
+  <meta name="description" content="A hands-on SVM lab. Build a road, lift homes into 3D, explore kernels and beat overfitting. No coding required.">
+  <link rel="stylesheet" href="svm.css?v=schools3">
+  <script defer src="svm-model.js?v=schools3"></script>
+  <script defer src="svm.js?v=schools3"></script>
 </head>
 <body>
 <a class="skip" href="#lesson">Skip to activity</a>
 <header>
   <div class="shell">
-    <div class="brandbar"><a class="brand" href="index.html"><i aria-hidden="true"><b></b><b></b><b></b></i>MLTools</a><span>Advanced Machine Learning</span><a class="home" href="index.html">All labs ↗</a></div>
-    <div class="hero"><div><p class="week">Week 08 <span>/</span> Interactive lab</p>
+    <div class="brandbar"><a class="brand" href="index.html"><i aria-hidden="true"><b></b><b></b><b></b></i>MLTools</a><span>Advanced Machine Learning</span><a class="home" href="index.html">All labs →</a></div>
+    <div class="hero"><div><p class="week">MLTools week 08 <span>/</span> ARU lecture 9</p>
       <h1>Support Vector Machines <span>&amp;</span> Kernels</h1></div>
       <div class="progress"><span id="part"></span><div id="steps" aria-hidden="true"></div></div>
     </div>
   </div>
 </header>
-<nav aria-label="Learning activities"><div class="shell" id="tabs">
- <a href="#margin">Find the margin</a><a href="#soft">Allow mistakes</a><a href="#lift">Lift the points</a><a href="#similarity">Explore similarity</a><a href="#kernels">Compare kernels</a><a href="#quiz">Quick check</a>
+<nav aria-label="Learning activities">
+<div class="shell planned" id="parts"><a href="#road">1 <span>Straight roads</span></a><a href="#lift">2 <span>Curved boundaries</span></a><a href="#kernels">3 <span>Choosing a model</span></a></div>
+<div class="shell" id="tabs"><a href="#road" data-part="0"><span>01</span> Build a road</a>
+<a href="#margin" data-part="0"><span>02</span> Widest road</a>
+<a href="#rotate" data-part="0"><span>03</span> Rotate the road</a>
+<a href="#soft" data-part="0"><span>04</span> Allow mistakes</a>
+<a href="#slack" data-part="0"><span>05</span> Move a house</a>
+<a href="#lift" data-part="1"><span>06</span> Lift the points</a>
+<a href="#trick" data-part="1"><span>07</span> Kernel trick</a>
+<a href="#similarity" data-part="1"><span>08</span> Explore influence</a>
+<a href="#kernels" data-part="2"><span>09</span> Compare kernels</a>
+<a href="#challenge" data-part="2"><span>10</span> Beat overfitting</a>
+<a href="#quiz" data-part="2"><span>11</span> Test yourself</a>
 </div></nav>
-<main id="lesson" class="shell" tabindex="-1">
-<noscript>This interactive lab needs JavaScript. Enable it and reload the page.</noscript>
-<section id="margin" class="lesson">
-  <div class="intro"><div><h2 tabindex="-1">Can you find a wider gap?</h2>
-    <p>Each shape represents one fruit. The line decides whether it is an apple or an orange. Keep apples above the line and oranges below it. How wide can you make the yellow strip?</p></div>
-    <button class="reset" id="margin-reset">↺ Reset</button></div>
-  <div class="workspace">
-    <figure class="panel fruit-panel">
-      <div class="legend"><span><i class="apple"></i>Apples</span><span><i class="orange"></i>Oranges</span><span><i class="line"></i>Decision boundary</span><span><i class="band"></i>Margin</span></div>
-      <canvas id="margin-view" aria-label="Apples and oranges plotted by weight and sweetness. Move the dividing line using the controls." role="img"></canvas>
-      <figcaption id="margin-caption">Drag the round handle to move the line. Use the tilt slider to change its angle.</figcaption>
-    </figure>
-    <div class="panel controls">
-      <h3>Your dividing line</h3>
-      <div class="stats"><div><small>Correctly sorted</small><b id="sorted"></b></div><div><small>Gap width</small><b id="gap"></b></div></div>
-      <div class="range"><label for="height">Move the line</label><output for="height" id="height-v"></output></div>
-      <input type="range" id="height" min="-120" max="120" step="1" value="14">
-      <div class="ends"><span>Lower</span><span>Higher</span></div>
-      <div class="range"><label for="tilt">Tilt the line</label><output for="tilt" id="tilt-v"></output></div>
-      <input type="range" id="tilt" min="-45" max="55" step="0.1" value="14">
-      <div class="ends"><span>Downhill</span><span>Uphill</span></div>
-      <button class="primary fill" id="best">Show the widest margin <span>→</span></button>
-      <p class="insight" id="margin-note" aria-live="polite"></p>
-    </div>
-  </div>
-  <div class="panel experiment"><div><h3>Which points hold the line in place?</h3><p>The line is the <strong>decision boundary</strong>. A <strong>support vector machine (SVM)</strong> finds the widest clear strip between these two groups. This is the <strong>maximum margin</strong>. The points holding its edges in place are the <strong>support vectors</strong>.</p></div>
-    <div class="options" aria-label="Change the training points" role="group"><button data-move="base">Original points</button><button data-move="far">Move a distant apple</button><button data-move="near">Move a support vector</button></div>
-  </div>
-  <details><summary>What does the gap measure?</summary><p>Imagine sliding two parallel rulers outwards from the line at the same speed. Stop when either ruler touches a fruit. The full distance between the rulers is the gap shown here. We measure at right angles to the line. If the line cuts through the groups, there is no clear gap.</p><p>Each fruit has two measurements, called <strong>features</strong>. These examples use made-up fruit and put both features on comparable scales. Otherwise, a change of units could change the distances and the fitted line.</p><p class="math">Optional maths · A line has score f(x) = w · x + b. Its normal vector w points across the line. When the two edges are f(x) = ±1, the full width is 2 / ‖w‖.</p></details>
-  <a class="next" href="#soft">What if one fruit is unusual? →</a>
-</section>
+<main id="lesson" class="shell" tabindex="-1"><noscript>This lab needs JavaScript. Enable it and reload the page.</noscript>
+<section id="road" class="lesson" hidden>
+ <div class="intro"><div><h2 tabindex="-1">Can you separate two neighbourhoods?</h2><p>Plan a road between 18 homes. Keep every teal home above the centre line and every orange home below it. A red cross marks a home on the wrong side.</p></div><button class="reset" id="road-reset">↺ Reset</button></div>
+<div class="workspace">
+ <figure class="panel fruit-panel"><div class="legend"><span><i class="house teal"></i><span class="posName">Teal homes</span></span><span><i class="house amber"></i><span class="negName">Orange homes</span></span><span><i class="line"></i>Road centre</span></div><canvas id="road-view" role="img" aria-label="Two neighbourhoods and a movable road. Use the position and tilt sliders."></canvas><figcaption>Drag the round handle or adjust the sliders. Each home stays where it is.</figcaption></figure>
+ <div class="panel controls"><h3>Your road</h3><div class="stats"><div><small>Correct side</small><b id="road-hit"></b></div><div><small>To fix</small><b id="road-miss"></b></div></div>
+ <div class="range"><label for="road-height">Move the road</label><output for="road-height" id="road-height-v"></output></div><input type="range" id="road-height" min="-130" max="130" step="1" value="56"><div class="ends"><span>Lower</span><span>Higher</span></div><div class="range"><label for="road-tilt">Tilt the road</label><output for="road-tilt" id="road-tilt-v"></output></div><input type="range" id="road-tilt" min="-45" max="55" step="0.5" value="-12"><div class="ends"><span>Downhill</span><span>Uphill</span></div>
+ <button id="hint-road" class="primary fill">Show one solution <span>→</span></button><p class="insight" id="road-note" aria-live="polite"></p></div></div>
+ <div class="panel experiment"><div><h3>How does a computer decide?</h3><p>Each home has two measurements, its position across the map and its position up the map. We call these <strong>features</strong>. The centre line is a <strong>decision boundary</strong>. Its two sides give two possible answers.</p></div>
+ <div><h3>Try a second solution</h3><p>Can you move the road a little and keep all 18 homes on the correct side? A support vector machine (SVM) helps us choose between successful roads.</p></div></div><div class="way start"><a class="next" href="#margin">Which road leaves the most space? →</a></div></section>
+
+<section id="margin" class="lesson" hidden>
+ <div class="intro"><div><h2 tabindex="-1">How wide can you make the road?</h2><p>Start with a line that separates both groups. Widen the yellow strip without letting it cover any <span class="things">homes</span>. The full width of the strip is the margin.</p></div><div class="options" role="group" aria-label="Choose an example"><button data-scene="town">Houses</button><button data-scene="fruit">Fruit</button></div><button class="reset" id="margin-reset">↺ Reset</button></div>
+<div class="workspace">
+ <figure class="panel fruit-panel"><div class="legend"><span><i class="house teal"></i><span class="posName">Teal homes</span></span><span><i class="house amber"></i><span class="negName">Orange homes</span></span><span><i class="line"></i>Centre line</span><span><i class="band"></i>Margin</span></div><canvas id="margin-view" role="img" aria-label="A road with dashed edges between the two groups. Use the position and tilt sliders."></canvas><figcaption id="margin-caption"></figcaption></figure>
+ <div class="panel controls"><h3>Your dividing line</h3><div class="stats"><div><small>Correctly sorted</small><b id="sorted"></b></div><div><small>Clear width</small><b id="gap"></b></div></div><div class="range"><label for="height">Move the line</label><output for="height" id="height-v"></output></div><input type="range" id="height" min="-120" max="120" step="1" value="14"><div class="ends"><span>Lower</span><span>Higher</span></div><div class="range"><label for="tilt">Tilt the line</label><output for="tilt" id="tilt-v"></output></div><input type="range" id="tilt" min="-45" max="55" step="0.1" value="14"><div class="ends"><span>Downhill</span><span>Uphill</span></div>
+ <button id="best" class="primary fill">Show the widest margin →</button><p class="insight" id="margin-note" aria-live="polite"></p></div></div>
+ <div class="panel experiment"><div><h3>Which points hold the road in place?</h3><p>The nearest points touch the edges of the widest clear road. These are its <strong>support vectors</strong>. Predict which move will change the road, then try each one.</p></div>
+ <div class="options" role="group" aria-label="Move one example and refit"><button data-move="base">Original points</button><button data-move="far">Move a distant home</button><button data-move="near">Move a support vector</button></div></div><details><summary>How do we measure the gap?</summary><p>Slide the two edges away from the centre at the same speed. Stop when either edge touches a point. Measure straight across, at right angles to the line. If a point is on the wrong side, there is no clear strip. All examples here use comparable scales. Changing units can change a fitted line.</p><p class="math">The score is f(x) = w · x + b. For a fitted SVM with edges f(x) = −1 and +1, full width = 2 / ‖w‖. <span id="margin-math"></span></p></details><div class="way"><a href="#road" class="back">← Build a road</a><a class="next" href="#rotate">What turns the road? →</a></div></section>
+
+<section id="rotate" class="lesson" hidden>
+ <div class="intro"><div><h2 tabindex="-1">What turns the road?</h2><p>Two weights control how much each direction matters. Choose a road shape, then move one slider at a time. The orange arrow points towards higher scores.</p></div><button class="reset" id="rotate-reset">↺ Reset</button></div>
+<div class="workspace"><figure class="panel"><canvas id="vector-view" role="img" aria-label="Weight arrow perpendicular to the dividing line on a square map."></canvas><figcaption id="vector-cap"></figcaption><div class="options" role="group" aria-label="Four coefficient examples"><button data-vector="x">Vertical</button><button data-vector="y">Horizontal</button><button data-vector="sum">Downhill</button><button data-vector="diff">Uphill</button></div></figure>
+<div class="panel controls"><h3>Choose the weights</h3><div class="range"><label for="beta1">Across the map (β₁)</label><output for="beta1" id="beta1-v"></output></div><input type="range" id="beta1" min="-2" max="2" step="0.1" value="1"><div class="range"><label for="beta2">Up the map (β₂)</label><output for="beta2" id="beta2-v"></output></div><input type="range" id="beta2" min="-2" max="2" step="0.1" value="0"><div class="range"><label for="bias">Shift the line (b)</label><output for="bias" id="bias-v"></output></div><input type="range" id="bias" min="-2" max="2" step="0.1" value="0">
+<div class="stats"><div><small>Width at scores ±1</small><b id="vec-width"></b></div><div><small>Arrow length</small><b id="vec-len"></b></div></div><p class="insight" id="vec-note" aria-live="polite"></p></div></div><details class="predict"><summary>Predict first <span>What happens if both weights are zero?</span></summary><p>Every location gets the same score, b. The model has no preferred direction and cannot draw a dividing road. Try it, then select a preset to bring the line back.</p></details><details><summary>How do weights become a line?</summary><p>The score tells us which side a location falls on. The centre has score 0. The dashed edges have scores −1 and +1. The arrow is the weight vector, perpendicular to the road. These are hand-picked weights, rather than a fitted model.</p><p class="math">f(x) = β₁x₁ + β₂x₂ + b. <span id="vec-formula"></span></p></details><div class="way"><a href="#margin" class="back">← Widest road</a><a class="next" href="#soft">What if a home gets in the way? →</a></div></section>
+
 <section id="soft" class="lesson" hidden>
-  <div class="intro"><div><h2 tabindex="-1">Should one unusual orange move the line?</h2><p>The star marks an unusually light orange. Change the cost of mistakes and watch the SVM fit a new boundary.</p></div><button class="reset" id="soft-reset">↺ Reset</button></div>
-  <div class="workspace">
-    <figure class="panel fruit-panel">
-      <div class="legend"><span><i class="apple"></i>Apples</span><span><i class="orange"></i>Oranges</span><span><i class="ring"></i>Support vector</span><span><i class="cross">×</i>Wrong side</span></div>
-      <canvas id="soft-view" role="img" aria-label="Fitted line with parallel dashed margin edges"></canvas>
-      <figcaption id="soft-caption"></figcaption>
-    </figure>
-    <div class="panel controls"><h3>How much should mistakes cost?</h3>
-      <div class="range"><label for="cost">Penalty (C)</label><output id="cost-v" for="cost"></output></div>
-      <input type="range" id="cost" min="-15" max="20" value="-10" step="1">
-      <div class="ends"><span>More forgiving</span><span>Stricter</span></div>
-      <div class="options presets"><button data-cost="-10">C = 0.1</button><button data-cost="0">C = 1</button><button data-cost="10">C = 10</button></div>
-      <label class="check"><input type="checkbox" checked id="outlier"> Include the unusual orange</label>
-      <div class="stats"><div><small>Wrong side</small><b id="mistakes"></b></div><div><small>Margin width</small><b id="width"></b></div></div>
-      <p class="insight" id="soft-note" aria-live="polite"></p>
-    </div>
-  </div>
-  <div class="panel experiment"><div><h3>Hard margin or soft margin?</h3><p>A <strong>hard margin</strong> requires every point to be on the right side and outside the strip or on its edge. If the groups overlap, that can be impossible. A <strong>soft margin</strong> allows points inside the strip and even on the wrong side, at a cost.</p></div>
-    <p>Small C gives the width of the margin more importance. Large C puts more weight on violations. Try 0.1 and 10 with the star switched on. Look at both the width and the errors.</p>
-  </div>
-  <details><summary>Why does a correctly sorted fruit sometimes carry a penalty?</summary>
-    <p>A point can be on the right side but too close to the line. The SVM charges a small penalty for that and a larger one if the point crosses the line. This is called <strong>hinge loss</strong>. A point beyond its own dashed edge has zero loss.</p>
-    <p class="math">Optional maths · Give an apple the label y = +1 and an orange y = −1. The loss is max(0, 1 − y f(x)). The SVM minimises ½‖w‖² + C × the sum of these losses.</p>
-    <p id="hinge"></p>
-  </details>
-  <a class="next" href="#lift">When a straight line cannot work →</a>
-</section>
+ <div class="intro"><div><h2 tabindex="-1">Should one unusual home move the road?</h2><p><span id="soft-intro"></span> A larger C makes it more expensive to cross a road edge. Predict what will happen to the width, then try C = 0.1, 1 and 10.</p></div><div class="options" role="group" aria-label="Choose an example"><button data-scene="town">Houses</button><button data-scene="fruit">Fruit</button></div><button class="reset" id="soft-reset">↺ Reset</button></div>
+<div class="scenario"><div class="options" role="group" aria-label="Choose the training data"><button data-case="clear">Separated groups</button><button data-case="odd">One unusual home</button><button data-case="conflict">Conflicting labels</button></div></div>
+<div class="workspace"><figure class="panel fruit-panel"><div class="legend"><span><i class="house teal"></i><span class="posName">Teal homes</span></span><span><i class="house amber"></i><span class="negName">Orange homes</span></span><span><i class="ring"></i>Support vector</span><span><i class="cross">×</i>Wrong side</span></div><canvas id="soft-view" role="img" aria-label="Fitted soft-margin road and circled support vectors."></canvas><figcaption id="soft-caption"></figcaption></figure>
+<div class="panel controls"><h3>How strict should the SVM be?</h3>
+<div class="range"><label for="cost">Penalty (C)</label><output for="cost" id="cost-v"></output></div><input type="range" id="cost" min="-15" max="20" step="1" value="-10"><div class="ends"><span>More forgiving</span><span>Stricter</span></div>
+<div class="options presets"><button data-cost="-10">C = 0.1</button><button data-cost="0">C = 1</button><button data-cost="10">C = 10</button></div>
+<div class="stats"><div><small>Wrong side</small><b id="mistakes"></b></div><div><small>Road width</small><b id="width"></b></div><div><small>Total slack</small><b id="total-slack"></b></div></div><p class="insight" id="soft-note" aria-live="polite"></p><p class="sub" id="hinge"></p></div></div>
+<div class="experiment panel"><div><h3>Hard margin or soft margin?</h3><p>A <strong>hard margin</strong> keeps every point on or beyond its own road edge. A <strong>soft margin</strong> lets points enter the road at a cost. <strong>Slack</strong> measures how far each point falls short of its own edge in score units.</p></div><p id="soft-why"></p></div>
+<h3 class="block-title">Same examples, three levels of strictness</h3>
+<div id="limit-series" class="comparison"><figure class="panel model"><h3>Small C = 0.1</h3><canvas id="limit-0" role="img" aria-label="Small C = 0.1 on the chosen data"></canvas><figcaption id="limit-cap-0"></figcaption></figure><figure class="panel model"><h3>Large C = 10</h3><canvas id="limit-1" role="img" aria-label="Large C = 10 on the chosen data"></canvas><figcaption id="limit-cap-1"></figcaption></figure><figure class="panel model"><h3>As C → ∞</h3><canvas id="limit-2" role="img" aria-label="As C → ∞ on the chosen data"></canvas><figcaption id="limit-cap-2"></figcaption></figure></div><p class="insight" id="limit-note" aria-live="polite"></p><details><summary>Does the road disappear when C gets very large?</summary><p>If a clean split is possible, the SVM can eventually remove every violation while keeping a positive width. With conflicting labels some slack must remain. The limiting width depends on the data. Here the last panel shows a solution that has reached the smallest possible total slack for this example.</p><p class="math">Minimise ½‖w‖² + C Σ ξᵢ, subject to yᵢ f(xᵢ) ≥ 1 − ξᵢ and ξᵢ ≥ 0. <span id="soft-eq"></span></p></details><div class="way"><a href="#rotate" class="back">← Rotate the road</a><a class="next" href="#slack">See what one violation costs →</a></div></section>
+
+<section id="slack" class="lesson" hidden>
+ <div class="intro"><div><h2 tabindex="-1">Can a correct prediction still cost something?</h2><p>Drag the teal home across the road. Its safe area starts at the upper dashed edge. Watch the cost start to rise before the prediction changes.</p></div><button class="reset" id="slack-reset">↺ Reset</button></div>
+<div class="workspace"><figure class="panel"><canvas id="slack-view" role="img" aria-label="A movable teal home above, inside or across a horizontal road."></canvas><figcaption id="slack-cap"></figcaption><div class="options" role="group" aria-label="Choose the position of the house"><button data-place="1.5">Safe</button><button data-place="1">At the edge</button><button data-place="0.5">Inside</button><button data-place="0">Centre</button><button data-place="-0.6">Wrong side</button></div></figure>
+<div class="panel controls"><h3>One home, one penalty</h3><div class="range"><label for="place">Position across the road</label><output for="place" id="place-v"></output></div><input type="range" id="place" min="-2" max="2" step="0.05" value="0.5"><div class="ends"><span>Orange side</span><span>Teal side</span></div><div class="range"><label for="slack-c">Cost per unit (C)</label><output for="slack-c" id="slack-c-v"></output></div><input type="range" id="slack-c" min="-10" max="10" step="1" value="0"><div class="ends"><span>0.1</span><span>10</span></div><div class="stats"><div><small>Slack (ξ)</small><b id="xi"></b></div><div><small>Penalty (C × ξ)</small><b id="xi-cost"></b></div></div><p class="insight" id="slack-note" aria-live="polite"></p></div></div>
+<div class="panel experiment"><div><h3>How much does this road cost?</h3><p>The road stays fixed. All other homes are safe. The first cost favours wider roads. The second charges for this home’s shortfall.</p><p class="sum" id="loss-sum"></p><p id="loss-label" class="sub"></p></div>
+<figure><canvas id="hinge-curve" role="img" aria-label="Hinge loss falls to zero at the correct edge and stays zero beyond it."></canvas><figcaption>The dot follows the home. This shape is called <strong>hinge loss</strong>.</figcaption></figure></div><details><summary>What does each value of slack mean?</summary><p>Slack is 0 on or beyond the correct edge, between 0 and 1 inside the road on the correct side, exactly 1 on the centre line, and above 1 on the wrong side.</p><p class="math">ξ = max(0, 1 − y f(x)). Here y = +1 and ‖w‖ = 1. <span id="hinge-eq"></span></p></details><div class="way"><a href="#soft" class="back">← Allow mistakes</a><a class="next" href="#lift">Can a road separate the middle from both ends? →</a></div></section>
+
 <section id="lift" class="lesson" hidden>
-  <div class="intro"><div><h2 tabindex="-1">Can a new measurement help?</h2><p id="lift-prompt"></p></div>
-    <div class="options" role="group" aria-label="Feature transformation"><button data-lift="row">Row to curve</button><button data-lift="circle">Ring to 3D</button></div>
-  </div>
-  <div class="panel lift-work">
-    <div class="lift-tools">
-      <button class="primary" id="play-lift">▶ Lift the points</button>
-      <div class="stretch"><div class="range"><label for="lift-level">Lift</label><output id="lift-v" for="lift-level"></output></div><input id="lift-level" type="range" value="0" min="0" max="100"></div>
-      <div class="stretch" id="rotate-tools" hidden><div class="range"><label for="rotate">Rotate view</label><output id="rotate-v" for="rotate"></output></div><input type="range" id="rotate" min="-180" max="180" value="-22"></div>
-      <button class="reset" id="lift-reset">↺ Reset</button>
-    </div>
-    <div class="duo">
-      <figure><h3>Original view</h3><canvas id="original" role="img" aria-label="Original points and the rule seen in their original coordinates"></canvas><figcaption id="original-caption"></figcaption></figure>
-      <figure><h3 id="lift-title">With a new measurement</h3><canvas id="lifted" role="img" aria-label="Lifted points separated by a horizontal boundary"></canvas><figcaption id="lifted-caption"></figcaption></figure>
-    </div>
-    <p class="insight" id="lift-note" aria-live="polite"></p>
-  </div>
-  <details><summary>How is this related to the kernel trick?</summary>
-    <p>We have built a new feature by hand. A <strong>kernel</strong> lets an SVM compare two examples as though we had added features, without having to write down all those extra measurements. A straight division in that new view can look curved in the original one.</p>
-    <p class="math" id="lift-maths"></p>
-  </details>
-  <a class="next" href="#similarity">See how a kernel compares two films →</a>
-</section>
+ <div class="intro"><div><h2 tabindex="-1">Who walks to school?</h2><p><span id="lift-prompt"></span></p></div><div class="options" role="group" aria-label="Feature transformation"><button data-lift="row">School street</button><button data-lift="circle">Town in 3D</button></div></div>
+<div class="panel lift-work">
+<div class="lift-tools"><button class="primary" id="play-lift">▶ Lift the points</button><div class="stretch"><div class="range"><label for="lift-level">Lift</label><output for="lift-level" id="lift-level-v"></output></div><input type="range" id="lift-level" min="0" max="100" step="1" value="0"></div><div class="stretch" id="rotate-tools" hidden><div class="range"><label for="azimuth">Rotate view</label><output for="azimuth" id="azimuth-v"></output></div><input type="range" id="azimuth" min="-180" max="180" step="1" value="-22"></div><button class="reset" id="lift-reset">↺ Reset</button></div>
+<div class="legend lift-legend"><span><i class="apple"></i>Walk</span><span><i class="orange"></i>Bus</span><span><i class="probe"></i>New home</span></div>
+<div class="duo" id="lift-pair"><figure><h3 id="original-title">On the street</h3><canvas id="original" role="img" aria-label="Homes on the street or town map, with predicted regions."></canvas><figcaption id="original-caption"></figcaption></figure><figure><h3 id="lift-title">Give each home a height</h3><canvas id="lifted" role="img" aria-label="A new height separates the groups with a straight line or a flat sheet."></canvas><figcaption id="lifted-caption"></figcaption></figure></div>
+<div class="probe-control" id="cut-tools"><div><div class="range"><label for="street-cut">Move the cut</label><output for="street-cut" id="street-cut-v"></output></div><input type="range" id="street-cut" min="-3.5" max="3.5" step="1" value="-1.5"></div><div id="cut-result" role="status"></div></div>
+<div class="probe-control" id="probe-tools"><div><div class="range"><label for="home-x">Move a new home</label><output for="home-x" id="home-x-v"></output></div><input type="range" id="home-x" min="-4" max="4" step="0.05" value="1.5"></div><div id="travel" role="status"></div></div>
+<p class="insight" id="lift-note" aria-live="polite"></p></div>
+<div class="panel experiment"><div><h3 id="lift-question"></h3><p id="lift-answer"></p></div><div id="lift-actions"><div class="options" role="group" aria-label="Explore the transformation"><button data-stage="0">1. Try one cut</button><button data-stage="50">2. Add height</button><button data-stage="100">3. Fit the road</button></div><button id="trace">4. Trace both cuts</button></div></div><details><summary>What happened to the original measurements?</summary><p>A feature is a measurement. Adding height creates a new way to describe each home. The original locations stay fixed. The lift slider animates this change. Its halfway positions show the geometry, not extra observations.</p><p class="math"><span id="lift-maths"></span></p></details><div class="way"><a href="#slack" class="back">← Move a house</a><a class="next" href="#trick">5. Discover the kernel trick →</a></div></section>
+
+<section id="trick" class="lesson" hidden>
+ <div class="intro"><div><h2 tabindex="-1">Can we skip the extra measurements?</h2><p>A kernel compares two homes without listing their extra measurements. Predict whether both scores will still match if one home moves west of school. Then try it.</p></div><button class="reset" id="trick-reset">↺ Reset</button></div>
+<div class="panel"><div class="pair-inputs"><div><div class="range"><label for="home-a">Home A</label><output for="home-a" id="home-a-v"></output></div><input type="range" id="home-a" min="-4" max="4" step="0.5" value="2"></div><div><div class="range"><label for="home-b">Home B</label><output for="home-b" id="home-b-v"></output></div><input type="range" id="home-b" min="-4" max="4" step="0.5" value="3"></div></div><canvas id="pair-map" role="img" aria-label="Two selected locations on the school street."></canvas></div>
+<div class="duo calculations"><div class="panel"><h3>Using position and height</h3><p>Find both heights. Multiply matching measurements, then add.</p><div id="explicit-work"></div></div>
+<div class="panel"><h3>Using the kernel</h3><p>Multiply the positions first. Add the square of that one result.</p><div id="shortcut-work"></div></div></div>
+<p class="insight" id="pair-note" aria-live="polite"></p><div class="panel experiment"><div><h3>How is this useful?</h3><p>Two heights are easy. Imagine a million new measurements. A kernel can compare examples without building that whole list. The SVM combines comparisons with its support vectors to choose a side.</p></div><div><h3>6. From a street to a town</h3><p>Can a flat sheet in 3D separate the homes inside a circle from those outside?</p><a href="#town" class="next">Lift the town into 3D →</a></div></div><details><summary>Which kernel gives this shortcut?</summary><p>A kernel is a rule for comparing two examples. The score here can be negative or greater than one. It is not a probability. Other kernels use other rules.</p><p class="math">For the features (x, x²), K(x, z) = xz + x²z² = xz + (xz)². <span id="pair-eq"></span></p></details><div class="way"><a href="#lift" class="back">← Lift the points</a><a class="next" href="#similarity">How far does each home’s influence reach? →</a></div></section>
+
 <section id="similarity" class="lesson" hidden>
-  <div class="intro"><div><h2 tabindex="-1">Which film is most similar?</h2><p>A kernel gives two examples a similarity score. Drag the orange marker or use the sliders to compare a new film with three fictional films using budget and audience rating.</p></div><button class="reset" id="film-reset">↺ Reset</button></div>
-  <div class="workspace">
+ <div class="intro"><div><h2 tabindex="-1">How far does one home’s influence reach?</h2><p><span id="influence-intro"></span></p></div><div class="options" role="group" aria-label="Choose a similarity example"><button data-influence="homes">Houses</button><button data-influence="film">Films</button></div><button class="reset" id="influence-reset">↺ Reset</button></div>
+<div id="influence-homes"><div class="workspace"><figure class="panel"><canvas id="influence-map" role="img" aria-label="Houses with influence fading with distance. Select a house or use the controls."></canvas><figcaption id="influence-cap"></figcaption><div class="legend"><span><i class="apple"></i>Teal side</span><span><i class="orange"></i>Orange side</span><span><i class="ring"></i>Support vector</span><span><i class="probe"></i>New home</span></div></figure>
+<div class="panel controls"><h3>Explore one influence</h3><label class="sub" for="source-house">Reference home</label><select id="source-house"></select><div class="range"><label for="house-gamma">Reach (gamma)</label><output for="house-gamma" id="house-gamma-v"></output></div><input type="range" id="house-gamma" min="-15" max="15" step="1" value="0"><div class="ends"><span>Wide influence</span><span>Local influence</span></div><div class="range"><label for="test-x">New home across</label><output for="test-x" id="test-x-v"></output></div><input type="range" id="test-x" min="-2" max="2" step="0.05" value="0.35"><div class="range"><label for="test-y">New home up</label><output for="test-y" id="test-y-v"></output></div><input type="range" id="test-y" min="-1.5" max="1.5" step="0.05" value="0.35"><button id="combine" aria-pressed="false" class="primary fill">Combine all influences →</button><p class="insight" id="influence-note" aria-live="polite"></p></div></div>
+<div class="panel experiment"><div><h3 id="impact-title">Why does distance matter?</h3><p id="impact-copy"></p></div><div id="impact-bars"></div></div>
+<details><summary>Why can the nearest home lose?</summary><p>The radial basis function (RBF) kernel gives nearby examples a high similarity. Larger gamma makes similarity fade faster. A trained SVM weights each support vector’s comparison, adds the contributions and includes a shift. Adding more homes of one type does not guarantee a win.</p><p class="math">K(x, z) = exp(−γ × distance²). <span id="influence-eq"></span></p></details></div><div id="influence-films" hidden><div class="workspace">
     <figure class="panel"><h3>Film map</h3><canvas id="films" role="img" aria-label="Film similarities by budget and audience rating"></canvas>
     <figcaption>The shaded area shows the reach of the new film. A reference film closer to the centre gets a higher similarity score.</figcaption></figure>
     <div class="panel controls"><h3>New film</h3>
@@ -123,8 +118,7 @@
     <figure><canvas id="bell" role="img" aria-label="Similarity declines with distance. The green curve uses your gamma value."></canvas><figcaption class="curve-key"><span>Grey curve · gamma 1</span><strong id="curve-gamma"></strong></figcaption></figure>
   </div>
   <details><summary>How are the scores calculated?</summary><p>First put both features on comparable scales. Here a difference of £40 million counts the same as a difference of four rating points. Then measure the distance between the films using these scales. The map is wider than it is tall, so use the axis values when you compare distances.</p><p class="math">Optional maths · RBF similarity = exp(−γ × distance²). The symbol γ means gamma. In an RBF SVM, support vectors act as reference points with learned weights.</p></details>
-  <a class="next" href="#kernels">Compare three kernels on the same points →</a>
-</section>
+  </div><div class="way"><a href="#trick" class="back">← Kernel trick</a><a class="next" href="#kernels">Compare three kinds of boundary →</a></div></section>
 <section id="kernels" class="lesson" hidden>
   <div class="intro"><div><h2 tabindex="-1">Which boundary fits the pattern?</h2><p>Each SVM learns from the same 36 points. The background colour shows which group it predicts in each region. Tap a graph to test the same new point on all three models.</p></div><button class="reset" id="kernel-reset">↺ Reset</button></div>
   <div class="panel tune">
@@ -145,17 +139,17 @@
     <p>A boundary can twist around training points and do worse on new ones. This is <strong>overfitting</strong>. Compare settings on validation data or with cross-validation. Save a separate test set for one final check after choosing the model.</p>
     <p class="math">Optional maths · The linear kernel uses the dot product x · z. The polynomial model uses (1 + x · z / 2)<sup>d</sup>, where d is the degree. RBF uses exp(−γ‖x − z‖²). Every graph shows the fitted decision boundary where the model score is zero.</p>
   </details>
-  <a class="next" href="#quiz">Check your understanding →</a>
-</section>
+  <details class="predict"><summary>Predict first <span>Which kernels could enclose the centre of a ring?</span></summary><p>The polynomial and RBF models can bend round the centre. The linear model has one straight cut. Switch to two groups and see when a simpler rule works just as well.</p></details><div class="way"><a href="#similarity" class="back">← Explore influence</a><a class="next" href="#challenge">Can perfect training hide a problem? →</a></div></section>
+
+<section id="challenge" class="lesson" hidden>
+ <div class="intro"><div><h2 tabindex="-1">Can a perfect score be misleading?</h2><p>An SVM has practised on 36 points shaped like two crescents. Keep C at 2. Can you fit all 36 and still get fewer than 100 of the 120 new points right?</p></div><button class="reset" id="challenge-reset">↺ Reset</button></div>
+<div class="workspace"><figure class="panel challenge-fig"><canvas id="trial-view" role="img" aria-label="RBF predictions for the training and validation crescents."></canvas><figcaption id="trial-caption"></figcaption><label class="check"><input id="trial-check" type="checkbox" checked> Show the 120 new points</label></figure>
+<div class="panel controls"><h3 id="mission">1. Make the model overfit</h3><div class="range"><label for="trial-gamma">RBF gamma</label><output for="trial-gamma" id="trial-gamma-v"></output></div><input type="range" id="trial-gamma" min="-15" max="20" step="1" value="0"><div class="ends"><span>Broader reach</span><span>More local</span></div><div class="options" role="group" aria-label="Try gamma presets"><button data-trial="-10">0.1</button><button data-trial="0">1</button><button data-trial="5">3.2</button><button data-trial="15">32</button><button data-trial="20">100</button></div><div class="stats"><div><small>Training</small><b id="trial-train"></b></div><div><small>Validation</small><b id="trial-valid"></b></div></div><p class="insight" id="trial-feedback" aria-live="polite"></p><button class="primary fill" id="save-trial">Check my model →</button><p class="sub" id="mission-note" role="status"></p></div></div>
+<div class="panel experiment"><div><h3>What changed as you tuned gamma?</h3><p>Training points helped fit the boundary. Validation points show how well it works on new examples. A growing gap between the two scores can mean <strong>overfitting</strong>.</p><p class="sub" id="trial-history"></p></div><figure><canvas id="trial-curve" role="img" aria-label="Training and validation accuracy as gamma increases."></canvas><figcaption>Solid teal shows training. Dashed orange shows validation. Both use percentages.</figcaption></figure></div><details><summary>Which results can I trust?</summary><p>These results describe one simulated dataset. Use validation or cross-validation while choosing settings. Keep a separate test set for one final assessment. <a href="data-splitting.html">Practise splitting data</a>, <a href="regularisation.html">revisit regularisation</a> or <a href="classification-evaluation.html">explore evaluation</a>.</p></details><div class="way"><a href="#kernels" class="back">← Compare kernels</a><a class="next" href="#quiz">Test your reasoning →</a></div></section>
+
 <section id="quiz" class="lesson" hidden>
-  <div class="intro"><div><h2 tabindex="-1">Quick check</h2><p>Try six questions. After each answer you can revisit the experiment and come back here.</p></div><button id="restart" class="reset">↺ Start again</button></div>
-  <div class="panel quiz-body">
-    <div class="quiz-meta"><b id="q-number"></b><span id="score"></span></div>
-    <h3 id="question" tabindex="-1"></h3><div id="choices"></div>
-    <div id="feedback" role="status"></div><button class="primary" id="advance" hidden>Next question →</button>
-  </div>
-</section>
-</main>
-<footer><div class="shell" style="flex-wrap:wrap"><a href="classification-evaluation.html">← Week 07 · Classification evaluation</a><a href="index.html">MLTools home ↗</a><a href="machine-learning-in-motion.html">Week 12 · Final challenge →</a></div></footer>
-</body>
-</html>
+ <div class="intro"><div><h2 tabindex="-1">Can you explain the decision?</h2><p>Try 11 short questions about the experiments. After answering, you can revisit the experiment without losing your place.</p></div><button id="restart" class="reset">↺ Start again</button></div>
+<div class="panel quiz-body"><div class="quiz-meta"><b id="q-number"></b><span id="score"></span></div><h3 id="question" tabindex="-1"></h3><canvas id="quiz-view" role="img" hidden></canvas><div id="choices"></div><div id="feedback" role="status"></div><button class="primary" id="advance" hidden>Next question →</button></div>
+<div class="panel experiment"><div><h3>Run the same experiments in Colab</h3><p>Optional Python practical. Click the play button beside each example. Everything you need is in the notebook, including the same 36 training points.</p></div><div class="options"><a class="primary notebook" href="https://colab.research.google.com/github/kirtiprakash/MLTools/blob/main/SVM_Colab.ipynb" target="_blank" rel="noopener">Open in Colab →</a><a href="SVM_Colab.ipynb" download>Download notebook</a></div></div>
+<div class="way"><a class="back" href="#challenge">← Beat overfitting</a><a class="next" href="machine-learning-in-motion.html">Try the final challenge →</a></div></section>
+</main><footer><div class="shell" style="flex-wrap:wrap"><a href="classification-evaluation.html">← Week 07 · Classification evaluation</a><a href="index.html">MLTools home →</a><a href="SVM_Colab.ipynb" download>Download the SVM notebook ↓</a><a href="machine-learning-in-motion.html">Week 12 · Final challenge →</a></div></footer></body></html>

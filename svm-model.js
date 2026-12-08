@@ -41,7 +41,7 @@ const SVM = (() => {
       return sum;
     };
     const predict=p=>score(p)>=0 ? 1 : -1;
-    return {score,predict,sv,w,bias,gap};
+    return {score,predict,sv,w,bias,gap,alpha,kernel};
   }
 
   const fruit=[

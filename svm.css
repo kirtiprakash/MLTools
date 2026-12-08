@@ -182,3 +182,155 @@ footer a{color:#d7e8ec;font-size:.88rem}
 }
 @media(max-width:390px){.brandbar>span{display:none}#tabs{grid-template-columns:1fr 1fr}.intro p{font-size:.9rem}}
 @media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important}}
+
+/* Each part shows only its own activities, leaving room for the experiment. */
+#parts{display:flex;gap:28px;border-bottom:1px solid var(--edge);padding:11px 0}
+#parts a{display:flex;gap:8px;align-items:center;font-size:.9rem;line-height:1.25;color:var(--soft);text-decoration:none;font-weight:600}
+#parts a::first-letter{font-weight:bold}
+#parts a[aria-current],#parts a:hover{color:var(--green)}
+#parts a[aria-current] span{font-weight:750}
+#parts a[aria-current]{background:#e5f3ee;padding:5px 10px;margin:-5px -10px;border-radius:6px}
+#tabs a{padding:11px 0 9px}
+#tabs a span{font-size:.78rem;color:#607872;margin-right:3px;font-weight:500}
+#tabs a[aria-current] span{color:var(--green);font-weight:700}
+.intro>div:first-child{flex:1;min-width:0}
+.intro .options,.intro .reset{flex-shrink:0}
+.intro .options{justify-content:flex-end}
+.intro .reset{margin-left:auto}
+.intro>.options+.reset{margin-left:0}
+#steps i{width:14px}
+.way{display:flex;justify-content:space-between;gap:20px;align-items:baseline;margin-top:23px}
+.way .next{margin:0;text-align:right}
+.way.start{justify-content:end}
+.back{font-size:.89rem;color:var(--soft)}
+.house{width:15px;height:15px;clip-path:polygon(0% 46%,50% 0%,100% 46%,100% 100%,62% 100%,62% 64%,38% 64%,38% 100%,0% 100%)}
+.teal{background:#128975}.amber{background:#df7333}
+#road-view,#slack-view{cursor:ns-resize;touch-action:none}
+#original,#lifted,#influence-map{cursor:crosshair;touch-action:none}
+#vector-view{aspect-ratio:720/420}
+#slack-view{aspect-ratio:690/420}
+#hinge-curve{aspect-ratio:460/176}
+#influence-map{aspect-ratio:640/480;border-radius:9px}
+#influence-homes .controls h3{margin-bottom:12px}
+#impact-bars .matches{grid-template-columns:minmax(105px,1.1fr) 1.4fr 54px}
+#pair-map{aspect-ratio:1000/105}
+#trial-view{aspect-ratio:1/1;max-width:435px;margin:auto;border-radius:8px}
+#trial-curve{aspect-ratio:480/220}
+#quiz-view{aspect-ratio:640/174;max-width:590px;background:#f5f9f7;margin:18px auto 0;border-radius:8px}
+#vector-view+.options,.scenario,.block-title{margin-bottom:14px}
+.scenario .options{gap:9px}.block-title{margin-top:26px}
+#soft .stats>div{padding:11px 9px}
+#soft .stats small{font-size:.78rem}
+#soft .stats b{font-size:1.35rem}
+#soft .sub{font-size:.9rem}
+#limit-series figure{gap:8px}
+#limit-series canvas{margin:0;aspect-ratio:720/456;cursor:default}
+#limit-series h3{font-size:1.05rem}
+#limit-series figcaption{font-variant-numeric:tabular-nums;font-size:.87rem}
+.predict summary span{font-weight:400;color:var(--soft);margin-left:10px}
+.sum{font-size:clamp(1.4rem,2.2vw,2rem)!important;letter-spacing:-.02em;font-weight:700;color:var(--green)!important;font-variant-numeric:tabular-nums}
+.lift-legend{margin-top:16px;justify-content:center}
+#lift-pair{padding-top:12px;align-items:start}
+#lift-pair figure{min-width:0}
+#lift-pair h3{text-align:center;font-size:1.07rem}
+#lift-pair canvas{aspect-ratio:520/350}
+#lift-pair:not(.town-map) #original{aspect-ratio:520/206;margin-block:calc(13.85% + 12px)}
+#lift-pair figcaption{text-align:center;max-width:54ch;margin:auto}
+#lift-actions{display:flex;flex-direction:column;gap:7px}
+#lift-actions .options{justify-content:start}
+#lift-actions .options button{flex:auto}
+#lift .way{margin-top:18px}
+.probe-control,.pair-inputs{display:grid;grid-template-columns:1fr 1fr;align-items:center;gap:24px}
+.probe-control{border-top:1px solid var(--edge);margin-top:16px;padding-top:14px}
+.probe-control>div:last-child{color:var(--green);font-weight:650;font-size:.99rem}
+.probe-control .range,.pair-inputs .range{margin-top:0}
+.calculations{padding-top:16px}
+.calculations p{color:var(--soft);font-size:.95rem;min-height:3.4em}
+.calculations .panel>div>div{display:flex;justify-content:space-between;padding:10px 0;gap:15px;border-bottom:1px solid var(--edge);font-variant-numeric:tabular-nums}
+.calculations .panel>div>div:last-child{border-bottom:none;color:var(--green);font-size:1.12rem;font-weight:bold;padding-bottom:0}
+.calculations b{text-align:right}
+#pair-note{background:#e3f2eb;padding:12px 16px}
+#challenge .options{margin-top:13px}
+#challenge .check{margin:0}
+#challenge .intro p{max-width:92ch}
+#challenge .stats b{font-size:1.5rem}
+#trial-curve{margin-bottom:6px}
+#quiz .quiz-body{margin-inline:auto}
+.notebook{display:inline-flex;align-items:center;text-decoration:none;font-size:.96rem;padding:10px 16px;border-radius:8px}
+#quiz .options{gap:15px}
+@media(max-width:1000px){
+  #parts{gap:24px}
+  #steps i{width:10px}
+  #tabs{column-gap:19px}
+  #soft .stats{gap:5px}#soft .stats div{padding:8px 5px}
+  #soft .stats b{font-size:1.17rem}
+  #soft .stats small{font-size:.73rem}
+  .intro{flex-wrap:wrap}
+  .intro>div:first-child{flex:1 1 54%}
+}
+@media(max-width:800px){
+  #parts{gap:8px;display:grid;grid-template-columns:1fr 1.22fr 1.18fr;text-align:center;padding:8px 0}
+  #parts a{justify-content:center;gap:5px;font-size:.82rem;padding:7px 5px}
+  #parts a[aria-current]{margin:0;padding:7px 5px}
+  #tabs{display:flex;align-items:center;justify-content:flex-start;gap:0 17px}
+  #tabs a{font-size:.84rem;letter-spacing:0;padding:8px 0 6px}
+  .intro>div:first-child{flex-basis:calc(100% - 100px)}
+  .intro .options{justify-content:start}
+  .intro>.options+.reset{margin-left:auto}
+  #margin .intro>div:first-child,#soft .intro>div:first-child,#similarity .intro>div:first-child,#lift .intro>div:first-child{flex-basis:100%}
+  #limit-series{grid-template-columns:repeat(3,minmax(0,1fr))}
+  #limit-series .panel{padding:9px}
+  #limit-series h3{font-size:.98rem}
+  #limit-series figcaption{font-size:.8rem}
+  #lift-pair{gap:14px}
+  #lift-pair:not(.town-map) #original{margin-block:4px}
+  #lift-pair canvas{margin:5px auto}
+  #lift-pair figure{width:100%;margin:auto}
+  #lift-pair:not(.town-map) #original,#lift-pair #lifted,#lift-pair.town-map #original{max-width:435px}
+  #lift-pair h3{font-size:.96rem}
+  .probe-control{grid-template-columns:1fr;gap:4px;padding-top:9px;margin-top:10px}
+  .probe-control>div:last-child{font-size:.89rem}
+  .lift-tools{gap:8px 14px}
+  .calculation p{min-height:0}
+  .calculation .panel{padding:13px}
+  .calculations{gap:12px}
+  .pair-inputs{gap:15px}
+  #pair-map{margin-top:9px}
+}
+@media(max-width:560px){
+  #parts a{line-height:1.22;font-size:.75rem;gap:4px}
+  #tabs{column-gap:15px}#tabs a{font-size:.8rem}#tabs a span{display:none}
+  .intro>.options+.reset{margin-left:auto}
+  .intro .options button,.scenario button{padding:7px 9px}
+  .way{gap:13px}.way .back{min-width:26%;font-size:.81rem}.way .next{font-size:.9rem}
+  #limit-series{grid-template-columns:1fr;gap:9px}
+  #limit-series .panel{display:grid;grid-template-columns:1.05fr 1fr;gap:3px 11px}
+  #limit-series canvas{grid-row:1/3;align-self:center;width:100%}
+  #limit-series h3{align-self:end}#limit-series figcaption{align-self:start}
+  .lift-tools .stretch{flex:1 1 43%;min-width:105px}
+  #lift .lift-work{padding:11px}
+  .lift-tools{padding-bottom:9px;justify-content:space-between}
+  .lift-legend{margin-top:10px}
+  .calculations .panel>div>div{font-size:.89rem}
+  .calculations .panel>div>div:last-child{font-size:1rem}
+  .calculations p{min-height:0;font-size:.9rem}
+  #soft .stats>div{padding:10px 6px}
+  #soft .stats b{font-size:1.14rem}
+  #challenge .stats b{font-size:1.3rem}
+  #pair-map{aspect-ratio:1000/155}
+  .pair-inputs .range label{font-size:.82rem}
+  .pair-inputs output{font-size:.84rem}
+  .predict summary span{margin:5px 0 0;display:block}
+}
+@media(max-width:380px){
+  #parts{gap:2px}#parts a{font-size:.72rem;padding:6px 2px}#parts a[aria-current]{padding:6px 2px}
+  #tabs{column-gap:12px}#tabs a{font-size:.76rem}
+  .intro .options button{font-size:.77rem}
+  #lift .options button{font-size:.8rem}
+  .legend{gap:4px 9px}
+  .range label{font-size:.86rem}
+  .way{flex-wrap:wrap}
+  .way .next{margin-left:auto}
+}
+@media(max-width:560px){#pair-map{aspect-ratio:520/105}}
+@media(min-width:561px) and (max-width:800px){#pair-map{aspect-ratio:1000/105}}
