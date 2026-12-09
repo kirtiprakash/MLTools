@@ -11,3 +11,7 @@ Shared benchmark partitions use seed 2026. Malignant is the positive class for b
 
 ## Capstone
 [Model Comparison & Selection](model-comparison.html) brings together classification, regression, shared partitions, training-set size, scaling, equal-candidate cross-validation, measured browser timing and prediction explanations. The test reveal uses the existing dataset-specific browser reminder; no genuine blind holdout is implied.
+
+
+## References
+The [homepage reference library](https://kirtiprakash.github.io/MLTools/index.html#references) contains 114 selected textbooks and landmark publications organised by the learning pathway, with DOI and source links. A plain-text copy is available in `references.txt`.

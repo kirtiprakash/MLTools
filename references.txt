@@ -1,0 +1,481 @@
+MLTools — References and recommended reading
+A curated bibliography; publication DOIs and source links where established.
+
+Essential textbooks
+James, Witten, Hastie, Tibshirani & Taylor (2023). An Introduction to Statistical Learning: with Applications in Python. Springer.
+Source: https://www.statlearning.com/
+DOI: https://doi.org/10.1007/978-3-031-38747-0
+Why read it: Recommended starting point: regression, classification, resampling, trees and unsupervised learning.
+
+Hastie, Tibshirani & Friedman (2009). The Elements of Statistical Learning: Data Mining, Inference, and Prediction. 2nd ed., Springer.
+Source: https://hastie.su.domains/ElemStatLearn/
+DOI: https://doi.org/10.1007/978-0-387-84858-7
+Why read it: A deeper reference for classical statistical learning.
+
+Bishop (2006). Pattern Recognition and Machine Learning. Springer.
+Source: https://www.microsoft.com/en-us/research/publication/pattern-recognition-machine-learning/
+Why read it: Probabilistic models, mixtures, kernels and neural networks.
+
+Murphy (2022). Probabilistic Machine Learning: An Introduction. MIT Press.
+Source: https://probml.github.io/pml-book/book1.html
+Why read it: A unified probabilistic view of machine learning.
+
+Murphy (2023). Probabilistic Machine Learning: Advanced Topics. MIT Press.
+Source: https://probml.github.io/pml-book/book2.html
+Why read it: Advanced inference, representation learning and decision-making.
+
+Mitchell (1997). Machine Learning. McGraw-Hill.
+Source: https://www.cs.cmu.edu/~tom/mlbook.html
+Why read it: A classic account of concept learning, trees, neural networks and generalisation.
+
+Russell & Norvig (2020). Artificial Intelligence: A Modern Approach. 4th US ed., Pearson.
+Source: https://aima.cs.berkeley.edu/
+Why read it: Search, reasoning, planning, learning and intelligent agents.
+
+Deisenroth, Faisal & Ong (2020). Mathematics for Machine Learning. Cambridge University Press.
+Source: https://mml-book.github.io/
+DOI: https://doi.org/10.1017/9781108679930
+Why read it: Optional mathematical foundations: linear algebra, probability and optimisation.
+
+Shalev-Shwartz & Ben-David (2014). Understanding Machine Learning: From Theory to Algorithms. Cambridge University Press.
+Source: https://www.cs.huji.ac.il/~shais/UnderstandingMachineLearning/
+DOI: https://doi.org/10.1017/CBO9781107298019
+Why read it: Learning theory, generalisation and algorithmic principles.
+
+MacKay (2003). Information Theory, Inference, and Learning Algorithms. Cambridge University Press.
+Source: https://www.inference.org.uk/mackay/itila/
+Why read it: Information, uncertainty and Bayesian inference.
+
+Goodfellow, Bengio & Courville (2016). Deep Learning. MIT Press.
+Source: https://www.deeplearningbook.org/
+Why read it: Neural networks, learned representations and optimisation.
+
+Rasmussen & Williams (2006). Gaussian Processes for Machine Learning. MIT Press.
+Source: https://gaussianprocess.org/gpml/
+Why read it: Prediction with uncertainty and covariance kernels.
+
+Breiman, Friedman, Olshen & Stone (1984). Classification and Regression Trees. Wadsworth; later CRC reprint.
+DOI: https://doi.org/10.1201/9781315139470
+Why read it: The CART framework for classification, regression and pruning; DOI refers to the electronic reissue.
+
+Boyd & Vandenberghe (2004). Convex Optimization. Cambridge University Press.
+Source: https://web.stanford.edu/~boyd/cvxbook/
+DOI: https://doi.org/10.1017/CBO9780511804441
+Why read it: Objectives, constraints and convex optimisation.
+
+Nocedal & Wright (2006). Numerical Optimization. 2nd ed., Springer.
+DOI: https://doi.org/10.1007/978-0-387-40065-5
+Why read it: Gradient methods, Newton methods and numerical optimisation.
+
+Sutton & Barto (2018). Reinforcement Learning: An Introduction. 2nd ed., MIT Press.
+Source: http://incompleteideas.net/book/the-book-2nd.html
+Why read it: The core textbook for bandits, value functions, temporal differences and policy learning.
+
+Géron, A. (2022). Hands-On Machine Learning with Scikit-Learn, Keras, and TensorFlow. 3rd ed., O’Reilly Media.
+Source: https://www.oreilly.com/library/view/hands-on-machine-learning/9781098125967/
+Why read it: Practical Python examples for supervised, unsupervised and neural-network learning.
+
+Bishop, C. M. & Bishop, H. (2024). Deep Learning: Foundations and Concepts. Springer.
+DOI: https://doi.org/10.1007/978-3-031-45468-4
+Why read it: A modern conceptual reference for neural networks, attention and deep learning.
+
+Kaufman, L. & Rousseeuw, P. J. (1990). Finding Groups in Data: An Introduction to Cluster Analysis. Wiley; DOI identifies electronic edition.
+DOI: https://doi.org/10.1002/9780470316801
+Why read it: Clustering, k-medoids and the interpretation of groups.
+
+Part I · Intelligence, learning and experimental design
+McCulloch, W. S. & Pitts, W. (1943). A Logical Calculus of the Ideas Immanent in Nervous Activity. Bulletin of Mathematical Biophysics, 5, 115–133.
+DOI: https://doi.org/10.1007/BF02478259
+Why read it: An early mathematical model of a threshold neuron.
+
+Shannon, C. E. (1948). A Mathematical Theory of Communication. Bell System Technical Journal, 27, 379–423.
+DOI: https://doi.org/10.1002/j.1538-7305.1948.tb01338.x
+Why read it: Information and entropy; first part of the two-part article.
+
+Turing, A. M. (1950). Computing Machinery and Intelligence. Mind, 59, 433–460.
+DOI: https://doi.org/10.1093/mind/LIX.236.433
+Why read it: The question of machine intelligence.
+
+Rosenblatt, F. (1958). The Perceptron: A Probabilistic Model for Information Storage and Organization in the Brain. Psychological Review, 65, 386–408.
+DOI: https://doi.org/10.1037/h0042519
+Why read it: Learning a linear decision rule.
+
+Samuel, A. L. (1959). Some Studies in Machine Learning Using the Game of Checkers. IBM Journal of Research and Development, 3, 210–229.
+DOI: https://doi.org/10.1147/rd.33.0210
+Why read it: An early demonstration of learning through game-playing experience.
+
+Cover, T. M. & Hart, P. E. (1967). Nearest Neighbor Pattern Classification. IEEE Transactions on Information Theory, 13, 21–27.
+DOI: https://doi.org/10.1109/TIT.1967.1053964
+Why read it: The theoretical foundations of nearest-neighbour classification.
+
+Vapnik, V. N. & Chervonenkis, A. Ya. (1971). On the Uniform Convergence of Relative Frequencies of Events to Their Probabilities. Theory of Probability and Its Applications, 16, 264–280.
+DOI: https://doi.org/10.1137/1116025
+Why read it: A foundation of statistical learning theory and generalisation.
+
+Stone, M. (1974). Cross-Validatory Choice and Assessment of Statistical Predictions. Journal of the Royal Statistical Society B, 36, 111–133.
+DOI: https://doi.org/10.1111/j.2517-6161.1974.tb00994.x
+Why read it: Using held-out examples to compare prediction rules.
+
+Efron, B. (1979). Bootstrap Methods: Another Look at the Jackknife. Annals of Statistics, 7, 1–26.
+DOI: https://doi.org/10.1214/aos/1176344552
+Why read it: Resampling to understand sampling variability.
+
+Rumelhart, D. E., Hinton, G. E. & Williams, R. J. (1986). Learning Representations by Back-propagating Errors. Nature, 323, 533–536.
+DOI: https://doi.org/10.1038/323533a0
+Why read it: Training multilayer networks by adjusting weights.
+
+Kohavi, R. (1995). A Study of Cross-Validation and Bootstrap for Accuracy Estimation and Model Selection. IJCAI.
+Source: https://ijcai.org/proceedings/1995/147
+Why read it: Comparing validation and bootstrap protocols.
+
+Vaswani, A. et al. (2017). Attention Is All You Need. NeurIPS; arXiv preprint DOI.
+Source: https://arxiv.org/abs/1706.03762
+DOI: https://doi.org/10.48550/arXiv.1706.03762
+Why read it: A bridge from neural representations to transformer-based language models.
+
+Part II · Regression, probability, evaluation and regularisation
+Bayes, T. (communicated by R. Price) (1763). An Essay towards Solving a Problem in the Doctrine of Chances. Philosophical Transactions, 53, 370–418.
+Source: https://zenodo.org/records/1432246
+DOI: https://doi.org/10.1098/rstl.1763.0053
+Why read it: A historical source for Bayesian inference.
+
+Galton, F. (1886). Regression towards Mediocrity in Hereditary Stature. Journal of the Anthropological Institute, 15, 246–263.
+DOI: https://doi.org/10.2307/2841583
+Why read it: A historical regression example; read critically in its heredity and eugenics context, not as an endorsement.
+
+Fisher, R. A. (1936). The Use of Multiple Measurements in Taxonomic Problems. Annals of Eugenics, 7, 179–188.
+DOI: https://doi.org/10.1111/j.1469-1809.1936.tb02137.x
+Why read it: Discriminant analysis and the historical Iris example; the original journal's eugenic context warrants critical reading.
+
+Brier, G. W. (1950). Verification of Forecasts Expressed in Terms of Probability. Monthly Weather Review, 78, 1–3.
+DOI: https://doi.org/10.1175/1520-0493(1950)078%3C0001:VOFEIT%3E2.0.CO;2
+Why read it: Evaluating the accuracy of probability forecasts.
+
+Cox, D. R. (1958). The Regression Analysis of Binary Sequences. Journal of the Royal Statistical Society B, 20, 215–232.
+DOI: https://doi.org/10.1111/j.2517-6161.1958.tb00292.x
+Why read it: An influential statistical treatment of binary responses.
+
+Huber, P. J. (1964). Robust Estimation of a Location Parameter. Annals of Mathematical Statistics, 35, 73–101.
+DOI: https://doi.org/10.1214/aoms/1177703732
+Why read it: Robust loss functions that reduce sensitivity to outliers.
+
+Hoerl, A. E. & Kennard, R. W. (1970). Ridge Regression: Biased Estimation for Nonorthogonal Problems. Technometrics, 12, 55–67.
+DOI: https://doi.org/10.1080/00401706.1970.10488634
+Why read it: Shrinkage to manage unstable coefficients.
+
+Nelder, J. A. & Wedderburn, R. W. M. (1972). Generalized Linear Models. Journal of the Royal Statistical Society A, 135, 370–384.
+DOI: https://doi.org/10.2307/2344614
+Why read it: A common statistical framework for linear and logistic regression.
+
+Koenker, R. & Bassett, G. (1978). Regression Quantiles. Econometrica, 46, 33–50.
+DOI: https://doi.org/10.2307/1913643
+Why read it: Predicting conditional quantiles rather than just a mean.
+
+Rabiner, L. R. (1989). A Tutorial on Hidden Markov Models and Selected Applications in Speech Recognition. Proceedings of the IEEE, 77, 257–286.
+DOI: https://doi.org/10.1109/5.18626
+Why read it: A classical introduction to learning and inference for sequences with hidden states.
+
+Tibshirani, R. (1996). Regression Shrinkage and Selection via the Lasso. Journal of the Royal Statistical Society B, 58, 267–288.
+DOI: https://doi.org/10.1111/j.2517-6161.1996.tb02080.x
+Why read it: Regularisation that can set coefficients to zero.
+
+Domingos, P. & Pazzani, M. (1997). On the Optimality of the Simple Bayesian Classifier under Zero-One Loss. Machine Learning, 29, 103–130.
+DOI: https://doi.org/10.1023/A:1007413511361
+Why read it: Why Naive Bayes can classify well even with imperfect independence assumptions.
+
+Zou, H. & Hastie, T. (2005). Regularization and Variable Selection via the Elastic Net. Journal of the Royal Statistical Society B, 67, 301–320.
+DOI: https://doi.org/10.1111/j.1467-9868.2005.00503.x
+Why read it: Combining L1 and L2 penalties.
+
+Fawcett, T. (2006). An Introduction to ROC Analysis. Pattern Recognition Letters, 27, 861–874.
+DOI: https://doi.org/10.1016/j.patrec.2005.10.010
+Why read it: An accessible introduction to thresholds, ROC curves and AUC.
+
+Davis, J. & Goadrich, M. (2006). The Relationship between Precision-Recall and ROC Curves. ICML.
+DOI: https://doi.org/10.1145/1143844.1143874
+Why read it: Understanding precision-recall curves and imbalanced data.
+
+Saito, T. & Rehmsmeier, M. (2015). The Precision-Recall Plot Is More Informative than the ROC Plot When Evaluating Binary Classifiers on Imbalanced Datasets. PLOS ONE, 10, e0118432.
+DOI: https://doi.org/10.1371/journal.pone.0118432
+Why read it: A useful comparison of metrics for rare positive classes.
+
+Guo, C., Pleiss, G., Sun, Y. & Weinberger, K. Q. (2017). On Calibration of Modern Neural Networks. ICML, PMLR 70, 1321–1330.
+Source: https://proceedings.mlr.press/v70/guo17a.html
+Why read it: The distinction between accurate classification and reliable probability estimates.
+
+Part III · Trees, ensembles, support vector machines and kernels
+Vapnik, V. N. & Lerner, A. (1963). Pattern Recognition Using Generalized Portrait Method. Automation and Remote Control, 24, 774–780.
+Source: https://ordb.biotech.ttu.edu/oRmodeldb/Data/76795
+Why read it: An early maximum-margin precursor; link to a bibliographic record rather than a confirmed full-text copy.
+
+Vapnik, V. N. & Chervonenkis, A. Ya. (1964). On a Perceptron Class. Avtomatika i Telemekhanika, 25, 112–120.
+Source: https://www.mathnet.ru/eng/at11558
+Why read it: An early generalized-portrait learning method; the source provides the original Russian publication.
+
+Quinlan, J. R. (1986). Induction of Decision Trees. Machine Learning, 1, 81–106.
+DOI: https://doi.org/10.1007/BF00116251
+Why read it: The ID3 tree-learning method and information gain.
+
+Wolpert, D. H. (1992). Stacked Generalization. Neural Networks, 5, 241–259.
+DOI: https://doi.org/10.1016/S0893-6080(05)80023-1
+Why read it: Learning to combine predictions from multiple models.
+
+Boser, B. E., Guyon, I. M. & Vapnik, V. N. (1992). A Training Algorithm for Optimal Margin Classifiers. COLT.
+DOI: https://doi.org/10.1145/130385.130401
+Why read it: The optimal-margin classifier preceding soft-margin SVMs.
+
+Cortes, C. & Vapnik, V. (1995). Support-Vector Networks. Machine Learning, 20, 273–297.
+DOI: https://doi.org/10.1007/BF00994018
+Why read it: The influential soft-margin support-vector formulation.
+
+Breiman, L. (1996). Bagging Predictors. Machine Learning, 24, 123–140.
+DOI: https://doi.org/10.1007/BF00058655
+Why read it: Aggregating bootstrap-trained models to reduce instability.
+
+Freund, Y. & Schapire, R. E. (1997). A Decision-Theoretic Generalization of On-Line Learning and an Application to Boosting. Journal of Computer and System Sciences, 55, 119–139.
+DOI: https://doi.org/10.1006/jcss.1997.1504
+Why read it: The foundations of AdaBoost.
+
+Friedman, J. H. (2001). Greedy Function Approximation: A Gradient Boosting Machine. Annals of Statistics, 29, 1189–1232.
+DOI: https://doi.org/10.1214/aos/1013203451
+Why read it: Sequential fitting to loss gradients.
+
+Breiman, L. (2001). Random Forests. Machine Learning, 45, 5–32.
+DOI: https://doi.org/10.1023/A:1010933404324
+Why read it: Randomised tree ensembles and out-of-bag ideas.
+
+Smola, A. J. & Schölkopf, B. (2004). A Tutorial on Support Vector Regression. Statistics and Computing, 14, 199–222.
+DOI: https://doi.org/10.1023/B:STCO.0000035301.49549.88
+Why read it: Predicting numerical values using the SVM framework.
+
+Chen, T. & Guestrin, C. (2016). XGBoost: A Scalable Tree Boosting System. KDD.
+Source: https://arxiv.org/abs/1603.02754
+DOI: https://doi.org/10.1145/2939672.2939785
+Why read it: Efficient regularised tree boosting.
+
+Ke, G. et al. (2017). LightGBM: A Highly Efficient Gradient Boosting Decision Tree. NeurIPS.
+Source: https://proceedings.neurips.cc/paper_files/paper/2017/hash/6449f44a102fde848669bdd9eb6b76fa-Abstract.html
+Why read it: Efficient tree boosting for large datasets.
+
+Prokhorenkova, L., Gusev, G., Vorobev, A., Dorogush, A. V. & Gulin, A. (2018). CatBoost: Unbiased Boosting with Categorical Features. NeurIPS; arXiv preprint DOI.
+Source: https://arxiv.org/abs/1706.09516
+DOI: https://doi.org/10.48550/arXiv.1706.09516
+Why read it: Ordered boosting and the treatment of categorical features.
+
+Part IV · Clustering, dimensionality reduction and anomaly detection
+Pearson, K. (1901). On Lines and Planes of Closest Fit to Systems of Points in Space. Philosophical Magazine, 2, 559–572.
+DOI: https://doi.org/10.1080/14786440109462720
+Why read it: A geometric precursor to principal component analysis.
+
+Hotelling, H. (1933). Analysis of a Complex of Statistical Variables into Principal Components. Journal of Educational Psychology, 24, 417–441.
+DOI: https://doi.org/10.1037/h0071325
+Why read it: The statistical development of PCA; first part.
+
+Rosenblatt, M. (1956). Remarks on Some Nonparametric Estimates of a Density Function. Annals of Mathematical Statistics, 27, 832–837.
+DOI: https://doi.org/10.1214/aoms/1177728190
+Why read it: Foundations of kernel density estimation.
+
+Parzen, E. (1962). On Estimation of a Probability Density Function and Mode. Annals of Mathematical Statistics, 33, 1065–1076.
+DOI: https://doi.org/10.1214/aoms/1177704472
+Why read it: Estimating density without a fixed distributional form.
+
+Ward, J. H. (1963). Hierarchical Grouping to Optimize an Objective Function. Journal of the American Statistical Association, 58, 236–244.
+DOI: https://doi.org/10.1080/01621459.1963.10500845
+Why read it: Agglomerative clustering using within-group variance.
+
+MacQueen, J. (1967). Some Methods for Classification and Analysis of Multivariate Observations. Proceedings of the Fifth Berkeley Symposium on Mathematical Statistics and Probability.
+Source: https://sci2s.ugr.es/keel/pdf/algorithm/congreso/1967-MacQueen-MSP.pdf
+Why read it: An early formulation of k-means clustering.
+
+Dempster, A. P., Laird, N. M. & Rubin, D. B. (1977). Maximum Likelihood from Incomplete Data via the EM Algorithm. Journal of the Royal Statistical Society B, 39, 1–38.
+DOI: https://doi.org/10.1111/j.2517-6161.1977.tb01600.x
+Why read it: Alternating estimation and parameter updates for latent-variable models.
+
+Lloyd, S. P. (1982). Least Squares Quantization in PCM. IEEE Transactions on Information Theory, 28, 129–136.
+DOI: https://doi.org/10.1109/TIT.1982.1056489
+Why read it: The alternating assignment and centroid-update method underlying standard batch k-means.
+
+Hubert, L. & Arabie, P. (1985). Comparing Partitions. Journal of Classification, 2, 193–218.
+DOI: https://doi.org/10.1007/BF01908075
+Why read it: Chance-adjusted agreement between cluster assignments.
+
+Rousseeuw, P. J. (1987). Silhouettes: A Graphical Aid to the Interpretation and Validation of Cluster Analysis. Journal of Computational and Applied Mathematics, 20, 53–65.
+DOI: https://doi.org/10.1016/0377-0427(87)90125-7
+Why read it: Measuring cohesion and separation of clusters.
+
+Ester, M., Kriegel, H.-P., Sander, J. & Xu, X. (1996). A Density-Based Algorithm for Discovering Clusters in Large Spatial Databases with Noise. KDD, 226–231.
+Source: https://aaai.org/papers/kdd96-037-a-density-based-algorithm-for-discovering-clusters-in-large-spatial-databases-with-noise/
+Why read it: The original DBSCAN paper.
+
+Lee, D. D. & Seung, H. S. (1999). Learning the Parts of Objects by Non-negative Matrix Factorization. Nature, 401, 788–791.
+DOI: https://doi.org/10.1038/44565
+Why read it: Learning additive lower-dimensional representations.
+
+Tenenbaum, J. B., de Silva, V. & Langford, J. C. (2000). A Global Geometric Framework for Nonlinear Dimensionality Reduction. Science, 290, 2319–2323.
+DOI: https://doi.org/10.1126/science.290.5500.2319
+Why read it: Isomap and nonlinear manifold learning.
+
+Breunig, M. M., Kriegel, H.-P., Ng, R. T. & Sander, J. (2000). LOF: Identifying Density-Based Local Outliers. SIGMOD.
+DOI: https://doi.org/10.1145/342009.335388
+Why read it: Local density-based anomaly scoring.
+
+Hyvärinen, A. & Oja, E. (2000). Independent Component Analysis: Algorithms and Applications. Neural Networks, 13, 411–430.
+DOI: https://doi.org/10.1016/S0893-6080(00)00026-5
+Why read it: Separating statistically independent sources.
+
+Schölkopf, B., Platt, J. C., Shawe-Taylor, J., Smola, A. J. & Williamson, R. C. (2001). Estimating the Support of a High-Dimensional Distribution. Neural Computation, 13, 1443–1471.
+DOI: https://doi.org/10.1162/089976601750264965
+Why read it: The basis of one-class SVM novelty detection.
+
+Ng, A. Y., Jordan, M. I. & Weiss, Y. (2001). On Spectral Clustering: Analysis and an Algorithm. NeurIPS 14.
+Source: https://proceedings.neurips.cc/paper/2001/hash/801272ee79cfde7fa5960571fee36b9b-Abstract.html
+Why read it: Clustering via a graph-based representation.
+
+Liu, F. T., Ting, K. M. & Zhou, Z.-H. (2008). Isolation Forest. IEEE International Conference on Data Mining.
+DOI: https://doi.org/10.1109/ICDM.2008.17
+Why read it: Detecting unusual points through short random isolation paths.
+
+van der Maaten, L. & Hinton, G. (2008). Visualizing Data using t-SNE. Journal of Machine Learning Research, 9, 2579–2605.
+Source: https://www.jmlr.org/papers/v9/vandermaaten08a.html
+Why read it: Visualising local neighbourhood structure.
+
+Campello, R. J. G. B., Moulavi, D. & Sander, J. (2013). Density-Based Clustering Based on Hierarchical Density Estimates. PAKDD.
+DOI: https://doi.org/10.1007/978-3-642-37456-2_14
+Why read it: The hierarchical density-clustering approach underlying HDBSCAN.
+
+McInnes, L., Healy, J. & Melville, J. (2018). UMAP: Uniform Manifold Approximation and Projection for Dimension Reduction. arXiv preprint.
+Source: https://arxiv.org/abs/1802.03426
+DOI: https://doi.org/10.48550/arXiv.1802.03426
+Why read it: A neighbourhood-based nonlinear embedding method.
+
+Part V · Optimisation and intelligent search
+Robbins, H. & Monro, S. (1951). A Stochastic Approximation Method. Annals of Mathematical Statistics, 22, 400–407.
+DOI: https://doi.org/10.1214/aoms/1177729586
+Why read it: A foundation for stochastic updates.
+
+Holland, J. H. (1975). Adaptation in Natural and Artificial Systems. Original 1975 edition; MIT Press reissue, 1992.
+Source: https://mitpress.mit.edu/9780262581110/adaptation-in-natural-and-artificial-systems/
+Why read it: Foundational book on genetic algorithms and adaptation.
+
+Kirkpatrick, S., Gelatt, C. D. & Vecchi, M. P. (1983). Optimization by Simulated Annealing. Science, 220, 671–680.
+DOI: https://doi.org/10.1126/science.220.4598.671
+Why read it: Using occasional worse moves to search beyond local optima.
+
+Kennedy, J. & Eberhart, R. (1995). Particle Swarm Optimization. IEEE International Conference on Neural Networks.
+DOI: https://doi.org/10.1109/ICNN.1995.488968
+Why read it: Population-based search inspired by collective motion.
+
+Dorigo, M., Maniezzo, V. & Colorni, A. (1996). Ant System: Optimization by a Colony of Cooperating Agents. IEEE Transactions on Systems, Man, and Cybernetics B, 26, 29–41.
+DOI: https://doi.org/10.1109/3477.484436
+Why read it: Collective route search through pheromone reinforcement.
+
+Wolpert, D. H. & Macready, W. G. (1997). No Free Lunch Theorems for Optimization. IEEE Transactions on Evolutionary Computation, 1, 67–82.
+DOI: https://doi.org/10.1109/4235.585893
+Why read it: Why broad claims of universally best optimisation algorithms need assumptions.
+
+Deb, K., Pratap, A., Agarwal, S. & Meyarivan, T. (2002). A Fast and Elitist Multiobjective Genetic Algorithm: NSGA-II. IEEE Transactions on Evolutionary Computation, 6, 182–197.
+DOI: https://doi.org/10.1109/4235.996017
+Why read it: Search for trade-offs among competing objectives.
+
+Bergstra, J. & Bengio, Y. (2012). Random Search for Hyper-Parameter Optimization. Journal of Machine Learning Research, 13, 281–305.
+Source: https://www.jmlr.org/papers/v13/bergstra12a.html
+Why read it: Why random search can be efficient for tuning settings.
+
+Snoek, J., Larochelle, H. & Adams, R. P. (2012). Practical Bayesian Optimization of Machine Learning Algorithms. NeurIPS.
+Source: https://proceedings.neurips.cc/paper/2012/hash/05311655a15b75fab86956663e1819cd-Abstract.html
+Why read it: Using uncertainty to choose promising experiments.
+
+Kingma, D. P. & Ba, J. (2015). Adam: A Method for Stochastic Optimization. ICLR; arXiv preprint DOI.
+Source: https://arxiv.org/abs/1412.6980
+DOI: https://doi.org/10.48550/arXiv.1412.6980
+Why read it: Adaptive gradient-based learning.
+
+Part V · Reinforcement learning and robotics
+Bellman, R. (1957). Dynamic Programming. Princeton University Press.
+Source: https://press.princeton.edu/books/paperback/9780691146683/dynamic-programming
+Why read it: The recursive value principle behind planning; link to the later reprint.
+
+Sutton, R. S. (1988). Learning to Predict by the Methods of Temporal Differences. Machine Learning, 3, 9–44.
+DOI: https://doi.org/10.1007/BF00115009
+Why read it: Learning values by correcting successive predictions.
+
+Watkins, C. J. C. H. & Dayan, P. (1992). Q-Learning. Machine Learning, 8, 279–292.
+DOI: https://doi.org/10.1007/BF00992698
+Why read it: The classical tabular off-policy learning algorithm.
+
+Williams, R. J. (1992). Simple Statistical Gradient-Following Algorithms for Connectionist Reinforcement Learning. Machine Learning, 8, 229–256.
+DOI: https://doi.org/10.1007/BF00992696
+Why read it: REINFORCE and direct policy-gradient learning.
+
+Sutton, R. S., McAllester, D., Singh, S. & Mansour, Y. (1999). Policy Gradient Methods for Reinforcement Learning with Function Approximation. NeurIPS 12.
+Source: https://proceedings.neurips.cc/paper_files/paper/1999/hash/464d828b85b0bed98e80ade0a5c43b0f-Abstract.html
+Why read it: The foundation for learning explicit policies with value-based critics.
+
+Kober, J., Bagnell, J. A. & Peters, J. (2013). Reinforcement Learning in Robotics: A Survey. International Journal of Robotics Research, 32, 1238–1274.
+DOI: https://doi.org/10.1177/0278364913495721
+Why read it: A foundational review of robotic learning.
+
+Mnih, V. et al. (2015). Human-level Control through Deep Reinforcement Learning. Nature, 518, 529–533.
+DOI: https://doi.org/10.1038/nature14236
+Why read it: Deep Q-networks and learning from game pixels.
+
+Silver, D. et al. (2016). Mastering the Game of Go with Deep Neural Networks and Tree Search. Nature, 529, 484–489.
+DOI: https://doi.org/10.1038/nature16961
+Why read it: Combining policy/value networks with search.
+
+Schulman, J., Wolski, F., Dhariwal, P., Radford, A. & Klimov, O. (2017). Proximal Policy Optimization Algorithms. arXiv preprint.
+Source: https://arxiv.org/abs/1707.06347
+DOI: https://doi.org/10.48550/arXiv.1707.06347
+Why read it: Restricting large changes in the learned policy.
+
+Haarnoja, T., Zhou, A., Abbeel, P. & Levine, S. (2018). Soft Actor-Critic: Off-Policy Maximum Entropy Deep Reinforcement Learning with a Stochastic Actor. ICML, PMLR 80.
+Source: https://proceedings.mlr.press/v80/haarnoja18b.html
+Why read it: Learning rewarding policies while encouraging exploration.
+
+Kaufmann, E. et al. (2023). Champion-level Drone Racing Using Deep Reinforcement Learning. Nature, 620, 982–987.
+DOI: https://doi.org/10.1038/s41586-023-06419-4
+Why read it: An example of combining simulation and real-world experience for robotics.
+
+Tang, C., Abbatematteo, B., Hu, J., Chandra, R., Martín-Martín, R. & Stone, P. (2025). Deep Reinforcement Learning for Robotics: A Survey of Real-World Successes. Annual Review of Control, Robotics, and Autonomous Systems, 8, 153–188.
+DOI: https://doi.org/10.1146/annurev-control-030323-022510
+Why read it: The review behind the robotics competencies and maturity framework in the RL laboratory.
+
+Capstone · Reproducibility, model selection and responsible evaluation
+Dietterich, T. G. (1998). Approximate Statistical Tests for Comparing Supervised Classification Learning Algorithms. Neural Computation, 10, 1895–1923.
+DOI: https://doi.org/10.1162/089976698300017197
+Why read it: Uncertainty and statistical comparisons between learners.
+
+Varma, S. & Simon, R. (2006). Bias in Error Estimation When Using Cross-Validation for Model Selection. BMC Bioinformatics, 7, 91.
+DOI: https://doi.org/10.1186/1471-2105-7-91
+Why read it: Why model selection and performance estimation must be separated.
+
+Cawley, G. C. & Talbot, N. L. C. (2010). On Over-fitting in Model Selection and Subsequent Selection Bias in Performance Evaluation. Journal of Machine Learning Research, 11, 2079–2107.
+Source: https://www.jmlr.org/papers/v11/cawley10a.html
+Why read it: Overfitting the validation procedure itself.
+
+Pedregosa, F. et al. (2011). Scikit-learn: Machine Learning in Python. Journal of Machine Learning Research, 12, 2825–2830.
+Source: https://www.jmlr.org/papers/v12/pedregosa11a.html
+Why read it: The reference paper for the library used throughout MLTools.
+
+Fernández-Delgado, M., Cernadas, E., Barro, S. & Amorim, D. (2014). Do We Need Hundreds of Classifiers to Solve Real World Classification Problems?. Journal of Machine Learning Research, 15, 3133–3181.
+Source: https://www.jmlr.org/papers/v15/delgado14a.html
+Why read it: A large empirical classifier comparison, not a universal ranking.
+
+Ribeiro, M. T., Singh, S. & Guestrin, C. (2016). “Why Should I Trust You?”: Explaining the Predictions of Any Classifier. KDD.
+Source: https://arxiv.org/abs/1602.04938
+DOI: https://doi.org/10.1145/2939672.2939778
+Why read it: Local model explanations and their limits.
+
+Lundberg, S. M. & Lee, S.-I. (2017). A Unified Approach to Interpreting Model Predictions. NeurIPS; arXiv preprint DOI.
+Source: https://arxiv.org/abs/1705.07874
+DOI: https://doi.org/10.48550/arXiv.1705.07874
+Why read it: SHAP feature attributions, distinct from causal explanations.
+
+Gebru, T. et al. (2021). Datasheets for Datasets. Communications of the ACM, 64, 86–92.
+Source: https://arxiv.org/abs/1803.09010
+DOI: https://doi.org/10.1145/3458723
+Why read it: Documenting dataset purpose, provenance and limitations.
+
+Kapoor, S. & Narayanan, A. (2023). Leakage and the Reproducibility Crisis in Machine-Learning-Based Science. Patterns, 4, 100804.
+DOI: https://doi.org/10.1016/j.patter.2023.100804
+Why read it: How hidden leakage undermines scientific claims.
