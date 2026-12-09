@@ -1,5 +1,5 @@
-/* Week 12. The split is fixed. Only the training rows enter the two learners.
-   The original Week 7 score is a supplied baseline, not a probability fitted here. */
+/* Optional revision challenge in Week 01. The split is fixed. Only the training rows enter the two learners.
+   The original Week 6 score is a supplied baseline, not a probability fitted here. */
 "use strict";
 const Finale = (() => {
   const $ = id => document.getElementById(id);
@@ -8,10 +8,10 @@ const Finale = (() => {
     ["02","data-splitting.html#playground","Which examples can we use?","Save separate messages for choosing and testing."],
     ["03","knn.html#choose-k","Which neighbours count?","Change K and check how the vote changes."],
     ["04","linear-regression.html#experiment","A number or a category?","Predict sales with a line. Spam needs a class decision."],
-    ["05","regularisation.html#curves","Will the pattern hold up?","A perfect training score can hide mistakes on new data."],
-    ["06","logistic-regression.html#threshold","When does a score become a flag?","A cut-off turns a score into a decision."],
-    ["07","classification-evaluation.html#threshold-simulator","Which mistakes matter?","Revisit these nine scores, false alarms and missed spam."],
-    ["08","svm.html#margin","Where does the divider go?","Find a boundary between groups using the margin."],
+    ["07","regularisation.html#curves","Will the pattern hold up?","A perfect training score can hide mistakes on new data."],
+    ["05","logistic-regression.html#threshold","When does a score become a flag?","A cut-off turns a score into a decision."],
+    ["06","classification-evaluation.html#threshold-simulator","Which mistakes matter?","Revisit these nine scores, false alarms and missed spam."],
+    ["09","svm.html#margin","Where does the divider go?","Find a boundary between groups using the margin."],
     ["11","dimensionality-reduction.html#projection","What can we leave out?","Reducing measurements can discard useful clues."]
   ];
   function courseMap(){
@@ -186,8 +186,8 @@ const Finale = (() => {
      </div>
      <div id="message-table"></div>
      <details><summary>Where do the predictions come from?</summary>
-       <p>The cut-off rule uses the nine scores and labels from the <a href="classification-evaluation.html#threshold-simulator">Week 07 threshold simulator</a>. We supply a second clue, link risk, to ask whether more information helps. A direct comparison here includes both the different rules and their different inputs.</p>
-       <p>KNN and the linear SVM use both scores on the same scale. They learn from the same 27 training emails. KNN measures straight-line distance and breaks distance ties in training order. The SVM uses the Week 08 solver with C = 2. The cut-off rule uses only the original score and needs no training.</p>
+       <p>The cut-off rule uses the nine scores and labels from the <a href="classification-evaluation.html#threshold-simulator">Week 06 threshold simulator</a>. We supply a second clue, link risk, to ask whether more information helps. A direct comparison here includes both the different rules and their different inputs.</p>
+       <p>KNN and the linear SVM use both scores on the same scale. They learn from the same 27 training emails. KNN measures straight-line distance and breaks distance ties in training order. The SVM uses the Week 09 solver with C = 2. The cut-off rule uses only the original score and needs no training.</p>
        <p>These are small, invented examples. The costs reflect your choice. Treat the validation scores as a guide to choosing a filter. Reserve the test set for the final check.</p>
      </details>`);
     function refresh(){

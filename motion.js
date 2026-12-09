@@ -1,4 +1,4 @@
-/* Interactive illustrations for Week 12. Each experiment runs on small, made-up examples. */
+/* Interactive illustrations for the Week 01 experiment gallery. Each experiment runs on small, made-up examples. */
 "use strict";
 (() => {
 const $ = id => document.getElementById(id);
@@ -68,18 +68,18 @@ function progress(){
 }
 // Relate the original nine pictures to the course while preserving their shared URLs.
 const topicLinks=[
- ["Extension · Week 07","classification-evaluation.html#threshold-simulator","The clues produce a score. Week 07 shows what happens when you use it to flag a message."],
+ ["Extension · Week 06","classification-evaluation.html#threshold-simulator","The clues produce a score. Week 06 shows what happens when you use it to flag a message."],
  ["Week 01 · Learning a rule","intelligence.html#neuron","A single neuron can move one line. Try the two-switch puzzle to see its limit."],
  ["Week 04 · Predict a number","linear-regression.html#experiment","Sales are numbers. A spam filter makes a choice between two labels."],
  ["Week 03 · Neighbours","knn.html#choose-k","In the final challenge, two email scores replace the bird measurements. The voting rule stays the same."],
  ["Week 01 · Beyond one neuron","intelligence.html#neuron","Compare this pair of detectors with the single neuron in Week 01."],
  ["Week 11 · Fewer features","dimensionality-reduction.html#projection","A short description can help, but a direction that preserves variation might lose clues needed for classification."],
- ["Week 08 · Margins","svm.html#margin","In the final challenge, swap the two fruit measurements for the two email scores. The SVM still finds a divider."],
+ ["Week 09 · Margins","svm.html#margin","In the final challenge, swap the two fruit measurements for the two email scores. The SVM still finds a divider."],
  ["Week 04 · Learning from error","linear-regression.html#optimization","The bus sign needs just one number. In Week 04 the same idea adjusts the position and tilt of a line."],
- ["Weeks 06–07 · Decisions","logistic-regression.html#threshold","A probability becomes a decision at a cut-off. In the inbox, this changes false alarms and missed spam."]
+ ["Weeks 05–06 · Decisions","logistic-regression.html#threshold","A probability becomes a decision at a cut-off. In the inbox, this changes false alarms and missed spam."]
 ];
 function gallery(){
- main.innerHTML=`<div class="intro"><div><h2 tabindex="-1">Revisit the ideas behind the challenge</h2><p>Pick a picture to practise one idea. Each experiment links back to an earlier lab. Naive Bayes is an extra example of how a spam score can be built.</p></div></div>
+ main.innerHTML=`<div class="intro"><div><h2 tabindex="-1">Explore nine miniature experiments</h2><p>Pick a picture to practise one idea. Each experiment connects to a full tutorial elsewhere in the learning pathway. Naive Bayes is an extra example of how a spam score can be built.</p></div></div>
  <div class="tiles">${lessons.map(([id,name,prompt],i)=>`<a class="tile" href="#${id}"><div class="tile-top"><span class="number ${tried.has(id)?"done":""}" aria-label="${tried.has(id)?"Tried":"Experiment "+(i+1)}">${tried.has(id)?"✓":i+1}</span><h3>${name}</h3><span class="arrow" aria-hidden="true">→</span></div><p>${prompt}</p><svg aria-hidden="true" viewBox="0 0 300 115">${thumbnail(i)}</svg><span class="topic">${topicLinks[i][0]}</span></a>`).join("")}</div>
  <div class="info"><span>A tick means you changed something. These examples use invented data.</span>
  <button class="linkbtn" id="clear" ${tried.size?"":"hidden"}>Clear ticks</button><a href="#quiz" class="primary action">Take the quiz →</a></div>`;
@@ -438,16 +438,16 @@ function route(first=false){
  stop();const slug=location.hash.slice(1);
 
  const prev=current;current=lessons.findIndex(l=>l[0]===slug);
- const pictures=current>=0||slug==="gallery",isQuiz=slug==="quiz";
+ const pictures=current>=0||slug==="gallery"||!slug,isQuiz=slug==="quiz";
  document.querySelectorAll("nav a").forEach(a=>a.removeAttribute("aria-current"));
  $(pictures?"home":isQuiz?"quiz-link":"challenge-link").setAttribute("aria-current","page");
  $("progress").hidden=!pictures;
  const title=current>=0?lessons[current][1]:isQuiz?"Course quiz":pictures?"Experiments":"Final challenge";
- document.title=title+" · Machine Learning in Motion | MLTools";
+ document.title=title+" · Experiment gallery | MLTools";
  if(current>=0)lessons[current][3]();
  else if(isQuiz)quiz();
  else if(pictures)gallery();
- else Finale.render();
+ else if(slug==="challenge")Finale.render();else gallery();
  if(!first){
   const tile=prev>=0&&slug==="gallery"?document.querySelectorAll(".tile")[prev]:null;
   const focus=tile||main.querySelector("h2");
