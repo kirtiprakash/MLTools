@@ -348,6 +348,7 @@
    stop();
    const hash=location.hash.slice(1);
    if(clicked&&hash==="lab"){$("lab").focus();return;}
+   if(clicked&&hash&&!Object.hasOwn(draw,hash)&&document.getElementById(hash))return;
    const id=Object.hasOwn(draw,hash)?hash:"projection";
    all("main section").forEach(s=>s.hidden=s.id!==id);
    all("#tabs a").forEach(a=>{
