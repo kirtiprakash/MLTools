@@ -28,7 +28,7 @@ const week=document.body.dataset.mlWeek,active=["03","04","05","06","07","08","0
 if(!active.includes(week)||!window.TREE_DATA?.breast_cancer)return;
 const host=document.querySelector(".ml-data-panel details");if(!host)return;
 const configurations={
-"03":["KNN · choose a neighbourhood","Odd number of neighbours",[1,3,5,7,11,15,25],"Select K on validation. Training accuracy includes each training point as its own potential neighbour and is optimistic; use validation to choose K. Compare with the Week 12 search lab."],
+"03":["KNN · choose a neighbourhood","Odd number of neighbours",[1,3,5,7,11,15,25],"Select K on validation. Training accuracy includes each training point as its own potential neighbour and is optimistic; use validation to choose K. Compare with the Optimisation search lab."],
 "04":["Linear regression · predict a measurement","Input feature",[1,2,3,4],"Predict mean radius, not diagnosis, from one other measurement. Coefficients are fitted using training records only."],
 "05":["Logistic regression · learn a probability","Probability threshold",[.2,.3,.4,.5,.6,.7,.8],"The model learns from all 30 standardised measurements. Change the threshold to see the trade-off."],
 "06":["Evaluation · inspect the same logistic model","Probability threshold",[.1,.2,.3,.4,.5,.6,.7,.8,.9],"The positive class is malignant. Compare false negatives, false positives, precision and recall at different thresholds."],
@@ -65,7 +65,7 @@ if(testButton){testButton.onclick=()=>{if(!current||locked)return;locked=true;co
 
 
 
-/* Fixed-budget, same-partition model comparison for Week 12. */
+/* Fixed-budget, same-partition model comparison for Optimisation. */
 (()=>{"use strict";if(document.body.dataset.mlWeek!=="12"||!window.TREE_DATA?.breast_cancer)return;const host=document.querySelector(".ml-topic-data details");if(!host)return;
 const box=document.createElement("section");box.className="ml-comparison";box.id="ml-comparison";
 box.innerHTML='<h2>Final model comparison</h2><p>Fit five fixed baseline models on the same 341 training records using all 30 features and training-only standardisation. Compare them on the same 113 validation records. Choose one model, then reveal its score on 115 test records. These are illustrative fixed configurations, not an equal hyperparameter-tuning competition or a clinical model.</p><button class="ml-cmp-run" type="button">Compare five models on validation</button><div style="overflow-x:auto"><table><thead><tr><th>Model</th><th>Accuracy</th><th>Balanced accuracy</th><th>Precision</th><th>Recall</th><th>F1</th></tr></thead><tbody class="ml-cmp-rows"></tbody></table></div><label>Rank by <select class="ml-cmp-rank"><option value="balanced">Balanced accuracy</option><option value="accuracy">Accuracy</option><option value="recall">Recall</option><option value="f1">F1</option></select></label> <label>Chosen model <select class="ml-cmp-choice" disabled></select></label> <button type="button" class="ml-cmp-test" disabled>Lock choice &amp; reveal test</button><output class="ml-cmp-out" aria-live="polite">Run the comparison to begin.</output>';

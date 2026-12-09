@@ -1,5 +1,5 @@
-/* Optional revision challenge in Week 01. The split is fixed. Only the training rows enter the two learners.
-   The original Week 6 score is a supplied baseline, not a probability fitted here. */
+/* Optional revision challenge in The Intelligence Laboratory. The split is fixed. Only the training rows enter the two learners.
+   The original Model Evaluation score is a supplied baseline, not a probability fitted here. */
 "use strict";
 const Finale = (() => {
   const $ = id => document.getElementById(id);
@@ -15,8 +15,8 @@ const Finale = (() => {
     ["11","dimensionality-reduction.html#projection","What can we leave out?","Reducing measurements can discard useful clues."]
   ];
   function courseMap(){
-    return `<section class="course-map"><h2>How the weeks connect</h2><p>Follow a question back to its lab. Your challenge stays here when you return in this tab.</p>
-      <div class="week-grid">${[...week].sort((a,b)=>Number(a[0])-Number(b[0])).map(([n,url,q,why])=>`<a href="${url}"><small>WEEK ${n} →</small><strong>${q}</strong><span>${why}</span></a>`).join("")}</div></section>`;
+    return `<section class="course-map"><h2>How the topics connect</h2><p>Follow a question back to its lab. Your challenge stays here when you return in this tab.</p>
+      <div class="week-grid">${[...week].sort((a,b)=>Number(a[0])-Number(b[0])).map(([n,url,q,why])=>`<a href="${url}"><small>${({ "01":"Intelligence","02":"Data & validation","03":"KNN","04":"Linear regression","05":"Logistic regression","06":"Model evaluation","07":"Generalisation","09":"SVM","11":"Dimensionality reduction" })[n]} →</small><strong>${q}</strong><span>${why}</span></a>`).join("")}</div></section>`;
   }
   const mail=(colour="#087e75")=>`<svg viewBox="0 0 32 26" aria-hidden="true"><rect x="1" y="2" width="30" height="22" rx="4" fill="${colour}"/><path d="M3 5L16 15 29 5" stroke="white" stroke-width="2" fill="none"/></svg>`;
   // Each row contains the original spam score, a second link-risk score and the true label.
@@ -114,7 +114,7 @@ const Finale = (() => {
        <button class="primary full" id="compare">Compare the filters →</button>
       </div>
      </div>
-     <div class="panel split-note"><div class="between"><h3>45 invented emails, three separate jobs</h3><a href="data-splitting.html#playground">Week 02 · Data splitting →</a></div>
+     <div class="panel split-note"><div class="between"><h3>45 invented emails, three separate jobs</h3><a href="data-splitting.html#playground">Data & validation →</a></div>
       ${split()}<p>Each envelope stands for three emails. Learning from examples labelled “spam” or “genuine” is called <b>supervised classification</b>.</p>
      </div>`);
     function illustrate(i){
@@ -186,8 +186,8 @@ const Finale = (() => {
      </div>
      <div id="message-table"></div>
      <details><summary>Where do the predictions come from?</summary>
-       <p>The cut-off rule uses the nine scores and labels from the <a href="classification-evaluation.html#threshold-simulator">Week 06 threshold simulator</a>. We supply a second clue, link risk, to ask whether more information helps. A direct comparison here includes both the different rules and their different inputs.</p>
-       <p>KNN and the linear SVM use both scores on the same scale. They learn from the same 27 training emails. KNN measures straight-line distance and breaks distance ties in training order. The SVM uses the Week 09 solver with C = 2. The cut-off rule uses only the original score and needs no training.</p>
+       <p>The cut-off rule uses the nine scores and labels from the <a href="classification-evaluation.html#threshold-simulator">Model Evaluation threshold simulator</a>. We supply a second clue, link risk, to ask whether more information helps. A direct comparison here includes both the different rules and their different inputs.</p>
+       <p>KNN and the linear SVM use both scores on the same scale. They learn from the same 27 training emails. KNN measures straight-line distance and breaks distance ties in training order. The SVM uses the SVM solver with C = 2. The cut-off rule uses only the original score and needs no training.</p>
        <p>These are small, invented examples. The costs reflect your choice. Treat the validation scores as a guide to choosing a filter. Reserve the test set for the final check.</p>
      </details>`);
     function refresh(){

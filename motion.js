@@ -1,4 +1,4 @@
-/* Interactive illustrations for the Week 01 experiment gallery. Each experiment runs on small, made-up examples. */
+/* Interactive illustrations for the The Intelligence Laboratory experiment gallery. Each experiment runs on small, made-up examples. */
 "use strict";
 (() => {
 const $ = id => document.getElementById(id);
@@ -68,15 +68,15 @@ function progress(){
 }
 // Relate the original nine pictures to the course while preserving their shared URLs.
 const topicLinks=[
- ["Extension · Week 06","classification-evaluation.html#threshold-simulator","The clues produce a score. Week 06 shows what happens when you use it to flag a message."],
- ["Week 01 · Learning a rule","intelligence.html#neuron","A single neuron can move one line. Try the two-switch puzzle to see its limit."],
- ["Week 04 · Predict a number","linear-regression.html#experiment","Sales are numbers. A spam filter makes a choice between two labels."],
- ["Week 03 · Neighbours","knn.html#choose-k","In the final challenge, two email scores replace the bird measurements. The voting rule stays the same."],
- ["Week 01 · Beyond one neuron","intelligence.html#neuron","Compare this pair of detectors with the single neuron in Week 01."],
- ["Week 11 · Fewer features","dimensionality-reduction.html#projection","A short description can help, but a direction that preserves variation might lose clues needed for classification."],
- ["Week 09 · Margins","svm.html#margin","In the final challenge, swap the two fruit measurements for the two email scores. The SVM still finds a divider."],
- ["Week 04 · Learning from error","linear-regression.html#optimization","The bus sign needs just one number. In Week 04 the same idea adjusts the position and tilt of a line."],
- ["Weeks 05–06 · Decisions","logistic-regression.html#threshold","A probability becomes a decision at a cut-off. In the inbox, this changes false alarms and missed spam."]
+ ["Model evaluation","classification-evaluation.html#threshold-simulator","The clues produce a score. Model Evaluation shows what happens when you use it to flag a message."],
+ ["The Intelligence Laboratory · Learning a rule","intelligence.html#neuron","A single neuron can move one line. Try the two-switch puzzle to see its limit."],
+ ["Linear Regression · Predict a number","linear-regression.html#experiment","Sales are numbers. A spam filter makes a choice between two labels."],
+ ["KNN · Neighbours","knn.html#choose-k","In the final challenge, two email scores replace the bird measurements. The voting rule stays the same."],
+ ["The Intelligence Laboratory · Beyond one neuron","intelligence.html#neuron","Compare this pair of detectors with the single neuron in The Intelligence Laboratory."],
+ ["Dimensionality Reduction · Fewer features","dimensionality-reduction.html#projection","A short description can help, but a direction that preserves variation might lose clues needed for classification."],
+ ["SVM · Margins","svm.html#margin","In the final challenge, swap the two fruit measurements for the two email scores. The SVM still finds a divider."],
+ ["Linear Regression · Learning from error","linear-regression.html#optimization","The bus sign needs just one number. In Linear Regression the same idea adjusts the position and tilt of a line."],
+ ["Logistic regression & evaluation · Decisions","logistic-regression.html#threshold","A probability becomes a decision at a cut-off. In the inbox, this changes false alarms and missed spam."]
 ];
 function gallery(){
  main.innerHTML=`<div class="intro"><div><h2 tabindex="-1">Explore nine miniature experiments</h2><p>Pick a picture to practise one idea. Each experiment connects to a full tutorial elsewhere in the learning pathway. Naive Bayes is an extra example of how a spam score can be built.</p></div></div>
