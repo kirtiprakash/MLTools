@@ -1,0 +1,370 @@
+[
+  {
+    "slug": "intelligence",
+    "questions": [
+      "What does it learn?",
+      "Does it need scaling?",
+      "Important settings",
+      "What does it produce?",
+      "Main strength",
+      "Main limitation",
+      "How can we inspect it?",
+      "Python tools"
+    ],
+    "answers": [
+      "Learn from examples or rewards",
+      "Usually for numerical features",
+      "Representation, objective, learning rule",
+      "Classes, numbers, groups or actions",
+      "Unifies learning paradigms",
+      "Benchmarks do not establish general intelligence",
+      "Inspect features, weights and outcomes",
+      "MLPClassifier"
+    ]
+  },
+  {
+    "slug": "data-splitting",
+    "questions": [
+      "What does it learn?",
+      "Does it need scaling?",
+      "Important settings",
+      "What does it produce?",
+      "Main strength",
+      "Main limitation",
+      "How can we inspect it?",
+      "Python tools"
+    ],
+    "answers": [
+      "Prepare inputs and honest evaluation",
+      "Fit transformations on training only",
+      "Split, scaling, imputation, encoding",
+      "Prepared data and estimates",
+      "Prevents misleading evaluation",
+      "Wrong splits leak information",
+      "Inspect distributions, feature timing, partitions",
+      "Pipeline, StandardScaler, MinMaxScaler, GroupKFold, TimeSeriesSplit"
+    ]
+  },
+  {
+    "slug": "knn",
+    "questions": [
+      "What does it learn?",
+      "Does it need scaling?",
+      "Important settings",
+      "What does it produce?",
+      "Main strength",
+      "Main limitation",
+      "How can we inspect it?",
+      "Python tools"
+    ],
+    "answers": [
+      "Use nearby stored examples",
+      "Usually yes",
+      "K, distance, weighting",
+      "Categories or numbers",
+      "Simple and flexible",
+      "High-dimensional distances; prediction cost",
+      "Show neighbours and votes or targets",
+      "KNeighborsClassifier, KNeighborsRegressor"
+    ]
+  },
+  {
+    "slug": "linear-regression",
+    "questions": [
+      "What does it learn?",
+      "Does it need scaling?",
+      "Important settings",
+      "What does it produce?",
+      "Main strength",
+      "Main limitation",
+      "How can we inspect it?",
+      "Python tools"
+    ],
+    "answers": [
+      "Learn a global numerical relationship",
+      "Helpful for regularised fitting",
+      "Features, degree, penalty",
+      "Numbers",
+      "Interpretable coefficients",
+      "Misses nonlinear patterns; extrapolation risk",
+      "Residuals, coefficients, held-out errors",
+      "LinearRegression, HuberRegressor, QuantileRegressor"
+    ]
+  },
+  {
+    "slug": "logistic-regression",
+    "questions": [
+      "What does it learn?",
+      "Does it need scaling?",
+      "Important settings",
+      "What does it produce?",
+      "Main strength",
+      "Main limitation",
+      "How can we inspect it?",
+      "Python tools"
+    ],
+    "answers": [
+      "Learn log-odds of a class",
+      "Helpful for regularised fitting",
+      "Penalty, class weights, threshold",
+      "Probabilities and classes",
+      "Simple probability model",
+      "Linear log-odds may underfit; calibration matters",
+      "Odds ratios with other features fixed",
+      "LogisticRegression"
+    ]
+  },
+  {
+    "slug": "bayesian-learning",
+    "questions": [
+      "What does it learn?",
+      "Does it need scaling?",
+      "Important settings",
+      "What does it produce?",
+      "Main strength",
+      "Main limitation",
+      "How can we inspect it?",
+      "Python tools"
+    ],
+    "answers": [
+      "Combine priors and likelihoods",
+      "Depends on feature type",
+      "Smoothing, priors, covariance",
+      "Probabilities and classes",
+      "Fast generative baselines",
+      "Independence or distribution assumptions may fail",
+      "Inspect likelihoods and posterior scores",
+      "GaussianNB, BernoulliNB, MultinomialNB, LDA, QDA"
+    ]
+  },
+  {
+    "slug": "classification-evaluation",
+    "questions": [
+      "What does it learn?",
+      "Does it need scaling?",
+      "Important settings",
+      "What does it produce?",
+      "Main strength",
+      "Main limitation",
+      "How can we inspect it?",
+      "Python tools"
+    ],
+    "answers": [
+      "Measure prediction quality",
+      "Use training-fitted preprocessing",
+      "Threshold, positive class, metric, error costs",
+      "Scores, curves, decisions",
+      "Reveals different errors",
+      "No metric captures all real-world value",
+      "Confusion matrix, per-class metrics, calibration",
+      "DummyClassifier, DummyRegressor, classification_report"
+    ]
+  },
+  {
+    "slug": "regularisation",
+    "questions": [
+      "What does it learn?",
+      "Does it need scaling?",
+      "Important settings",
+      "What does it produce?",
+      "Main strength",
+      "Main limitation",
+      "How can we inspect it?",
+      "Python tools"
+    ],
+    "answers": [
+      "Limit complexity and choose settings",
+      "Usually for coefficient penalties",
+      "Degree, λ, L1/L2 mixture",
+      "Fitted model",
+      "Reduces unstable fits",
+      "Too much penalty underfits",
+      "Learning curves, validation curves, weights",
+      "Ridge, Lasso, ElasticNet, GridSearchCV"
+    ]
+  },
+  {
+    "slug": "decision-trees",
+    "questions": [
+      "What does it learn?",
+      "Does it need scaling?",
+      "Important settings",
+      "What does it produce?",
+      "Main strength",
+      "Main limitation",
+      "How can we inspect it?",
+      "Python tools"
+    ],
+    "answers": [
+      "Ask successive feature questions",
+      "Usually not",
+      "Depth, minimum leaf size, pruning",
+      "Classes or numbers",
+      "Clear decision paths",
+      "Greedy splits and variance",
+      "Tree paths and feature importance",
+      "DecisionTreeClassifier, DecisionTreeRegressor"
+    ]
+  },
+  {
+    "slug": "ensemble-learning",
+    "questions": [
+      "What does it learn?",
+      "Does it need scaling?",
+      "Important settings",
+      "What does it produce?",
+      "Main strength",
+      "Main limitation",
+      "How can we inspect it?",
+      "Python tools"
+    ],
+    "answers": [
+      "Combine many learners",
+      "Depends on base learner",
+      "Tree count, depth, max_features, learning rate",
+      "Classes, probabilities, numbers",
+      "Strong tabular baselines",
+      "Cost and reduced transparency",
+      "OOB, probability aggregation, importance",
+      "RandomForestClassifier, GradientBoostingClassifier, AdaBoostClassifier"
+    ]
+  },
+  {
+    "slug": "svm",
+    "questions": [
+      "What does it learn?",
+      "Does it need scaling?",
+      "Important settings",
+      "What does it produce?",
+      "Main strength",
+      "Main limitation",
+      "How can we inspect it?",
+      "Python tools"
+    ],
+    "answers": [
+      "Find a wide separating margin",
+      "Usually yes",
+      "C, kernel, gamma, epsilon",
+      "Classes, scores or numbers",
+      "Nonlinear boundaries",
+      "Kernel choice and large-sample cost",
+      "Support vectors, margins, validation grid",
+      "SVC, SVR, CalibratedClassifierCV"
+    ]
+  },
+  {
+    "slug": "clustering",
+    "questions": [
+      "What does it learn?",
+      "Does it need scaling?",
+      "Important settings",
+      "What does it produce?",
+      "Main strength",
+      "Main limitation",
+      "How can we inspect it?",
+      "Python tools"
+    ],
+    "answers": [
+      "Discover groups and densities",
+      "Often yes",
+      "K, linkage, epsilon, bandwidth",
+      "Membership, noise, density",
+      "No labels needed",
+      "Multiple plausible groupings",
+      "Centroids, density, ARI, task evaluation",
+      "KMeans, DBSCAN, GaussianMixture, KernelDensity"
+    ]
+  },
+  {
+    "slug": "dimensionality-reduction",
+    "questions": [
+      "What does it learn?",
+      "Does it need scaling?",
+      "Important settings",
+      "What does it produce?",
+      "Main strength",
+      "Main limitation",
+      "How can we inspect it?",
+      "Python tools"
+    ],
+    "answers": [
+      "Represent data with fewer coordinates",
+      "Centre; scale when appropriate",
+      "Components, neighbours, perplexity",
+      "Reduced features",
+      "Compression and exploration",
+      "Plots distort geometry",
+      "Explained variance, direction weights, stress",
+      "PCA, MDS, TSNE, Isomap"
+    ]
+  },
+  {
+    "slug": "anomaly-detection",
+    "questions": [
+      "What does it learn?",
+      "Does it need scaling?",
+      "Important settings",
+      "What does it produce?",
+      "Main strength",
+      "Main limitation",
+      "How can we inspect it?",
+      "Python tools"
+    ],
+    "answers": [
+      "Score unusual measurements",
+      "Often yes",
+      "Neighbours, threshold, reference",
+      "Anomaly score or flag",
+      "Finds unexpected observations",
+      "Unusualness is not ground truth",
+      "Reference, scores, flags",
+      "IsolationForest, LocalOutlierFactor, OneClassSVM"
+    ]
+  },
+  {
+    "slug": "optimisation",
+    "questions": [
+      "What does it learn?",
+      "Does it need scaling?",
+      "Important settings",
+      "What does it produce?",
+      "Main strength",
+      "Main limitation",
+      "How can we inspect it?",
+      "Python tools"
+    ],
+    "answers": [
+      "Search for a feasible solution",
+      "Scale objectives as appropriate",
+      "Step size, temperature, population, budget",
+      "Candidate solutions",
+      "Connects learning methods",
+      "No universal best search",
+      "Objective traces, Pareto fronts",
+      "GridSearchCV, RandomizedSearchCV, scipy.optimize"
+    ]
+  },
+  {
+    "slug": "reinforcement-learning",
+    "questions": [
+      "What does it learn?",
+      "Does it need scaling?",
+      "Important settings",
+      "What does it produce?",
+      "Main strength",
+      "Main limitation",
+      "How can we inspect it?",
+      "Python tools"
+    ],
+    "answers": [
+      "Learn or plan actions using reward",
+      "Depends on representation",
+      "Discount, exploration, learning rate, reward",
+      "Policy and values",
+      "Delayed feedback",
+      "Reward misspecification",
+      "Values, policy arrows and returns",
+      "NumPy Q-learning, SARSA, value iteration"
+    ]
+  }
+]

@@ -1,0 +1,24 @@
+const assert=require('node:assert/strict'),fs=require('node:fs'),vm=require('node:vm'),path=require('node:path');
+const root=path.resolve(__dirname,'..'),read=p=>fs.readFileSync(path.join(root,p),'utf8');
+for(const p of fs.readdirSync(root).filter(p=>p.endsWith('.js')))new vm.Script(read(p),{filename:p});
+const ctx={window:{},localStorage:{getItem:()=>null,setItem:()=>{}}};vm.createContext(ctx);
+for(const p of ['mltools-applied-core.js','mltools-benchmark.js','decision-tree-data.js','mltools-extension-core.js'])vm.runInContext(read(p),ctx,{filename:p});
+const A=ctx.window.MLApplied,M=ctx.window.MLX;
+function close(a,b,t=1e-7){assert.ok(Math.abs(a-b)<t, a+' != '+b)}
+assert.equal(A.metrics({tp:0,fp:0,tn:7,fn:3}).precision,null);
+close(A.metrics({tp:26,tn:400,fp:7,fn:17},2).fbeta,130/205);
+close(A.metrics({tp:26,tn:400,fp:7,fn:17}).specificity,400/407);
+assert.ok(A.errors([1,2,3],[9,9,9]).r2<0);
+close(A.knn([[1],[1],[2]],[3,5,9],3,true,true)([1]),4);
+close(A.regression([[0],[1],[2]],[1,3,5]).predict([3]),7);
+close(A.ari([0,0,1,1],[2,2,7,7]),1);
+assert.equal(A.pareto([[1,3],[2,2],[3,3]]).length,2);
+assert.equal(A.valueIteration().V[24],0);
+let B=M.data();assert.equal(B.X.length,341);assert.equal(B.V.length,113);
+let t=A.tree(B.X,B.y,{depth:4}),f=A.forest(B.X,B.y,{n:5,depth:3,maxFeatures:5});
+close(A.sum(t.importance),1);assert.ok(f.oob.some(x=>x!==null));assert.ok(f.prob(B.V[0])>=0&&f.prob(B.V[0])<=1);
+let p=A.pca(B.X,5);assert.ok(p.explained.every(Number.isFinite));assert.ok(A.sum(p.explained)<=1+1e-6);
+let I=M.data('iris');assert.ok(Number.isFinite(A.mds(I.X).stress));
+let pages=['intelligence','data-splitting','knn','linear-regression','logistic-regression','bayesian-learning','classification-evaluation','regularisation','decision-trees','ensemble-learning','svm','clustering','dimensionality-reduction','anomaly-detection','optimisation','reinforcement-learning'];
+for(const p of pages){let h=read(p+'.html');assert.ok(h.includes('data-applied='),p);assert.ok(h.includes('ml-chapter-guide'),p);assert.ok(h.includes('algorithm-summary'),p);assert.equal((h.match(/visitor-badge\.laobi\.icu/g)||[]).length,1,p);assert.equal((h.match(/<section id="ml-check">([\s\S]*?)<\/section>/)[1].match(/<details>/g)||[]).length,10,p);assert.ok(!/\b(?:ARU|CJLU|Michigan|Anglia Ruskin)\b/i.test(h),p);for(const m of h.matchAll(/<script\b[^>]*>([\s\S]*?)<\/script>/gi))new vm.Script(m[1],{filename:p});}
+console.log('Passed numerical, JavaScript syntax, 16 chapter, quiz and counter checks.');

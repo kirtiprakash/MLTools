@@ -1,2 +1,9 @@
 # MLTools
 Interactive Machine Learning Laboratory: mathematics, simulations and Python tutorials.
+
+
+## Learning pathway
+Sixteen self-paced laboratories in five thematic parts. The [dataset catalogue](datasets.html) distinguishes bundled public data from optional local-file Python activities. The [revision handbook](handbook.html) is printable and downloadable as HTML. Generated observations and rewards are teaching simulations. No institutional branding or private datasets.
+
+## Scientific conventions
+Shared benchmark partitions use seed 2026. Malignant is the positive class for binary classification. Preprocessing is fitted on training data only for supervised experiments; undefined metric ratios display a dash. Test-score reminders are browser-local, not secure holdouts. Main experiments include simplified educational solvers; Python uses library implementations and may produce different numerical results.

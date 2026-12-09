@@ -3,7 +3,7 @@
 const routeWeeks=new Set(["06","09","11"]);
 function jump(id){const el=document.getElementById(id);if(!el)return;
 let parent=el.closest("details");if(parent)parent.open=true;
-if(routeWeeks.has(document.body.dataset.mlWeek)&&el.hidden){const link=Array.from(document.querySelectorAll("nav a[href^='#']")).find(a=>a.getAttribute("href")==="#"+id);if(link){link.click();return}}
+if(routeWeeks.has(document.body.dataset.mlWeek)&&el.hidden){const link=Array.from(document.querySelectorAll("nav a[href^='#']")).find(a=>a.getAttribute("href")==="#"+id);if(link){const panel=link.closest("details");if(panel)panel.open=true;link.click();return}}
 el.scrollIntoView({block:"start",behavior:"auto"});
 const h=el.querySelector("h2,summary");if(h){if(!h.hasAttribute("tabindex"))h.tabIndex=-1;h.focus({preventScroll:true})}
 }

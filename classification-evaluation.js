@@ -5,13 +5,7 @@
   const divide = (n, d) => d ? n / d : null;
   const pct = n => n === null ? "—" : (100 * n).toLocaleString("en-GB", {maximumFractionDigits: 1}) + "%";
   const total = c => c.tp + c.tn + c.fp + c.fn;
-  const metrics = c => ({
-    accuracy: divide(c.tp + c.tn, total(c)),
-    precision: divide(c.tp, c.tp + c.fp),
-    recall: divide(c.tp, c.tp + c.fn),
-    f1: divide(2 * c.tp, 2 * c.tp + c.fp + c.fn),
-    specificity: divide(c.tn, c.tn + c.fp)
-  });
+  const metrics = c => window.MLApplied.metrics(c);
   const labels = {accuracy:"Accuracy", precision:"Precision", recall:"Recall", f1:"F1 score", specificity:"Specificity"};
   const denominators = {accuracy:["tn","fp","fn","tp"],precision:["tp","fp"],recall:["tp","fn"],f1:["tp","fp","fn"],specificity:["tn","fp"]};
   const cellNames = {tn:"True negative", fp:"False positive", fn:"False negative", tp:"True positive"};
