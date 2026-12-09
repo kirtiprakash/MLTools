@@ -7,3 +7,7 @@ Sixteen self-paced laboratories in five thematic parts. The [dataset catalogue](
 
 ## Scientific conventions
 Shared benchmark partitions use seed 2026. Malignant is the positive class for binary classification. Preprocessing is fitted on training data only for supervised experiments; undefined metric ratios display a dash. Test-score reminders are browser-local, not secure holdouts. Main experiments include simplified educational solvers; Python uses library implementations and may produce different numerical results.
+
+
+## Capstone
+[Model Comparison & Selection](model-comparison.html) brings together classification, regression, shared partitions, training-set size, scaling, equal-candidate cross-validation, measured browser timing and prediction explanations. The test reveal uses the existing dataset-specific browser reminder; no genuine blind holdout is implied.
