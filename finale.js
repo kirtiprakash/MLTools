@@ -16,7 +16,7 @@ const Finale = (() => {
   ];
   function courseMap(){
     return `<section class="course-map"><h2>How the weeks connect</h2><p>Follow a question back to its lab. Your challenge stays here when you return in this tab.</p>
-      <div class="week-grid">${week.map(([n,url,q,why])=>`<a href="${url}"><small>WEEK ${n} →</small><strong>${q}</strong><span>${why}</span></a>`).join("")}</div></section>`;
+      <div class="week-grid">${[...week].sort((a,b)=>Number(a[0])-Number(b[0])).map(([n,url,q,why])=>`<a href="${url}"><small>WEEK ${n} →</small><strong>${q}</strong><span>${why}</span></a>`).join("")}</div></section>`;
   }
   const mail=(colour="#087e75")=>`<svg viewBox="0 0 32 26" aria-hidden="true"><rect x="1" y="2" width="30" height="22" rx="4" fill="${colour}"/><path d="M3 5L16 15 29 5" stroke="white" stroke-width="2" fill="none"/></svg>`;
   // Each row contains the original spam score, a second link-risk score and the true label.

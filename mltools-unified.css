@@ -119,3 +119,61 @@ body[data-ml-week] .ml-data-panel{scroll-margin-top:95px}
 .ml-evaluation-bridge{margin:0 0 18px;padding:12px 16px;border-left:4px solid #c7a64b;border-radius:8px;background:#f7f2e8;color:#17243b;font-size:.92rem}
 .ml-evaluation-bridge a{color:#b7151c}
 .ml-holdout-note{font-size:.85rem;color:#5b6678;background:#f7f2e8;border-left:3px solid #c7a64b;padding:9px 11px}
+
+/* Consistent card widths, even when a thematic part has only one or two chapters. */
+body[data-ml-week="00"] main>section.ml-part:not(.lesson):not(.activity){margin:20px 0 0;padding:16px 0 10px;background:transparent;border:0;border-radius:0;box-shadow:none}
+body[data-ml-week="00"] .ml-part>.grid{grid-template-columns:repeat(4,minmax(0,1fr));align-items:stretch;gap:16px}
+body[data-ml-week="00"] .ml-part>.grid>article{min-width:0;padding:19px 18px;border-radius:14px;min-height:230px}
+body[data-ml-week="00"] .ml-part>.grid>article h3{font-size:1.14rem;line-height:1.22;overflow-wrap:break-word}
+body[data-ml-week="00"] .ml-part>.grid>article small{font-size:.66rem;letter-spacing:.08em;line-height:1.45}
+body[data-ml-week="00"] .ml-part>.grid>article p{flex:1;line-height:1.45;margin:0 0 12px}
+body[data-ml-week="00"] .ml-card-concepts{font-size:.76rem;color:#5b6678;border-top:1px solid #d9dde4;padding-top:9px;margin:0 0 10px;line-height:1.5}
+body[data-ml-week="00"] .ml-part>.grid>article a{margin-top:0;color:#b7151c;font-size:.9rem}
+.ml-library-links{background:#fff;border-top:3px solid #c7a64b}.ml-library-links p{margin:8px 0 0}
+.ml-chapter-guide,.ml-chapter-support{width:min(var(--ml-width),calc(100% - 40px));margin:16px auto;color:#17243b;font:15px/1.5 system-ui,sans-serif}
+.ml-chapter-guide{border:1px solid #d9dde4;background:#fff;border-radius:12px;padding:12px 14px}
+.ml-guide-top{display:flex;gap:12px;align-items:center;flex-wrap:wrap;margin-bottom:8px}
+.ml-guide-top strong{color:#071a3d;margin-right:auto}
+.ml-guide-top a{font-size:.8rem;color:#b7151c;text-decoration:underline;text-underline-offset:3px}
+.ml-guide-grid{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:6px}
+.ml-guide-grid button{font:650 .78rem/1.25 system-ui,sans-serif;color:#071a3d;background:#f7f2e8;border:1px solid #d9dde4;border-radius:8px;text-align:left;padding:8px 7px;cursor:pointer;margin:0;min-width:0;white-space:normal}
+.ml-guide-grid button:hover{background:#dce8f3;border-color:#c7a64b}
+.ml-guide-grid button span{display:block;color:#b7151c;font-size:.65rem;font-weight:800;letter-spacing:.07em;margin-bottom:3px}
+body[data-ml-week]>nav.ml-local-nav{display:flex;flex-wrap:wrap;align-items:center;gap:5px;position:static;white-space:normal;overflow:visible}
+.ml-more-nav{position:relative;margin:0}
+.ml-more-nav summary{font-size:.86rem;color:#071a3d;font-weight:650;cursor:pointer;padding:7px}
+.ml-more-nav div{position:absolute;z-index:15;right:0;min-width:190px;background:#fff;border:1px solid #d9dde4;border-radius:10px;padding:8px;box-shadow:0 8px 26px #071a3d18;display:grid}
+.ml-group-heading{margin:20px 0 0;color:#071a3d}
+.ml-advanced-intelligence{background:#f7f2e8;border:1px solid #d9dde4;padding:14px;border-radius:12px;margin:20px 0}
+.ml-advanced-intelligence>summary{font-weight:750;color:#071a3d;cursor:pointer}
+#advanced-labs>section{background:white;border:1px solid #d9dde4;border-radius:12px;padding:18px}
+.ml-chapter-support>section{border:1px solid #d9dde4;background:#fff;border-radius:14px;padding:clamp(16px,2.4vw,25px);margin:14px 0;scroll-margin-top:30px}
+.ml-chapter-support h2{font-size:1.4rem;line-height:1.25;color:#071a3d;margin:8px 0}
+.ml-chapter-support h3{font-size:1.02rem;color:#071a3d;margin:18px 0 8px}
+.ml-chapter-support small.tag{color:#b7151c;font-size:.72rem;letter-spacing:.09em;font-weight:750}
+.ml-chapter-support p{margin:8px 0;max-width:90ch}
+.ml-chapter-support details{border-bottom:1px solid #d9dde4;padding:7px 2px;margin:0}
+.ml-chapter-support details summary{cursor:pointer;color:#17243b;font-weight:600}
+.ml-chapter-support details p{padding:8px 10px;background:#f7f2e8;border-left:3px solid #c7a64b}
+.ml-chapter-support a{color:#b7151c}
+.ml-resource-action{font-weight:750}
+.ml-topic-data details>summary{color:#071a3d}
+.ml-glossary{border-collapse:collapse;width:100%;font-size:.9rem}
+.ml-glossary th,.ml-glossary td{text-align:left;border-bottom:1px solid #d9dde4;padding:9px}
+.ml-glossary th{background:#f7f2e8;color:#071a3d}
+.ml-glossary td:first-child{font-weight:750;color:#071a3d}
+#ml-split-csv{padding:8px 10px;border:1px solid #d9dde4;background:#fff;color:#071a3d;cursor:pointer}
+.ml-comparison{border-top:1px solid #d9dde4;margin-top:16px;padding-top:14px}
+.ml-comparison button,.ml-comparison select{font:inherit;padding:8px;border-radius:8px;border:1px solid #d9dde4;margin:6px 4px 6px 0}
+.ml-comparison button{cursor:pointer;background:#d71920;color:#fff}
+.ml-comparison button:disabled{opacity:.5;cursor:not-allowed}
+.ml-comparison table{width:100%;border-collapse:collapse;font-size:.85rem;min-width:620px}
+.ml-comparison th,.ml-comparison td{padding:8px;border-bottom:1px solid #d9dde4;text-align:left}
+.ml-comparison th{background:#f7f2e8}
+.ml-comparison .ml-cmp-best{background:#dce8f3}
+.ml-comparison output{display:block;background:#dce8f3;border-radius:8px;padding:12px;margin:12px 0}
+@media(max-width:1000px){body[data-ml-week="00"] .ml-part>.grid{grid-template-columns:repeat(3,minmax(0,1fr))}.ml-guide-grid{grid-template-columns:repeat(4,minmax(0,1fr))}}
+@media(max-width:720px){body[data-ml-week="00"] .ml-part>.grid{grid-template-columns:repeat(2,minmax(0,1fr))}.ml-chapter-guide,.ml-chapter-support{width:calc(100% - 28px)}.ml-guide-grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:440px){body[data-ml-week="00"] .ml-part>.grid{grid-template-columns:1fr}body[data-ml-week="00"] .ml-part>.grid>article{min-height:0}.ml-guide-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.ml-more-nav div{left:0;right:auto}}
+
+.ml-python-example pre{overflow-x:auto;white-space:pre-wrap;background:#f7f2e8;border:1px solid #d9dde4;padding:12px;border-radius:8px;font:13px/1.55 ui-monospace,SFMono-Regular,Consolas,monospace;color:#071a3d}.ml-python-example code{font:inherit}
