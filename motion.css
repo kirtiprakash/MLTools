@@ -251,3 +251,6 @@ footer{background:var(--navy);color:#ccdae7;padding:24px 0;font-size:.85rem}foot
  body:has(.decision:not([hidden])) .wrap{width:100%;padding:0}
  body:has(.decision:not([hidden])) .panel{padding:14px;break-inside:avoid}
 }
+
+/* Match the shared MLTools interface; retain scientific plot colours. */
+:root{--teal:#b7151c;--gold:#c7a64b;--navy:#071a3d;--ink:#17243b;--pale:#f7f2e8;--line:#d9dde4}body{font-family:system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;background:#fffdf8}button:hover:enabled,button[aria-pressed=true]{background:#f7f2e8;color:#071a3d;border-color:#c7a64b}.primary:hover:enabled,.action:hover{background:#071a3d;color:#fff;border-color:#071a3d}.tile{border-color:#d9dde4}.tile:hover{border-color:#c7a64b}.tile .topic{color:#b7151c}html.ml-embedded body>nav{background:#f7f2e8}html.ml-embedded body>main{max-width:100%}

@@ -1,4 +1,4 @@
-/* Interactive illustrations for the The Intelligence Laboratory experiment gallery. Each experiment runs on small, made-up examples. */
+/* Interactive illustrations for The Intelligence Laboratory experiment gallery. Each experiment runs on small, made-up examples. */
 "use strict";
 (() => {
 const $ = id => document.getElementById(id);
@@ -68,21 +68,21 @@ function progress(){
 }
 // Relate the original nine pictures to the course while preserving their shared URLs.
 const topicLinks=[
- ["Model evaluation","classification-evaluation.html#threshold-simulator","The clues produce a score. Model Evaluation shows what happens when you use it to flag a message."],
- ["The Intelligence Laboratory · Learning a rule","intelligence.html#neuron","A single neuron can move one line. Try the two-switch puzzle to see its limit."],
- ["Linear Regression · Predict a number","linear-regression.html#experiment","Sales are numbers. A spam filter makes a choice between two labels."],
- ["KNN · Neighbours","knn.html#choose-k","In the final challenge, two email scores replace the bird measurements. The voting rule stays the same."],
- ["The Intelligence Laboratory · Beyond one neuron","intelligence.html#neuron","Compare this pair of detectors with the single neuron in The Intelligence Laboratory."],
- ["Dimensionality Reduction · Fewer features","dimensionality-reduction.html#projection","A short description can help, but a direction that preserves variation might lose clues needed for classification."],
- ["SVM · Margins","svm.html#margin","In the final challenge, swap the two fruit measurements for the two email scores. The SVM still finds a divider."],
- ["Linear Regression · Learning from error","linear-regression.html#optimization","The bus sign needs just one number. In Linear Regression the same idea adjusts the position and tilt of a line."],
- ["Logistic regression & evaluation · Decisions","logistic-regression.html#threshold","A probability becomes a decision at a cut-off. In the inbox, this changes false alarms and missed spam."]
+ ["Bayesian & Probabilistic Learning","bayesian-learning.html","Learn how class priors and word likelihoods combine into updated beliefs."],
+ ["The Intelligence Laboratory · Single neuron","intelligence.html#neuron","Try the trainable two-switch perceptron and discover why XOR is different."],
+ ["Linear Regression · Predict a number","linear-regression.html#experiment","Learn to predict numerical values from examples."],
+ ["KNN · Neighbours","knn.html#choose-k","Use the same idea of nearby examples to predict a class or a number."],
+ ["The Intelligence Laboratory · From neurons to networks","intelligence.html#network-slot","Compare the preconfigured switch network with an actual trainable shallow network."],
+ ["Dimensionality Reduction · Fewer features","dimensionality-reduction.html#projection","A compact representation can keep variation but lose useful predictive clues."],
+ ["SVM · Margins","svm.html#margin","Learn to choose a wide dividing gap between labelled examples."],
+ ["Optimisation · Search for a better solution","optimisation.html#landscape","Extend gradient descent to a comparison of search strategies."],
+ ["Logistic Regression · Probabilities","logistic-regression.html#threshold","Learn how a score becomes a probability and a threshold becomes a decision."]
 ];
 function gallery(){
- main.innerHTML=`<div class="intro"><div><h2 tabindex="-1">Explore nine miniature experiments</h2><p>Pick a picture to practise one idea. Each experiment connects to a full tutorial elsewhere in the learning pathway. Naive Bayes is an extra example of how a spam score can be built.</p></div></div>
+ main.innerHTML=`<div class="intro"><div><h2 tabindex="-1">Explore nine miniature experiments</h2><p>Pick a picture to preview one learning idea, then follow its link to the full tutorial. The visual tour is optional. Explore <a href="reinforcement-learning.html">Reinforcement Learning</a> for actions and rewards, and <a href="ensemble-learning.html">Ensemble Learning</a> for combining models.</p></div></div>
  <div class="tiles">${lessons.map(([id,name,prompt],i)=>`<a class="tile" href="#${id}"><div class="tile-top"><span class="number ${tried.has(id)?"done":""}" aria-label="${tried.has(id)?"Tried":"Experiment "+(i+1)}">${tried.has(id)?"✓":i+1}</span><h3>${name}</h3><span class="arrow" aria-hidden="true">→</span></div><p>${prompt}</p><svg aria-hidden="true" viewBox="0 0 300 115">${thumbnail(i)}</svg><span class="topic">${topicLinks[i][0]}</span></a>`).join("")}</div>
  <div class="info"><span>A tick means you changed something. These examples use invented data.</span>
- <button class="linkbtn" id="clear" ${tried.size?"":"hidden"}>Clear ticks</button><a href="#quiz" class="primary action">Take the quiz →</a></div>`;
+ <button class="linkbtn" id="clear" ${tried.size?"":"hidden"}>Clear ticks</button><a href="#quiz" class="primary action">Take the revision quiz →</a></div>`;
  $("clear").onclick=()=>{tried.clear();progress();$("undo").hidden=false;$("clear").hidden=true;document.querySelectorAll(".tile .number").forEach((n,i)=>{n.textContent=i+1;n.classList.remove("done");n.setAttribute("aria-label","Experiment "+(i+1));});$("undo").focus();};
  const previous=[...tried];$("clear").insertAdjacentHTML("afterend",'<button id="undo" hidden class="linkbtn">Undo clear</button>');
  $("undo").onclick=()=>{previous.forEach(id=>tried.add(id));progress();gallery();$("clear").focus();};
@@ -401,7 +401,7 @@ for(const [i,q,options,right,why] of [
 ]){
  questions.push([q,options,right,why]);
  const [number,href,title]=Finale.week[i];
- reviewLinks.push([href,"Week "+number+" · "+title]);
+ reviewLinks.push([href,({"01":"Intelligence","02":"Data & validation","03":"KNN","04":"Linear regression","05":"Logistic regression","06":"Model evaluation","07":"Generalisation","09":"SVM","11":"Dimensionality reduction"})[number]||title]);
 }
 let index=0,answers=[];
 const quizKey="mltools-course-quiz-v2";
@@ -417,12 +417,12 @@ try{
 function quiz(){
  try{sessionStorage.setItem(quizKey,JSON.stringify({index,answers}));}catch{}
  const score=answers.filter((v,i)=>questions[i][2]===v).length;
- main.innerHTML=`<div class="intro quizintro"><div><h2 tabindex="-1">Course quiz</h2><p>Nine picture questions and three decisions about unseen data. Review a lab and return in this tab to continue.</p></div><button id="restart" class="reset">↺ Start again</button></div><div class="panel quiz" id="quizbox"></div>`;
+ main.innerHTML=`<div class="intro quizintro"><div><h2 tabindex="-1">Whole-course revision quiz</h2><p>Nine picture questions and three decisions about unseen data. Review a lab and return in this tab to continue.</p></div><button id="restart" class="reset">↺ Start again</button></div><div class="panel quiz" id="quizbox"></div>`;
  const refresh=()=>{quiz();$("quizbox").querySelector("h3").focus();};
  $("restart").onclick=()=>{index=0;answers=[];refresh();};
  if(index===questions.length){
   const review=reviewLinks.filter((l,i)=>answers[i]!==questions[i][2]);
-  $("quizbox").innerHTML=`<h3 tabindex="-1">You scored ${score} out of ${questions.length}.</h3><p class="insight">${review.length?"Revisit the ideas you missed using the links below.":"You answered every question correctly. Can you explain why equal accuracy can hide different costs?"}</p><div class="answers">${review.map(l=>`<a href="${l[0]}">${l[1]} →</a>`).join("")}</div><div class="pager"><a href="#challenge" class="action primary">Return to the final challenge →</a>${btn("retry","Try again")}</div>`;
+  $("quizbox").innerHTML=`<h3 tabindex="-1">You scored ${score} out of ${questions.length}.</h3><p class="insight">${review.length?"Revisit the ideas you missed using the links below.":"You answered every question correctly. Can you explain why equal accuracy can hide different costs?"}</p><div class="answers">${review.map(l=>`<a href="${l[0]}">${l[1]} →</a>`).join("")}</div><div class="pager"><a href="#challenge" class="action primary">Return to the Spam Filter Challenge →</a>${btn("retry","Try again")}</div>`;
   $("retry").onclick=$("restart").onclick;return;
  }
  const [q,options,right,why]=questions[index];
@@ -442,7 +442,7 @@ function route(first=false){
  document.querySelectorAll("nav a").forEach(a=>a.removeAttribute("aria-current"));
  $(pictures?"home":isQuiz?"quiz-link":"challenge-link").setAttribute("aria-current","page");
  $("progress").hidden=!pictures;
- const title=current>=0?lessons[current][1]:isQuiz?"Course quiz":pictures?"Experiments":"Final challenge";
+ const title=current>=0?lessons[current][1]:isQuiz?"Whole-course revision quiz":pictures?"Experiments":"Spam Filter Challenge";
  document.title=title+" · Experiment gallery | MLTools";
  if(current>=0)lessons[current][3]();
  else if(isQuiz)quiz();

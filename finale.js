@@ -77,7 +77,7 @@ const Finale = (() => {
   }
   function stageHeader(number,title,prompt){
     return `<div class="case-title"><div><h2 tabindex="-1">${title}</h2><p>${prompt}</p></div>
-     <ol class="route" aria-label="Final challenge steps">${["Set a goal","Compare","Test & decide"].map((text,i)=>
+     <ol class="route" aria-label="Spam Filter Challenge steps">${["Set a goal","Compare","Test & decide"].map((text,i)=>
        `<li ${i+1===number?'aria-current="step"':""} class="${i+1<number?"past":""}"><b>${i+1<number?"✓":i+1}</b>${text}</li>`).join("")}</ol></div>
      ${s.practice?'<p class="practice">Practice replay · You have already seen the test messages. Use a fresh sample for a new independent check.</p>':""}`;
   }
