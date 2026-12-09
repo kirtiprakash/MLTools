@@ -343,24 +343,13 @@
  }
  $("advance").onclick=()=>{question++;ask();$("question").focus();};
  $("restart").onclick=()=>{question=score=0;ask();$("question").focus();};
+ // Keep original laboratory controls, but display experiments in the chapter's reading order.
  const draw={projection:project,directions,plane,faces:portraits,isomap:walk,check:()=>{}};
  function show(clicked){
-   stop();
-   const hash=location.hash.slice(1);
-   if(clicked&&hash==="lab"){$("lab").focus();return;}
-   if(clicked&&hash&&!Object.hasOwn(draw,hash)&&document.getElementById(hash))return;
-   const id=Object.hasOwn(draw,hash)?hash:"projection";
-   all("main section").forEach(s=>s.hidden=s.id!==id);
-   all("#tabs a").forEach(a=>{
-     if(a.hash==="#"+id)a.setAttribute("aria-current","page");
-     else a.removeAttribute("aria-current");
-   });
-   draw[id]();
-   if(clicked){
-     $(id).querySelector("h2").focus({preventScroll:true});
-     document.querySelector("nav").scrollIntoView({block:"start"});
-   }
+   stop();const hash=location.hash.slice(1);
+   all("#tabs a").forEach(a=>{if(a.hash==="#"+hash)a.setAttribute("aria-current","location");else a.removeAttribute("aria-current");});
+   if(Object.hasOwn(draw,hash))draw[hash]();
  }
  window.addEventListener("hashchange",()=>show(true));
- ask();show(false);
+ ask();Object.keys(draw).forEach(id=>draw[id]());show(false);
 })();
