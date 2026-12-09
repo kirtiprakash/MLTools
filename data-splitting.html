@@ -6,15 +6,15 @@
 <meta name="description" content="Interactive machine learning tutorial: training validation test splits, random versus stratified sampling, K-fold cross-validation, data leakage, and reproducible Python code.">
 <title>Data Splitting & Validation | MLTools Interactive Laboratory</title>
 <link rel="stylesheet" href="data-splitting.css">
-<link rel="stylesheet" href="style.css"></head>
-<body>
-<header class="hero">
+<link rel="stylesheet" href="style.css"><link rel="stylesheet" href="mltools-unified.css?v=1"></head>
+<body data-ml-week="02">
+<header class="hero"><div class="ml-topline"><a href="index.html" aria-label="MLTools home"><span class="ml-mark" aria-hidden="true">◈</span> MLTools</a><span class="ml-week">WEEK 02 · INTERACTIVE LAB</span></div>
   <div class="hero-body">
-    <div class="brandbar"><a class="brand" href="./">◈ MLTools / OPEN TEACHING LABORATORY</a><a class="back" href="./">← All interactive labs</a></div>
+    
     <div class="hero-grid">
       <div>
-        <span class="eyebrow">Week 02 · Experimental design</span>
-        <h1>Data splitting, explained by experimenting.</h1>
+        
+        <h1>Data Splitting &amp; Validation</h1>
         <p class="lead">A machine learning model can score brilliantly on data it has already seen. But will it succeed on new examples? Split the data, change the rules, and discover what makes an evaluation trustworthy.</p>
         <div class="hero-cta"><a href="#playground">Open the splitting playground ↓</a><a class="secondary" href="#cross-validation">Try cross-validation</a></div>
       </div>
@@ -185,7 +185,7 @@
  <details class="exercise"><summary>Q5 · Can we keep changing K until the final test accuracy is highest?</summary><p>No. Repeatedly selecting based on the test set makes it part of the model-selection process. Use validation or cross-validation for tuning and keep a final test set untouched.</p></details>
 </section>
 </main>
-<footer class="footer">MLTools · Interactive Machine Learning Laboratory · All teaching data are synthetic · <a href="./">Explore all labs</a> · <a href="machine-learning-in-motion.html">Week 12 · Final challenge →</a> · <a href="https://kirtiprakash.github.io/aru-cjlu-ai-2026/modules/advanced-machine-learning.html">Back to course portal</a><div class="page-counter" style="display:flex;justify-content:center;align-items:center;margin-top:14px;font-size:12px;color:inherit"><img src="https://visitor-badge.laobi.icu/badge?page_id=kirtiprakash.MLTools.data-splitting&amp;left_text=Page%20views&amp;left_color=122b41&amp;right_color=167b9a" alt="Page views" height="20" style="width:auto;vertical-align:middle" referrerpolicy="no-referrer" onerror="if(!this.dataset.retried){this.dataset.retried='1';this.src='https://hits.sh/kirtiprakash.github.io/MLTools/data-splitting.html.svg?label=Page%20views&amp;color=167b9a'}else{this.onerror=null;this.replaceWith(document.createTextNode('Page views temporarily unavailable'))}"></div></footer>
+<aside class="ml-data-panel" aria-label="Public data and provenance"><details><summary>Explore public datasets · Iris &amp; breast cancer</summary><p>The splitting and leakage examples use reproducible simulated observations. Real benchmark records are publicly available; generated demonstrations are explicitly illustrative.</p><p><strong>Try this:</strong> Inspect the class counts before deciding how to divide the data. Why should a stratified split preserve these proportions?</p><div class="ml-public-data"><div class="ml-data-controls"><label>Dataset<select class="ml-dataset"><option value="iris">Iris · 150 flowers</option><option value="breast_cancer">Breast cancer · 569 samples</option></select></label><label>Horizontal feature<select class="ml-x"></select></label><label>Vertical feature<select class="ml-y"></select></label><label class="ml-check"><input type="checkbox" class="ml-labels"> Reveal known labels</label><button class="ml-download" type="button">Download full CSV</button></div><svg class="ml-public-plot" viewBox="0 0 680 320" role="img" aria-label="Scatter plot of selected public dataset features"></svg><div class="ml-public-key"></div><output class="ml-public-status" aria-live="polite">Enable JavaScript to explore the bundled records.</output></div><p class="ml-source"><strong>Sources:</strong> <a href="https://archive.ics.uci.edu/dataset/53/iris">UCI Iris</a> (R. A. Fisher); <a href="https://archive.ics.uci.edu/dataset/17/breast+cancer+wisconsin+diagnostic">UCI Wisconsin Diagnostic Breast Cancer</a> (Wolberg, Street and Mangasarian). Data distributed via <a href="https://scikit-learn.org/stable/datasets/toy_dataset.html">scikit-learn</a> and bundled with MLTools. Educational use only, not clinical diagnosis. No private records or personal uploads.</p></details></aside><footer><div class="ml-course-links"><a href="intelligence.html">← Week 01 · The Intelligence Laboratory</a><a href="index.html">All 12 labs</a><a href="knn.html">Week 03 · K-Nearest Neighbours →</a></div><p class="ml-footer-caption">MLTools · Open interactive machine learning laboratory</p><div class="page-counter" style="display:flex;justify-content:center;align-items:center;margin-top:14px;font-size:12px;color:inherit"><img src="https://visitor-badge.laobi.icu/badge?page_id=kirtiprakash.MLTools.data-splitting&amp;left_text=Page%20views&amp;left_color=122b41&amp;right_color=167b9a" alt="Page views" height="20" style="width:auto;vertical-align:middle" referrerpolicy="no-referrer" onerror="if(!this.dataset.retried){this.dataset.retried='1';this.src='https://hits.sh/kirtiprakash.github.io/MLTools/data-splitting.html.svg?label=Page%20views&amp;color=167b9a'}else{this.onerror=null;this.replaceWith(document.createTextNode('Page views temporarily unavailable'))}"></div></footer>
 <script src="data-splitting.js"></script>
-</body>
+<script src="decision-tree-data.js"></script><script defer src="mltools-public-data.js?v=1"></script></body>
 </html>
