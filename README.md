@@ -14,4 +14,4 @@ Shared benchmark partitions use seed 2026. Malignant is the positive class for b
 
 
 ## References
-The [homepage reference library](https://kirtiprakash.github.io/MLTools/index.html#references) contains 114 selected textbooks and landmark publications organised by the learning pathway, with DOI and source links. A plain-text copy is available in `references.txt`.
+The [reference library](https://kirtiprakash.github.io/MLTools/references.html) contains 114 selected textbooks and landmark publications organised by the learning pathway, with DOI and source links. A plain-text copy is available in `references.txt`.
