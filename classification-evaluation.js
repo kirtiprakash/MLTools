@@ -162,22 +162,22 @@
     const scale = det ? detScale : n => n;
     const x = n => f(78 + 414*scale(n)), y = n => f(276 - 251*scale(n));
     const ticks = det ? [.001,.01,.1,.5,.9,.99,.999] : [0,.25,.5,.75,1];
-    let art = '<g font-family="Arial,sans-serif" font-size="12" fill="#4c615b">';
+    let art = '<g font-family="Arial,sans-serif" font-size="12" fill="#5b6678">';
     for (const t of ticks) {
       const px = x(t), py = y(t);
-      art += '<path stroke="#dce6e0" fill="none" d="M'+px+' 25V276 M78 '+py+'H492"/>';
+      art += '<path stroke="#d9dde4" fill="none" d="M'+px+' 25V276 M78 '+py+'H492"/>';
       art += '<text x="'+px+'" y="296" text-anchor="middle">'+pct(t)+'</text><text text-anchor="end" x="69" y="'+(py+4)+'">'+pct(t)+'</text>';
     }
     const ref = kind === "pr" ? 'M78 '+y(base)+'H492' : 'M78 276L492 25';
-    art += '<path d="'+ref+'" stroke="#7e8d88" stroke-width="2" stroke-dasharray="5 4" fill="none"/>';
+    art += '<path d="'+ref+'" stroke="#6f8299" stroke-width="2" stroke-dasharray="5 4" fill="none"/>';
     const path = points.map(([a,b],i)=>(i ? 'L' : 'M')+x(a)+' '+y(b)).join(' ');
     if (target === "sim-roc-ink") {
-      art += '<path d="'+path+' L492 276 Z" fill="#91cfbe" opacity=".32"/>';
-      art += '<path d="M78 '+y(selected[1])+'H'+x(selected[0])+'V276" fill="none" stroke="#b34d21" stroke-width="1.8" stroke-dasharray="4 4"/>';
+      art += '<path d="'+path+' L492 276 Z" fill="#8caac6" opacity=".32"/>';
+      art += '<path d="M78 '+y(selected[1])+'H'+x(selected[0])+'V276" fill="none" stroke="#d71920" stroke-width="1.8" stroke-dasharray="4 4"/>';
     }
     art += '<path d="'+path+'" stroke="#102a56" stroke-width="3.3" stroke-linejoin="round" fill="none"/>';
-    if (selected[1] !== null) art += '<circle cx="'+x(selected[0])+'" cy="'+y(selected[1])+'" r="6.5" fill="#c7a64b" stroke="#563322" stroke-width="2"/>';
-    art += '<g fill="#233e38" font-size="14" font-weight="bold"><text x="285" y="327" text-anchor="middle">'+cfg.x+'</text><text transform="translate(18 151) rotate(-90)" text-anchor="middle">'+cfg.y+'</text></g></g>';
+    if (selected[1] !== null) art += '<circle cx="'+x(selected[0])+'" cy="'+y(selected[1])+'" r="6.5" fill="#c7a64b" stroke="#071a3d" stroke-width="2"/>';
+    art += '<g fill="#102a56" font-size="14" font-weight="bold"><text x="285" y="327" text-anchor="middle">'+cfg.x+'</text><text transform="translate(18 151) rotate(-90)" text-anchor="middle">'+cfg.y+'</text></g></g>';
     $(target).innerHTML = art;
   }
   function renderCurve() {
@@ -192,8 +192,8 @@
       stat = "Area under the ROC curve (AUC)"; value = rocArea(points).toFixed(3);
       reason = "The chance a random spam email outranks a random genuine one, with half credit for tied scores. Random ranking averages 0.5.";
     } else if (kind === "pr") {
-      stat = "Random-ranking baseline"; value = pct(base);
-      reason = "An independent random flag has the same chance of finding spam as drawing an email from this inbox.";
+      stat = "Average precision"; let ap=0,last=0; for(const [r,p] of points){if(p!==null){ap+=(r-last)*p;last=r;}} value=ap.toFixed(3);
+      reason = "AP sums recall increments times precision. Random ranking baseline is "+pct(base)+".";
     } else {
       stat = "Equal error rate (EER)"; value = pct(equalError(points));
       reason = "The rate where the miss rate equals the false alarm rate, interpolated between adjacent cutoffs if needed.";
@@ -205,7 +205,20 @@
       "At cutoff " + threshold + ", " + cfg.x.toLowerCase() + " is " + pct(selected[0]) + " and " + cfg.y.toLowerCase() + " is " + pct(selected[1]) + ".";
     $("curve-reading").textContent = read;
     $("chart-desc").textContent = cfg.title + ". " + read;
+    renderOperating();
   }
+  function renderOperating(){
+    if(!$("ev-operating-out"))return;
+    const cs=countsAt.slice().reverse(), base=positives/1000, roc=cs.map(c=>curvePoint(c,"roc")), pr=cs.map(c=>curvePoint(c,"pr")), det=cs.map(c=>curvePoint(c,"det"));
+    for(const [kind,ps,id] of [["roc",roc,"ev-roc-small"],["pr",pr,"ev-pr-small"],["det",det,"ev-det-small"]])drawCurve(kind,ps.filter(p=>p[1]!==null),curvePoint(countsAt[threshold],kind),base,id);
+    let ap=0,last=0,area=0,prev=[0,1];for(const p of pr){if(p[1]===null)continue;ap+=(p[0]-last)*p[1];last=p[0];area+=(p[0]-prev[0])*(p[1]+prev[1])/2;prev=p;}
+    const limit=Number($("ev-max-fpr").value)/100,req=Number($("ev-min-recall").value)/100;
+    let partial=0;for(let i=1;i<roc.length;i++){let [x0,y0]=roc[i-1],[x1,y1]=roc[i];if(x0>=limit)break;if(x1===x0)continue;let u=Math.min(x1,limit);partial+=(u-x0)*(y0+y0+(y1-y0)*(u-x0)/(x1-x0))/2;}
+    let maxR=Math.max(...roc.filter(p=>p[0]<=limit+1e-12).map(p=>p[1])),maxP=Math.max(...pr.filter(p=>p[0]>=req&&p[1]!==null).map(p=>p[1]));
+    $("ev-operating-out").textContent="AP "+ap.toFixed(3)+" · trapezoidal PR area "+area.toFixed(3)+" · raw partial ROC area "+partial.toFixed(4)+" (area / FPR width "+(partial/limit).toFixed(3)+") · best attainable recall at FPR limit "+pct(maxR)+" · best precision at required recall "+pct(maxP)+".";
+    for(const id of ["ev-max-fpr","ev-min-recall"])$(id+"-v").textContent=$(id).value;
+  }
+  for(const id of ["ev-max-fpr","ev-min-recall"])$(id).addEventListener("input",renderOperating);
   $("curve-type").addEventListener("change", renderCurve);
 
   // Use integer hundredths so a score equal to the cutoff is always flagged.
@@ -225,7 +238,7 @@
     $("sim-area").textContent = area;
     $("sim-mail").innerHTML = scores.map(s =>
       '<svg viewBox="0 0 30 23"><rect x="1" y="2" width="28" height="20" rx="3" fill="'+
-      (spam.includes(s) ? '#d71920' : '#8caac6')+'"/><path d="M2 4L15 14L28 4" fill="none" stroke="#143540" stroke-width="2"/></svg>'
+      (spam.includes(s) ? '#d71920' : '#8caac6')+'"/><path d="M2 4L15 14L28 4" fill="none" stroke="#102a56" stroke-width="2"/></svg>'
     ).join("");
 
     // Show how the same area can be obtained by comparing each spam/genuine pair.
@@ -291,7 +304,7 @@
       slider.value = button.dataset.sim;
       update();
     }));
-    $("sim-print").addEventListener("click", () => window.print());
+    $("sim-print").addEventListener("click", () => {document.body.classList.add("ev-print-simulator"); try {window.print();} finally {document.body.classList.remove("ev-print-simulator");}});
     update();
   }
 
@@ -389,6 +402,6 @@
     for(const link of navLinks){if(link.hash===location.hash)link.setAttribute("aria-current","location");else link.removeAttribute("aria-current");}
     renderCurve();
   }
-  buildInbox(); setThreshold(50); renderModels(); renderSounds(); renderQuiz(); initSimulator(); showPanel(false);
+  buildInbox(); setThreshold(50); renderSounds(); renderQuiz(); initSimulator(); showPanel(false);
   window.addEventListener("hashchange", showPanel);
 })();
