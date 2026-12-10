@@ -43,7 +43,7 @@
     const ctx = $("inbox-map").getContext("2d");
     ctx.clearRect(0, 0, 500, 140);
     for (let i = 0; i < 1000; i++) {
-      ctx.fillStyle = (i * 343 + 17) % 1000 < positives ? "#ffad83" : "#76aaa9";
+      ctx.fillStyle = (i * 343 + 17) % 1000 < positives ? "#d71920" : "#8caac6";
       ctx.fillRect(i % 50 * 10 + 1, Math.floor(i / 50) * 7, 7, 4.6);
     }
     $("spam-count").textContent = positives;
@@ -175,8 +175,8 @@
       art += '<path d="'+path+' L492 276 Z" fill="#91cfbe" opacity=".32"/>';
       art += '<path d="M78 '+y(selected[1])+'H'+x(selected[0])+'V276" fill="none" stroke="#b34d21" stroke-width="1.8" stroke-dasharray="4 4"/>';
     }
-    art += '<path d="'+path+'" stroke="#08695d" stroke-width="3.3" stroke-linejoin="round" fill="none"/>';
-    if (selected[1] !== null) art += '<circle cx="'+x(selected[0])+'" cy="'+y(selected[1])+'" r="6.5" fill="#ff956c" stroke="#563322" stroke-width="2"/>';
+    art += '<path d="'+path+'" stroke="#102a56" stroke-width="3.3" stroke-linejoin="round" fill="none"/>';
+    if (selected[1] !== null) art += '<circle cx="'+x(selected[0])+'" cy="'+y(selected[1])+'" r="6.5" fill="#c7a64b" stroke="#563322" stroke-width="2"/>';
     art += '<g fill="#233e38" font-size="14" font-weight="bold"><text x="285" y="327" text-anchor="middle">'+cfg.x+'</text><text transform="translate(18 151) rotate(-90)" text-anchor="middle">'+cfg.y+'</text></g></g>';
     $(target).innerHTML = art;
   }
@@ -225,7 +225,7 @@
     $("sim-area").textContent = area;
     $("sim-mail").innerHTML = scores.map(s =>
       '<svg viewBox="0 0 30 23"><rect x="1" y="2" width="28" height="20" rx="3" fill="'+
-      (spam.includes(s) ? '#ffad83' : '#76aaa9')+'"/><path d="M2 4L15 14L28 4" fill="none" stroke="#143540" stroke-width="2"/></svg>'
+      (spam.includes(s) ? '#d71920' : '#8caac6')+'"/><path d="M2 4L15 14L28 4" fill="none" stroke="#143540" stroke-width="2"/></svg>'
     ).join("");
 
     // Show how the same area can be obtained by comparing each spam/genuine pair.
@@ -248,7 +248,7 @@
       const x = score => 82 + 3.94*score, line = x(t);
       let art = '<g font-family="Arial,sans-serif" font-size="14" text-anchor="middle" fill="#344f49">'+
         '<rect x="82" y="24" width="394" height="124" fill="#f2f5f5"/>'+
-        '<rect x="'+line+'" y="24" width="'+(476-line)+'" height="124" fill="#e1f1ea"/>'+
+        '<rect x="'+line+'" y="24" width="'+(476-line)+'" height="124" fill="#dce8f3"/>'+
         '<path d="M82 86H476" stroke="white" stroke-width="4"/>'+
         '<path d="M'+line+' 22V151" stroke="#a54722" stroke-width="2.5" stroke-dasharray="5 4"/>'+
         '<text x="'+line+'" y="16" font-weight="bold" fill="#8b3f24">'+decimal(t)+'</text>';
@@ -259,7 +259,7 @@
           const flagged = s >= t, correct = positive === flagged;
           const key = (correct ? "t" : "f") + (flagged ? "p" : "n");
           descriptions.push(name+" "+decimal(s)+", "+cellNames[key]);
-          art += '<circle cx="'+x(s)+'" cy="'+y+'" r="12.7" stroke="white" stroke-width="1.5" fill="'+(correct ? '#157368' : '#ac4827')+'"/>'+
+          art += '<circle cx="'+x(s)+'" cy="'+y+'" r="12.7" stroke="white" stroke-width="1.5" fill="'+(correct ? '#102a56' : '#d71920')+'"/>'+
             '<text x="'+x(s)+'" y="'+(y+4)+'" fill="white" font-weight="bold" font-size="11">'+key.toUpperCase()+'</text>'+
             '<text x="'+x(s)+'" y="'+(y+28)+'" stroke="white" stroke-width="3" paint-order="stroke" font-size="12.5">'+decimal(s)+'</text>';
         }
@@ -341,7 +341,7 @@
     });
     $("sound-matrix").innerHTML = html+'</tbody></table>';
     const macroF1 = sounds.reduce((s,_,i)=>s+metrics(audioCounts(i)).f1,0)/sounds.length;
-    $("averages").textContent = "The diagonal contains 8 + 15 + 65 = 88 correct decisions, so accuracy is 88%. When each recording has exactly one class and all classes are included, micro-averaged precision, recall and F1 also equal 88%. Macro-F1 gives each sound equal weight by averaging its individual F1 score, yielding "+pct(macroF1)+".";
+    $("averages").textContent = "The diagonal contains 8 + 15 + 65 = 88 correct decisions, so accuracy is 88%. When each recording has exactly one class and all classes are included, micro-averaged precision, recall and F1 also equal 88%. Macro-F1 gives each sound equal weight, yielding "+pct(macroF1)+". Weighted F1 weights each class by its support, yielding "+pct(sounds.reduce((s,_,i)=>s+metrics(audioCounts(i)).f1*audio[i].reduce((a,b)=>a+b,0),0)/100)+".";
   }
   $("sound").addEventListener("change", renderSounds);
 
@@ -381,21 +381,14 @@
   $("next-question").addEventListener("click", () => {if (answered) {question++; renderQuiz(); $("quiz-question").focus();}});
   $("restart-quiz").addEventListener("click", () => {question=0; score=0; renderQuiz(); $("quiz-question").focus();});
 
-  function showPanel(moveFocus) {
-    const hash = location.hash.slice(1);
-    activePanel = activities.some(s => s.id === hash) ? hash : "inbox";
-    document.body.classList.toggle("sim-active", activePanel === "threshold-simulator");
-    for (const s of activities) s.hidden = s.id !== activePanel;
-    for (const link of navLinks) {
-      if (link.hash === "#"+activePanel) link.setAttribute("aria-current","page");
-      else link.removeAttribute("aria-current");
-    }
-    if (activePanel === "curves") renderCurve();
-    if (moveFocus) {
-      $(activePanel).querySelector("h2").focus({preventScroll:true});
-      document.querySelector(".activity-nav").scrollIntoView({block:"start",behavior:"instant"});
-    }
+  function showPanel() {
+    const hash=location.hash.slice(1);
+    activePanel=activities.some(s=>s.id===hash)?hash:"inbox";
+    document.body.classList.remove("sim-active");
+    for(const s of activities)s.hidden=false;
+    for(const link of navLinks){if(link.hash===location.hash)link.setAttribute("aria-current","location");else link.removeAttribute("aria-current");}
+    renderCurve();
   }
   buildInbox(); setThreshold(50); renderModels(); renderSounds(); renderQuiz(); initSimulator(); showPanel(false);
-  window.addEventListener("hashchange", () => showPanel(location.hash !== "#lab-content"));
+  window.addEventListener("hashchange", showPanel);
 })();
