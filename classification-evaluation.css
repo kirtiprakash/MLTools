@@ -233,3 +233,7 @@ body.evaluation[data-ml-week] .sim-controls{position:static;box-shadow:none}
 .ev-result{display:block;padding:12px;background:var(--ml-cream);border-left:3px solid var(--ml-gold);font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
 .ev-extra h2{margin-bottom:12px}.ev-extra p{margin:10px 0}.ev-extra details{margin:12px 0}.ev-extra .data-table{min-width:330px}.ev-extra .table-scroll{overflow-x:auto}
 @media(max-width:600px){body.evaluation[data-ml-week] .shell{width:calc(100% - 28px)}.ev-controls{grid-template-columns:1fr}.ev-extra .data-table{font-size:.85rem}}
+
+.ev-three{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}.ev-three svg{width:100%;height:auto}.ev-extra-inner{margin-top:24px;border-top:1px solid var(--ml-border);padding-top:16px}
+@media(max-width:760px){.ev-three{grid-template-columns:1fr}}
+@media print{body.ev-print-simulator>*:not(#lab-content){display:none!important}body.ev-print-simulator #lab-content>*:not(#threshold-simulator){display:none!important}body.ev-print-simulator #lab-content{width:100%!important;padding:0!important}body.ev-print-simulator #threshold-simulator{display:block!important;border:0!important;box-shadow:none!important;padding:0!important}body.ev-print-simulator #threshold-simulator :is(.sim-presets,#sim-print,input,.range-ends){display:none!important}body.ev-print-simulator .sim-grid,body.ev-print-simulator .sim-auc{grid-template-columns:1fr 1fr}body.ev-print-simulator .card{break-inside:avoid}body.ev-print-simulator{print-color-adjust:exact;-webkit-print-color-adjust:exact}}
