@@ -308,29 +308,6 @@
     update();
   }
 
-  const models = [
-    {name:"Majority dummy",tn:407,fp:0,fn:43,tp:0},
-    {name:"Stratified random dummy",tn:360,fp:47,fn:41,tp:2},
-    {name:"Linear SVM",tn:402,fp:5,fn:5,tp:38},
-    {name:"Logistic regression",tn:401,fp:6,fn:6,tp:37},
-    {name:"Decision tree (depth 2)",tn:400,fp:7,fn:17,tp:26}
-  ];
-  models.forEach((m,i) => $("model").add(new Option(m.name, i)));
-  $("model").value = 0;
-  function renderModels() {
-    const i = Number($("model").value), m = models[i];
-    $("model-counts").innerHTML = [["tp","Positive cases caught"],["fn","Positive cases missed"],["fp","False alarms"],["tn","Correct negatives"]]
-      .map(([key,name]) => '<div class="'+(key==="tp" || key==="tn" ? 'good':'bad')+'"><b>'+m[key]+'</b><span>'+name+'</span></div>').join('');
-    $("model-reading").textContent = i === 0
-      ? "The majority dummy gets 407 of 450 decisions right and misses all 43 positive cases."
-      : m.name + " catches " + m.tp + " more positive cases than the majority dummy and raises " + m.fp + " additional false alarms.";
-    $("model-rows").innerHTML = models.map((row,j) => {
-      const v = metrics(row);
-      return '<tr class="'+(i===j?'selected':'')+'"><th scope="row">'+row.name+'</th>'+["accuracy","precision","recall","f1"].map(k=>'<td>'+pct(v[k])+'</td>').join('')+'</tr>';
-    }).join('');
-  }
-  $("model").addEventListener("change", renderModels);
-
   const audio = [[8,1,1],[2,15,3],[1,4,65]], sounds = ["Alarm","Dog bark","Background"];
   function audioCounts(i) {
     const tp = audio[i][i], fn = audio[i].reduce((a,b)=>a+b,0)-tp;
