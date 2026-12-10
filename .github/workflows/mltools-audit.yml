@@ -10,6 +10,10 @@ on:
       - 'classification-evaluation.js'
       - 'evaluation-*.js'
       - 'notebooks/week-06.ipynb'
+      - 'data-ethics-privacy.html'
+      - 'data-ethics-privacy.css'
+      - 'data-ethics-privacy.js'
+      - 'notebooks/data-ethics-privacy.ipynb'
 permissions:
   contents: read
 jobs:
