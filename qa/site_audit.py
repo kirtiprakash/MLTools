@@ -22,7 +22,7 @@ PAGES = [
     "logistic-regression", "bayesian-learning", "classification-evaluation",
     "regularisation", "decision-trees", "ensemble-learning", "svm",
     "clustering", "dimensionality-reduction", "anomaly-detection",
-    "optimisation", "reinforcement-learning", "model-comparison",
+    "optimisation", "reinforcement-learning", "data-ethics-privacy", "model-comparison",
     "datasets", "notation", "handbook", "references",
 ]
 
