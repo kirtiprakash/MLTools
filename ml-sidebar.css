@@ -51,3 +51,16 @@ body.ml-focus-mode>main{padding-top:56px!important}
 .ml-local-contents>a{display:block;padding:8px;color:#41526b!important;font-size:.82rem;line-height:1.4;text-decoration:none!important;border-radius:4px}
 .ml-local-contents>a:hover{background:#eaeef3}
 @media(max-width:650px){body.ml-learning-workspace>header{padding:14px 15px 18px!important}.ml-workspace-button span{display:none}body.ml-learning-workspace>header .ml-topline .ml-week{display:none}.ml-workspace-tools{margin-left:auto}.ml-workspace-next{flex-wrap:wrap}.ml-workspace-next a{max-width:100%}}
+
+
+/* One calm, plot-first opening per published laboratory. */
+body[data-ml-week] main > .ml-visual-opening{padding:10px 0 24px!important;margin:0 0 24px!important;background:transparent!important;border:0!important;border-bottom:1px solid #e1ded5!important;border-radius:0!important;box-shadow:none!important;min-width:0}
+.ml-visual-opening .ml-visual-kicker{font:600 .75rem/1.5 system-ui,sans-serif;letter-spacing:.04em;color:#927337;margin:0 0 9px}
+body[data-ml-week] .ml-visual-opening h2{font:650 clamp(1.3rem,2.3vw,1.8rem)/1.25 system-ui,sans-serif!important;letter-spacing:-.02em;color:#071a3d;margin:0 0 8px!important}
+.ml-visual-opening>p{font-size:1rem;line-height:1.6;color:#526176;max-width:72ch;margin:0 0 18px}
+.ml-visual-opening figure{width:100%;max-width:790px;margin:0 auto!important;padding:0!important;background:transparent!important;border:0!important;box-shadow:none!important}
+.ml-visual-opening svg{display:block;width:100%;height:auto;background:#fffdf9;font-family:system-ui,sans-serif;overflow:visible}
+.ml-visual-opening figcaption{font-size:.78rem;line-height:1.5;color:#64748b;text-align:center;margin:9px 0 0}
+.ml-opening-jump{display:block;margin:15px auto 0;padding:8px 13px!important;border:1px solid #d9dde4!important;border-radius:5px!important;background:#fff!important;color:#174a8b!important;font:550 .83rem/1.4 system-ui,sans-serif!important;cursor:pointer;box-shadow:none!important}
+.ml-opening-jump:hover{background:#f5f3ed!important}
+@media(max-width:600px){body[data-ml-week] main>.ml-visual-opening{padding:6px 0 18px!important}.ml-visual-opening>p{font-size:.9rem}.ml-visual-opening figcaption{font-size:.73rem}}
