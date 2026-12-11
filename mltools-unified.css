@@ -206,3 +206,10 @@ body[data-ml-week] main .ml-math-tools button{font:600 .76rem/1.4 system-ui,sans
 .ml-math-example{border:1px solid var(--ml-border);border-radius:10px;background:white;padding:18px;margin:18px 0}
 .ml-math-example svg{width:100%;max-width:520px;height:auto;display:block;margin:12px auto}
 @media print{body[data-ml-week] .math-eq,body[data-ml-week] .ml-math-example{background:white!important;color:black!important;box-shadow:none!important;break-inside:avoid;border:1px solid #aaa!important;overflow:visible!important}body[data-ml-week] .ml-math-tools{display:none!important}body[data-ml-week] math{font-size:1.1em!important}}
+
+/* Consistent equation presentation for all MLTools pages, including older labs. */
+body[data-ml-week] main :is(.math-eq,.ml-typeset,.pv-formula,.eq,.equation,.formula,.cl-formula,.bl-formula,.dr-formula):has(math){background:#fffdf8;border:1px solid var(--ml-border,#d9dde4);border-left:4px solid var(--ml-gold,#c7a64b);border-radius:10px;padding:clamp(14px,2.5vw,24px);margin:18px 0;max-width:100%;min-width:0;overflow-x:auto;color:var(--ml-navy,#071a3d);text-align:center}
+body[data-ml-week] main math[display="block"]{font-family:"STIX Two Math","Cambria Math","Latin Modern Math",math,serif;font-size:clamp(1.12rem,1.8vw,1.4rem);margin:12px auto;line-height:normal;max-width:none}
+body[data-ml-week] main math[display="block"]+math[display="block"]{margin-top:22px}
+body[data-ml-week] main .ml-code-example{font: .94rem/1.6 ui-monospace,SFMono-Regular,Consolas,monospace;background:#f7f2e8;border:1px solid var(--ml-border);border-left:4px solid var(--ml-gold);border-radius:8px;padding:14px;overflow:auto;white-space:pre-wrap}
+@media print{body[data-ml-week] main :is(.math-eq,.ml-typeset,.pv-formula,.eq,.equation,.formula){break-inside:avoid;box-shadow:none!important;background:white!important;color:black!important}}
