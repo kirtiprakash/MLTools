@@ -62,8 +62,8 @@
     const left=65,right=701,top=12,bottom=410;
     const tiny=id.startsWith("limit-"),size=$(id).clientWidth<450?22:15;
     g.save();g.beginPath();g.rect(left,top,right-left,bottom-top);g.clip();
-    g.fillStyle="#fff4eb";g.fillRect(left,top,right-left,bottom-top);
-    poly(g,[[left,top],[right,top],[right,yAt(right)],[left,yAt(left)]],"#e7f5ef");
+    g.fillStyle=id==="margin-view"?"#fafbf9":"#fff4eb";g.fillRect(left,top,right-left,bottom-top);
+    if(id!=="margin-view")poly(g,[[left,top],[right,top],[right,yAt(right)],[left,yAt(left)]],"#e7f5ef");
     for(let i=-3;i<=3;i++)line(g,X(i),top,X(i),bottom,"#163a3514",1);
     for(let i=-2;i<=2;i++)line(g,left,Y(i),right,Y(i),"#163a3514",1);
     if(id==="road-view"){
@@ -71,10 +71,10 @@
       poly(g,[[left,yAt(left,md)],[right,yAt(right,md)],[right,yAt(right,-md)],[left,yAt(left,-md)]],"#44606b");
       line(g,left,yAt(left),right,yAt(right),"#ffffff",2.1,[13,11]);
     }else if(margin>0){
-      poly(g,[[left,yAt(left,margin)],[right,yAt(right,margin)],[right,yAt(right,-margin)],[left,yAt(left,-margin)]],"#ffe9aacc");
-      for(const d of [-margin,margin])line(g,left,yAt(left,d),right,yAt(right,d),"#9e741f",2,[7,7]);
+      poly(g,[[left,yAt(left,margin)],[right,yAt(right,margin)],[right,yAt(right,-margin)],[left,yAt(left,-margin)]],id==="margin-view"?"#c7a64b29":"#ffe9aacc");
+      for(const d of [-margin,margin])line(g,left,yAt(left,d),right,yAt(right,d),id==="margin-view"?"#a18546":"#9e741f",2,[7,7]);
     }
-    if(id!=="road-view")line(g,left,yAt(left),right,yAt(right),ink,3.6);
+    if(id!=="road-view")line(g,left,yAt(left),right,yAt(right),id==="margin-view"?"#10254a":ink,3.6);
     if(id==="margin-view" && movement!=="base"){
       const i=movement==="near"?3:0;
       const [x,y]=SVM.fruit[i],[nx,ny]=rows[i];
@@ -98,7 +98,7 @@
         const pts=Array.from({length:10},(_,k)=>{const a=k*Math.PI/5-half,r=k%2?7:15;return[px+Math.cos(a)*r,py+Math.sin(a)*r];});
         if(sv.includes(i))circle(g,px,py,19,"#ffffffc9",ink,2);
         poly(g,pts,"#fb914c","#993c16",2);
-      }else if(homes)house(g,px,py,t,tiny?13:11,sv.includes(i));
+      }else if(id==="margin-view"){if(sv.includes(i))circle(g,px,py,14,"#ffffffc9","#10254a",1.8);circle(g,px,py,9.2,t>0?"#1769aa":"#bd7442");}else if(homes)house(g,px,py,t,tiny?13:11,sv.includes(i));
       else mark(g,px,py,t,tiny?11:9.2,sv.includes(i));
       if(wrong.includes(i)||(i===star && conflict && wrong.includes(3))){
         circle(g,px+14,py-14,9,"#a1213a","#fff",1.5);
@@ -116,12 +116,13 @@
     g.restore();
     line(g,left,top,left,bottom,"#93a9a6");line(g,left,bottom,right,bottom,"#93a9a6");
     if(tiny)return;
+    if(id==="margin-view"){label(g,"Feature 1",383,435,size,grey);g.save();g.translate(28,211);g.rotate(-half);label(g,"Feature 2",0,0,size,grey);g.restore();return;}
     label(g,homes?"West":"Lighter",left,435,size,grey,"left");
     label(g,homes?"Across town →":"Weight →",383,435,size+1,ink,"center",true);
     label(g,homes?"East":"Heavier",right,435,size,grey,"right");
     g.save();g.translate(28,211);g.rotate(-half);label(g,homes?"North →":"Sweetness →",0,0,size+1,ink,"center",true);g.restore();
   }
-  let movement="base",automatic=false,rows=SVM.fruit,optimal=SVM.fit(rows,{C:100});
+  let movement="base",automatic=true,rows=SVM.fruit,optimal=SVM.fit(rows,{C:100});
   const original=optimal;
   function margin() {
     const angle=automatic?Math.atan(slope(optimal))*180/Math.PI:num("tilt");
@@ -811,7 +812,7 @@
   function show(focus){
     const hash=location.hash.slice(1);
     if(hash==="lesson"&&focus){$("lesson").focus();return}
-    current=hash==="town"?"lift":lessons.some(p=>p.id===hash)?hash:"road";
+    current=hash==="town"?"lift":lessons.some(p=>p.id===hash)?hash:"margin";
     stopLift();cancelAnimationFrame(renderRequest);
     lessons.forEach(p=>p.hidden=p.id!==current);
     const step=lessons.findIndex(p=>!p.hidden),part=+tabs[step].dataset.part;
@@ -823,7 +824,7 @@
     if(current==="lift"&&(hash==="town")!==(liftKind==="circle")){
       liftKind=hash==="town"?"circle":"row";resetLift()
     }else draws[current]();
-    if(focus){$(current).querySelector("h2").focus({preventScroll:true});document.querySelector("nav").scrollIntoView({block:"start"})}
+    if(focus){$(current).querySelector("h2").focus({preventScroll:true});$(current).scrollIntoView({block:"start"})}
   }
   let resize;
   window.addEventListener("resize",()=>{cancelAnimationFrame(resize);resize=requestAnimationFrame(()=>draws[current]())});
