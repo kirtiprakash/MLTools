@@ -9,3 +9,45 @@ body.ml-has-sidebar .ml-course-start{margin:0 0 18px!important;padding:0 0 16px!
 @media(min-width:1100px){body.ml-has-sidebar{transition:margin-left .18s ease}body.ml-has-sidebar.ml-sidebar-collapsed{margin-left:0!important}body.ml-has-sidebar.ml-sidebar-collapsed>nav{left:0!important}body.ml-home-course.ml-sidebar-collapsed .ml-part .grid{grid-template-columns:repeat(3,minmax(0,1fr))!important}}
 @media(max-width:1099px){body.ml-has-sidebar .ml-sidebar{position:fixed;left:0;top:0;bottom:0;width:min(310px,85vw);height:100dvh;max-height:100vh;z-index:1001;overflow-y:auto;border-right:1px solid #dfdcd3;box-shadow:10px 0 32px #071a3d20}.ml-sidebar-content{max-height:none;overflow:visible}.ml-sidebar-menu>summary{padding:20px!important;padding-right:52px!important}body.ml-sidebar-mobile-open>.ml-sidebar-backdrop{display:block!important;position:fixed;inset:0;width:100%;height:100%;margin:0;padding:0;border:0;border-radius:0;background:#071a3d66!important;z-index:1000}body.ml-sidebar-mobile-open{overflow:hidden}}
 @media(prefers-reduced-motion:reduce){body.ml-has-sidebar{transition:none!important}}
+
+
+/* Shared SVM-inspired learning workspace, without altering chart semantics. */
+body.ml-learning-workspace>header{background:#10254a!important;border-top:0!important;padding-top:18px!important;padding-bottom:22px!important}
+body.ml-learning-workspace>header h1{font-size:clamp(1.85rem,3.5vw,2.85rem)!important;font-weight:730!important;letter-spacing:-.035em!important;line-height:1.12!important}
+body.ml-learning-workspace>header .ml-site-tabs[data-header-tabs]{margin:8px 0 18px;padding:5px 0;gap:3px 10px}
+body.ml-learning-workspace>header .ml-site-tabs[data-header-tabs] a{font-size:.85rem!important;padding:8px 10px!important}
+body.ml-learning-workspace>header .ml-topline{margin-bottom:0;padding-bottom:10px;gap:7px}
+body.ml-learning-workspace>header .ml-topline .ml-week{margin-left:auto;font-size:.7rem;letter-spacing:.06em}
+.ml-workspace-tools{display:flex;align-items:center;gap:4px;flex-wrap:wrap}
+.ml-workspace-button{display:inline-flex!important;align-items:center;gap:6px;background:transparent!important;border:1px solid transparent!important;border-radius:6px!important;padding:7px 8px!important;color:#e5edf7!important;font:550 .76rem/1.2 system-ui,sans-serif!important;cursor:pointer;box-shadow:none!important}
+.ml-workspace-button:hover,.ml-workspace-button[aria-expanded=true]{background:#ffffff16!important;border-color:#ffffff30!important}
+.ml-workspace-button:focus-visible,.ml-focus-exit:focus-visible{outline:2px solid #c7a64b!important;outline-offset:2px}
+body.ml-learning-workspace>main{background:#fffdf9;max-width:1180px;min-width:0}
+.ml-workspace-breadcrumb{font:400 .78rem/1.5 system-ui,sans-serif;color:#66758a;margin:0 0 18px;display:flex;gap:5px;flex-wrap:wrap}
+.ml-workspace-breadcrumb a,.ml-workspace-next a{color:#315679!important;text-decoration:none!important}
+.ml-workspace-breadcrumb a:hover,.ml-workspace-next a:hover{text-decoration:underline!important}
+.ml-workspace-next{display:flex;justify-content:space-between;gap:20px;border-top:1px solid #dddfe4;margin:28px 0 0;padding:18px 0;font-size:.88rem}
+.ml-workspace-next a[rel=next]{margin-left:auto;text-align:right}
+.ml-search-dialog{padding:0!important;width:min(620px,calc(100% - 32px));max-width:none;border:1px solid #d9dde4;border-radius:12px;color:#17243b;background:#fffdf9;box-shadow:0 20px 80px #071a3d35;max-height:80vh;overflow:hidden}
+.ml-search-dialog::backdrop{background:#071a3d70}
+.ml-search-top{display:flex;align-items:center;gap:8px;padding:12px;border-bottom:1px solid #e0e3e7}
+.ml-search-field{flex:1;min-width:0;border:0!important;padding:10px!important;background:transparent!important;color:#071a3d!important;font:400 1rem/1.5 system-ui,sans-serif!important}
+.ml-search-dismiss{background:transparent!important;color:#526176!important;border:0!important;padding:5px 10px!important;font-size:1.4rem!important;cursor:pointer}
+.ml-search-results{max-height:52vh;overflow:auto;padding:8px}
+.ml-search-result{display:block;text-decoration:none!important;padding:10px 12px;border-radius:6px;color:#071a3d!important}
+.ml-search-result strong,.ml-search-result small{display:block;font-size:.88rem;line-height:1.5}
+.ml-search-result small{color:#64748b;font-size:.73rem;font-weight:400}
+.ml-search-result:hover,.ml-search-result.is-active{background:#eaeef3!important}
+.ml-search-hint,.ml-search-empty{padding:10px 16px;color:#64748b;font-size:.75rem;margin:0}
+.ml-search-hint{border-top:1px solid #e0e3e7}
+.ml-focus-exit{display:none!important}
+body.ml-focus-mode{margin-left:0!important}
+body.ml-focus-mode>header,body.ml-focus-mode>.ml-sidebar,body.ml-focus-mode>.ml-local-contents,body.ml-focus-mode>footer,body.ml-focus-mode .ml-workspace-breadcrumb,body.ml-focus-mode .ml-workspace-next{display:none!important}
+body.ml-focus-mode>.ml-focus-exit{display:block!important;position:fixed;top:12px;right:14px;z-index:1100;background:#10254a!important;color:#fff!important;border:0!important;border-radius:6px;padding:9px 14px!important;font:550 .8rem/1.3 system-ui,sans-serif!important;box-shadow:0 2px 10px #071a3d20;cursor:pointer}
+body.ml-focus-mode>main{padding-top:56px!important}
+.ml-local-contents[hidden]{display:none!important}
+.ml-local-contents{position:fixed;right:16px;top:76px;width:min(300px,calc(100vw - 32px));max-height:calc(100dvh - 96px);overflow:auto;background:#fffdf9;border:1px solid #d9dde4;border-radius:10px;box-shadow:0 8px 30px #071a3d1a;z-index:1000;padding:12px}
+.ml-local-head{display:flex;align-items:center;justify-content:space-between;gap:10px;color:#071a3d;font-size:.9rem;border-bottom:1px solid #e0e3e7}
+.ml-local-contents>a{display:block;padding:8px;color:#41526b!important;font-size:.82rem;line-height:1.4;text-decoration:none!important;border-radius:4px}
+.ml-local-contents>a:hover{background:#eaeef3}
+@media(max-width:650px){body.ml-learning-workspace>header{padding:14px 15px 18px!important}.ml-workspace-button span{display:none}body.ml-learning-workspace>header .ml-topline .ml-week{display:none}.ml-workspace-tools{margin-left:auto}.ml-workspace-next{flex-wrap:wrap}.ml-workspace-next a{max-width:100%}}
