@@ -227,3 +227,24 @@ body[data-ml-week] main .ml-key-equation{margin:20px 0;background:#f7f2e8;border
 body[data-ml-week] main math:not([display="block"]){font-size:1.06em;vertical-align:middle}
 body[data-ml-week] main .math-eq{overflow-x:auto;max-width:100%;min-width:0}
 @media(max-width:520px){.ml-symbol-guide{grid-template-columns:minmax(45px,auto) 1fr;padding:12px;gap:8px}.ml-key-equation{padding:12px!important}}
+
+/* MLTools mathematical and scientific visual standard v1 */
+:root{--ml-vis-primary:#174a8b;--ml-vis-error:#b7151c;--ml-vis-reference:#916719;--ml-vis-secondary:#176477;--ml-vis-neutral:#52647d;--ml-vis-grid:#e1e5eb;--ml-vis-border:#d9dde4}
+body main :is(.math-eq,.ml-typeset,.eq,.equation,.formula,.cl-formula,.bl-formula,.el-formula,.dr-formula,.pv-formula,.mini-eq,.math):not(:empty){box-sizing:border-box;max-inline-size:100%;min-inline-size:0;overflow-x:auto;overscroll-behavior-inline:contain;border-radius:8px}
+body main :is(.math-eq,.ml-typeset,.eq,.equation,.formula,.cl-formula,.bl-formula,.el-formula,.dr-formula,.pv-formula,.mini-eq,.math):has(math[display="block"]){background:#fffdf8;border:1px solid var(--ml-vis-border);border-inline-start:4px solid #c7a64b;padding:clamp(14px,2vw,22px);margin-block:16px;color:#071a3d;text-align:center}
+body main math{font-family:"STIX Two Math","Cambria Math","Latin Modern Math",math,serif;line-height:normal;color:inherit}
+body main math[display="block"]{font-size:clamp(1.1rem,1.7vw,1.38rem);margin:10px auto;max-width:none}
+body main math:not([display="block"]){font-size:1.04em;vertical-align:middle}
+body main math[display="block"]+math[display="block"]{margin-top:18px}
+body main .ml-key-equation :is(figcaption,.ml-math-heading){text-align:left;color:var(--ml-vis-neutral);font-size:.72rem;letter-spacing:.07em}
+body main .ml-derivation{background:white!important;border-inline-start-color:var(--ml-vis-border)!important}
+body main .ml-symbol-guide{display:grid;grid-template-columns:minmax(55px,auto) minmax(0,1fr);gap:8px 16px;align-items:baseline;border:1px solid var(--ml-vis-border);padding:14px 18px;border-radius:8px;background:white}
+body main .ml-symbol-guide dt{font-weight:650;color:#071a3d;overflow-wrap:anywhere}body main .ml-symbol-guide dd{margin:0;color:var(--ml-vis-neutral)}
+body main .ml-worked-example{background:white;border:1px solid var(--ml-vis-border);border-radius:8px;padding:16px 20px}
+body main .ml-explain-equation summary{cursor:pointer;font-weight:650;color:#071a3d}
+body main svg:is(.mlx-chart,.ev-chart,.opt-chart,.eth-chart,.diagram,.distance-illustration),body main :is(svg,canvas).ml-scientific-visual{box-sizing:border-box;max-inline-size:100%;border:1px solid var(--ml-vis-border);border-radius:10px;background:white}
+body main svg:is(.mlx-chart,.ev-chart,.opt-chart,.eth-chart,.diagram,.distance-illustration,.ml-scientific-visual) text{font-family:system-ui,-apple-system,"Segoe UI",sans-serif}
+body main .ml-visual-caption{font:.86rem/1.5 system-ui,sans-serif;color:var(--ml-vis-neutral);margin:8px 0 16px;max-width:80ch}
+body main :is(.ml-scientific-visual,.math-eq):focus-visible{outline:3px solid #c7a64b;outline-offset:3px}
+@media(max-width:600px){body main math[display="block"]{font-size:1.08rem}body main .ml-symbol-guide{padding:12px;gap:6px 10px}}
+@media print{body main :is(.math-eq,.ml-scientific-visual,.ml-worked-example){break-inside:avoid;box-shadow:none!important;background:white!important}}
