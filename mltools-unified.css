@@ -213,3 +213,17 @@ body[data-ml-week] main math[display="block"]{font-family:"STIX Two Math","Cambr
 body[data-ml-week] main math[display="block"]+math[display="block"]{margin-top:22px}
 body[data-ml-week] main .ml-code-example{font: .94rem/1.6 ui-monospace,SFMono-Regular,Consolas,monospace;background:#f7f2e8;border:1px solid var(--ml-border);border-left:4px solid var(--ml-gold);border-radius:8px;padding:14px;overflow:auto;white-space:pre-wrap}
 @media print{body[data-ml-week] main :is(.math-eq,.ml-typeset,.pv-formula,.eq,.equation,.formula){break-inside:avoid;box-shadow:none!important;background:white!important;color:black!important}}
+
+/* Mathematical storytelling: shared figure, notation guide and worked example. */
+body[data-ml-week] main .ml-math-lead{font-size:1.12rem;color:var(--ml-muted)}
+body[data-ml-week] main .ml-key-equation{margin:20px 0;background:#f7f2e8;border:1px solid var(--ml-border);border-left:4px solid var(--ml-gold);border-radius:10px;padding:18px 22px;overflow-x:auto}
+.ml-key-equation figcaption{display:flex;justify-content:space-between;gap:10px;font:750 .72rem/1.5 system-ui,sans-serif;letter-spacing:.09em;color:#5b6678;text-align:left}
+.ml-equation-words{font:.9rem/1.5 system-ui,sans-serif;text-align:center;color:#5b6678;margin:12px 0 0}
+.ml-symbol-guide{display:grid;grid-template-columns:minmax(70px,auto) 1fr;gap:10px 18px;border:1px solid var(--ml-border);border-radius:10px;padding:16px 20px;margin:16px 0;align-items:center}
+.ml-symbol-guide dt,.ml-symbol-guide dd{margin:0;padding:3px 0}.ml-symbol-guide dd{color:var(--ml-muted);font-size:.94rem}
+.ml-derivation-steps{padding-left:1.5em}.ml-derivation-steps>li{margin:18px 0}.ml-derivation{background:#fff!important;border-left-color:#d9dde4!important}
+.ml-worked-example{background:#fff;border:1px solid var(--ml-border);border-radius:10px;padding:18px;margin:18px 0}
+.ml-table-scroll{overflow:auto;max-height:330px}.ml-table-scroll table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums}.ml-table-scroll th,.ml-table-scroll td{padding:7px 10px;text-align:right;border-bottom:1px solid var(--ml-border)}.ml-table-scroll th:first-child,.ml-table-scroll td:first-child{text-align:left}
+body[data-ml-week] main math:not([display="block"]){font-size:1.06em;vertical-align:middle}
+body[data-ml-week] main .math-eq{overflow-x:auto;max-width:100%;min-width:0}
+@media(max-width:520px){.ml-symbol-guide{grid-template-columns:minmax(45px,auto) 1fr;padding:12px;gap:8px}.ml-key-equation{padding:12px!important}}
