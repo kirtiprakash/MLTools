@@ -35,3 +35,17 @@ vm.runInContext(read('mltools-robotics-core.js'),ctx,{filename:'mltools-robotics
 const bibliography=read('references.html'),homepage=read('index.html');assert.equal((bibliography.match(/<li class="ml-ref-entry">/g)||[]).length,135);assert.equal((bibliography.match(/>DOI: /g)||[]).length,95);assert.equal((bibliography.match(/visitor-badge\.laobi\.icu/g)||[]).length,1);assert.ok(read('resources.html').includes('href="references.html"'));assert.ok(!homepage.includes('class="ml-ref-entry"'));assert.ok(!homepage.includes('mltools-references.js'));console.log('Passed standalone bibliography checks.');
 
 require("./neural-labs.cjs");
+
+
+const summaryLabs=["neural-networks","convolutional-learning","neural-sequences","transformers","representation-learning","knowledge-graphs","generative-models","foundation-models","knowledge-grounded-ai"];
+for(const slug of summaryLabs){
+  const html=read(slug+'.html'),open=html.indexOf('<section id="ml-visual-opening"'),start=html.indexOf('<section id="summary-figure"'),end=html.indexOf('<section id="visual-laboratory"');
+  assert.ok(open>=0&&start>open&&end>start,slug+' summary placement');
+  const block=html.slice(start,end),svgs=[...block.matchAll(/<svg\b[\s\S]*?<\/svg>/g)];
+  assert.equal(svgs.length,slug==='generative-models'?4:2,slug+' summary panels');
+  assert.ok(block.includes('class="ml-summary-legend"')&&block.includes('<figcaption>')&&block.includes('Predict before you experiment'),slug);
+  const ids=[...block.matchAll(/\bid="([^"]+)"/g)].map(m=>m[1]);assert.equal(new Set(ids).size,ids.length,slug+' duplicate IDs');
+  for(const match of block.matchAll(/url\(#([^)]*)\)/g))assert.ok(ids.includes(match[1]),slug+' missing marker');
+  for(const svg of svgs){assert.ok(svg[0].includes('<title id=')&&svg[0].includes('<desc id=')&&svg[0].includes('role="img"'),slug+' accessible SVG');assert.ok(!/NaN|Infinity/.test(svg[0]),slug+' nonfinite SVG coordinates')}
+}
+console.log('Passed nine Part VI static summary plates, accessible SVGs and marker references.');

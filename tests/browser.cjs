@@ -5,6 +5,33 @@ const server=http.createServer((req,res)=>{let u=new URL(req.url,'http://localho
 (async()=>{await new Promise(r=>server.listen(0,'127.0.0.1',r));let origin='http://127.0.0.1:'+server.address().port;const b=await chromium.launch({headless:true});try{
 const page=await b.newPage({viewport:{width:1365,height:900}});await page.route('**/*',r=>r.request().url().startsWith(origin)?r.continue():r.abort());let errors=[];page.on('pageerror',e=>errors.push(e.message));
 
+
+for(const p of ["neural-networks","convolutional-learning","neural-sequences","transformers","representation-learning","knowledge-graphs","generative-models","foundation-models","knowledge-grounded-ai"]){
+  for(const width of [1365,390]){
+    await page.setViewportSize({width,height:900});
+    await page.goto(origin+'/'+p+'.html',{waitUntil:'domcontentloaded'});
+    const fig=page.locator('#summary-figure');await fig.waitFor();
+    assert.equal(await fig.locator('svg.ml-summary-svg').count(),p==='generative-models'?4:2,p+' summary panel count');
+    assert.ok(await fig.locator('.ml-summary-legend').isVisible(),p+' legend');
+    const layout=await fig.evaluate(el=>{
+      const bounds=el.getBoundingClientRect(),panels=[...el.querySelectorAll('.ml-summary-panel')],bad=[];
+      for(const svg of el.querySelectorAll('svg.ml-summary-svg')){
+        const vb=svg.viewBox.baseVal;
+        for(const text of svg.querySelectorAll('text')){const b=text.getBBox(),m=text.transform.baseVal.consolidate()?.matrix;
+          const pts=[[b.x,b.y],[b.x+b.width,b.y],[b.x,b.y+b.height],[b.x+b.width,b.y+b.height]].map(([x,y])=>m?[m.a*x+m.c*y+m.e,m.b*x+m.d*y+m.f]:[x,y]);
+          if(pts.some(([x,y])=>x<-1||y<-1||x>vb.width+1||y>vb.height+1))bad.push(text.textContent);
+        }
+      }
+      return {bad,overflow:bounds.left< -1||bounds.right>window.innerWidth+1,stacked:panels.length>1&&panels[1].getBoundingClientRect().top>panels[0].getBoundingClientRect().top};
+    });
+    assert.deepEqual(layout.bad,[],p+' text outside summary viewBox at '+width);
+    assert.equal(layout.overflow,false,p+' summary section overflow at '+width);
+    if(width===390)assert.equal(layout.stacked,true,p+' mobile panels should stack');
+  }
+}
+await page.setViewportSize({width:1365,height:900});
+console.log('Passed nine Part VI overview plates on desktop and mobile.');
+
 // Part VI: ensure all published browser simulations, inputs, quizzes and notebook links work.
 for(const p of ["neural-networks","convolutional-learning","neural-sequences","transformers","representation-learning","knowledge-graphs","generative-models","foundation-models","knowledge-grounded-ai"]){errors=[];await page.goto(origin+'/'+p+'.html',{waitUntil:'domcontentloaded'});await page.locator('.ml-neural-experiment').first().waitFor();const ex=page.locator('.ml-neural-experiment');assert.ok(await ex.count()>=2,p+' experiments');for(const lab of await ex.all()){assert.ok((await lab.locator('.ml-neural-status').innerText()).length>10,p);assert.ok(!(await lab.locator('.ml-neural-status').innerText()).includes('could not initialise'),p);for(const range of await lab.locator('input[type="range"]').all()){await range.fill(await range.getAttribute('min'));assert.ok(!(await lab.locator('.ml-neural-status').innerText()).includes('could not initialise'),p);await range.fill(await range.getAttribute('max'));assert.ok(!(await lab.locator('.ml-neural-status').innerText()).includes('could not initialise'),p)}for(const select of await lab.locator('select').all()){const options=await select.locator('option').allTextContents();for(const label of options){await select.selectOption({label});assert.ok(!(await lab.locator('.ml-neural-status').innerText()).includes('could not initialise'),p)}}await lab.locator('.ml-neural-reset').click();assert.ok(await lab.locator('.ml-neural-figure').count()>=1,p)}assert.equal(await page.locator('.ml-quiz-question').count(),10,p);for(const field of await page.locator('.ml-quiz-question').all()){await field.locator('input[value="'+await field.getAttribute('data-answer')+'"]').check()}await page.locator('#knowledge-check button[type="submit"]').click();assert.match(await page.locator('#ml-quiz-score').innerText(),/10\s*(?:\/|of|out of)\s*10/i,p);assert.equal(await page.locator('a[download][href="notebooks/'+p+'.ipynb"]').count()>=1,true,p);assert.equal((await page.request.get(origin+'/notebooks/'+p+'.ipynb')).status(),200,p);assert.deepEqual(errors,[],p)}
 console.log('Passed nine Part VI browser laboratories, quizzes and notebook-link checks.');
