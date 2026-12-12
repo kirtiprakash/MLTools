@@ -348,7 +348,56 @@ Source: https://arxiv.org/abs/1802.03426
 DOI: https://doi.org/10.48550/arXiv.1802.03426
 Why read it: A neighbourhood-based nonlinear embedding method.
 
-Part V · Optimisation and intelligent search
+Part VI · Neural, relational and generative learning
+Berners-Lee, T., Hendler, J. & Lassila, O. (2001). The Semantic Web. Scientific American, 284(5), 34–43.
+DOI: https://doi.org/10.1038/scientificamerican0501-34
+Why read it: The vision of machine-readable, connected knowledge.
+
+Scarselli, F. et al. (2009). The Graph Neural Network Model. IEEE Transactions on Neural Networks, 20(1), 61–80.
+DOI: https://doi.org/10.1109/TNN.2008.2005605
+Why read it: An early formulation of neural computation on graphs.
+
+Bordes, A. et al. (2013). Translating Embeddings for Modeling Multi-relational Data. NeurIPS 26.
+Source: https://proceedings.neurips.cc/paper/2013/hash/1cecc7a77928ca8133fa24680a88d2f9-Abstract.html
+Why read it: TransE represents relations as translations in embedding space.
+
+Yang, B. et al. (2015). Embedding Entities and Relations for Learning and Inference in Knowledge Bases. ICLR; preprint 2014.
+Source: https://arxiv.org/abs/1412.6575
+Why read it: Bilinear scoring, including DistMult.
+
+Kipf, T. N. & Welling, M. (2017). Semi-Supervised Classification with Graph Convolutional Networks. ICLR; preprint 2016.
+Source: https://arxiv.org/abs/1609.02907
+Why read it: Graph convolution and neighbourhood aggregation.
+
+Hamilton, W. L., Ying, R. & Leskovec, J. (2017). Inductive Representation Learning on Large Graphs. NeurIPS 30.
+Source: https://arxiv.org/abs/1706.02216
+Why read it: GraphSAGE learns to aggregate features of sampled neighbours.
+
+Veličković, P. et al. (2018). Graph Attention Networks. ICLR; preprint 2017.
+Source: https://arxiv.org/abs/1710.10903
+Why read it: Attention-weighted neighbourhood aggregation.
+
+Schlichtkrull, M. et al. (2018). Modeling Relational Data with Graph Convolutional Networks. ESWC; preprint 2017.
+Source: https://arxiv.org/abs/1703.06103
+Why read it: Relation-specific message passing for multi-relational graphs.
+
+Sun, Z. et al. (2019). RotatE: Knowledge Graph Embedding by Relational Rotation in Complex Space. ICLR.
+Source: https://arxiv.org/abs/1902.10197
+Why read it: Representing relations as complex-space rotations.
+
+Hogan, A. et al. (2021). Knowledge Graphs. ACM Computing Surveys, 54(4), Article 71.
+DOI: https://doi.org/10.1145/3447772
+Why read it: A broad survey of graph data, schema, inference and learning.
+
+Lewis, P. et al. (2020). Retrieval-Augmented Generation for Knowledge-Intensive NLP Tasks. NeurIPS 33.
+Source: https://arxiv.org/abs/2005.11401
+Why read it: Combining retrieval with parametric generation.
+
+Edge, D. et al. (2024). From Local to Global: A Graph RAG Approach to Query-Focused Summarization. arXiv preprint.
+Source: https://arxiv.org/abs/2404.16130
+Why read it: An approach to graph-based retrieval and corpus summarisation.
+
+Part VII · Optimisation and intelligent search
 Robbins, H. & Monro, S. (1951). A Stochastic Approximation Method. Annals of Mathematical Statistics, 22, 400–407.
 DOI: https://doi.org/10.1214/aoms/1177729586
 Why read it: A foundation for stochastic updates.
@@ -390,7 +439,7 @@ Source: https://arxiv.org/abs/1412.6980
 DOI: https://doi.org/10.48550/arXiv.1412.6980
 Why read it: Adaptive gradient-based learning.
 
-Part V · Reinforcement learning and robotics
+Part VII · Reinforcement learning and robotics
 Bellman, R. (1957). Dynamic Programming. Princeton University Press.
 Source: https://press.princeton.edu/books/paperback/9780691146683/dynamic-programming
 Why read it: The recursive value principle behind planning; link to the later reprint.
