@@ -14,4 +14,7 @@ Shared benchmark partitions use seed 2026. Malignant is the positive class for b
 
 
 ## References
-The [reference library](https://kirtiprakash.github.io/MLTools/references.html) contains 134 selected textbooks and landmark publications organised by the learning pathway, with DOI and source links. A plain-text copy is available in `references.txt`.
+The [reference library](https://kirtiprakash.github.io/MLTools/references.html) contains 135 selected textbooks and landmark publications organised by the learning pathway, with DOI and source links. A plain-text copy is available in `references.txt`.
+
+## Laboratory layout
+Every published laboratory uses the same six independently collapsible sections, closed by default: Opening intro, Summary figure, Interactive visual laboratory, Chapter guide / equations, Colab, Quiz. Deep links reveal their destination automatically. Mixed interactive lessons keep their local derivations and worked examples intact. Planned syllabi and site resource pages are not converted.

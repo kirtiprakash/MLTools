@@ -49,3 +49,6 @@ for(const slug of summaryLabs){
   for(const svg of svgs){assert.ok(svg[0].includes('<title id=')&&svg[0].includes('<desc id=')&&svg[0].includes('role="img"'),slug+' accessible SVG');assert.ok(!/NaN|Infinity/.test(svg[0]),slug+' nonfinite SVG coordinates')}
 }
 console.log('Passed nine Part VI static summary plates, accessible SVGs and marker references.');
+
+for(const p of ["intelligence","data-splitting","knn","linear-regression","logistic-regression","bayesian-learning","classification-evaluation","regularisation","decision-trees","ensemble-learning","svm","gaussian-processes","clustering","probabilistic-clustering","dimensionality-reduction","anomaly-detection","graph-learning","probabilistic-graphical-models","probabilistic-networks","hidden-markov-models","time-series","causal-inference","neural-networks","convolutional-learning","neural-sequences","transformers","representation-learning","knowledge-graphs","generative-models","foundation-models","knowledge-grounded-ai","optimisation","reinforcement-learning","data-ethics-privacy","model-comparison"]){const html=read(p+'.html');assert.ok(html.includes('ml-lab-standard.js?v=2')&&html.includes('ml-lab-standard.css?v=2'),p+' six-section assets');}
+console.log('All 35 published laboratories load the shared layout.');
