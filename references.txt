@@ -2,6 +2,10 @@ MLTools — References and recommended reading
 A curated bibliography; publication DOIs and source links where established.
 
 Essential textbooks
+Prince, S. J. D. (2023). Understanding Deep Learning. MIT Press.
+Source: https://udlbook.com/
+Why read it: Neural networks, convolutional and residual networks, transformers, graph neural networks and generative models. The 8 February 2026 draft was consulted for original MLTools Part VI laboratories.
+
 James, Witten, Hastie, Tibshirani & Taylor (2023). An Introduction to Statistical Learning: with Applications in Python. Springer.
 Source: https://www.statlearning.com/
 DOI: https://doi.org/10.1007/978-3-031-38747-0
