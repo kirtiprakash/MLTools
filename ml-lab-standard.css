@@ -1,0 +1,59 @@
+/* MLTools laboratory standard. Outer reading surfaces are deliberately quiet;
+   model-specific diagrams, controls and scientific colour semantics remain untouched. */
+body.ml-standard-lab{background:#fffdf9;color:#17243b;--ml-reading-paper:#fffdf9;--ml-reading-navy:#10254a;--ml-reading-gold:#927337}
+body.ml-standard-lab>header{background:#10254a!important;border-top:0!important}
+body.ml-standard-lab>main{min-width:0;background:#fffdf9!important}
+body.ml-standard-lab main>.ml-visual-opening{border-radius:0!important;border:0!important;border-bottom:1px solid #e1ded5!important;background:transparent!important;box-shadow:none!important;margin:0 0 24px!important;padding:18px 0 22px!important}
+body.ml-standard-lab main>.ml-visual-opening h2,body.ml-standard-lab main>section>h2,body.ml-standard-lab main>.dr-group>.dr-group-title,body.ml-standard-lab>section>h2{font:650 clamp(1.3rem,2.3vw,1.8rem)/1.25 system-ui,sans-serif!important;letter-spacing:-.022em!important;color:#10254a!important}
+body.ml-standard-lab main>.ml-visual-opening>p{color:#526176;max-width:74ch;font-size:1rem;line-height:1.6}
+body.ml-standard-lab main>.ml-visual-opening figure{max-width:790px;margin-inline:auto!important}
+body.ml-standard-lab main>.ml-visual-opening figcaption{font-size:.8rem;line-height:1.5}
+body.ml-standard-lab main>section:not(.ml-visual-opening):not(.ml-advanced-lab):not(.lesson):not(.pbn-chapter):not(.pbn-start),body.ml-standard-lab>section:not(.mla):not(.mlx):not(.ml-levels){box-shadow:none!important;border-radius:0!important}
+body.ml-standard-lab main>section>.tag,body.ml-standard-lab main>section>.mlx-kicker,body.ml-standard-lab main>section>.eyebrow,body.ml-standard-lab .ml-visual-kicker,body.ml-standard-lab .ml-quiz-kicker{color:#806124!important;font:650 .74rem/1.45 system-ui,sans-serif!important;letter-spacing:.055em!important}
+body.ml-standard-lab main>section>p,body.ml-standard-lab>section>p{line-height:1.65}
+body.ml-standard-lab main>details.ml-activities,body.ml-standard-lab .ml-quiz-revision{background:#f8f7f2!important;box-shadow:none!important;border:1px solid #e1ded5!important;border-radius:6px!important}
+.ml-lab-nav-shell{box-sizing:border-box;width:min(1180px,calc(100% - 40px));max-width:100%;margin:14px auto 10px;color:#10254a;font:400 .86rem/1.5 system-ui,sans-serif}
+.ml-lab-nav-heading{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin:0 0 6px}
+.ml-lab-nav-heading>span{font-size:.7rem;letter-spacing:.07em;font-weight:650;color:#806124}
+.ml-lab-nav-heading .ml-lab-nav-toggle{font:550 .76rem/1.4 system-ui,sans-serif!important;color:#526176!important;border:0!important;background:transparent!important;padding:5px 8px!important;border-radius:4px!important;box-shadow:none!important;cursor:pointer}
+.ml-lab-nav-heading .ml-lab-nav-toggle:hover{background:#f3eee2!important}
+.ml-lab-quiz-link{margin-left:auto;color:#174a8b!important;font-weight:550!important;text-decoration:none!important;font-size:.8rem}
+.ml-lab-nav-folds{display:grid;grid-template-columns:minmax(0,1fr);gap:7px}
+body.ml-standard-lab .ml-lab-nav-fold{padding:0!important;margin:0!important;border:1px solid #e0e2e5!important;border-radius:7px!important;background:#f8f7f2!important;box-shadow:none!important;min-width:0}
+body.ml-standard-lab .ml-lab-nav-fold>summary{box-sizing:border-box;display:flex!important;align-items:center;gap:9px;font:600 .9rem/1.45 system-ui,sans-serif!important;color:#10254a!important;padding:10px 13px!important;list-style:none!important;cursor:pointer;min-width:0;white-space:normal}
+.ml-lab-nav-fold>summary::-webkit-details-marker{display:none}
+.ml-lab-nav-fold>summary:before{content:'';width:7px;height:7px;display:inline-block;flex:none;border-right:1.7px solid #806124;border-bottom:1.7px solid #806124;transform:rotate(-45deg);margin-right:3px}
+.ml-lab-nav-fold[open]>summary:before{transform:rotate(45deg)}
+.ml-lab-nav-fold[open]>summary{border-bottom:1px solid #e1ded5}
+body.ml-standard-lab .ml-lab-nav-fold .ml-chapter-guide{box-sizing:border-box;width:100%!important;max-width:none!important;margin:0!important;padding:10px 12px!important;border:0!important;background:transparent!important;box-shadow:none!important}
+body.ml-standard-lab .ml-lab-nav-fold .ml-guide-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,142px),1fr));gap:6px}
+body.ml-standard-lab .ml-lab-nav-fold .ml-guide-grid button,body.ml-standard-lab .ml-lab-nav-fold .ml-guide-links a{display:flex;align-items:baseline;gap:6px;text-align:left;padding:8px 9px!important;border:1px solid #d9dde4!important;border-radius:5px!important;background:#fffdf9!important;color:#10254a!important;box-shadow:none!important;font:550 .81rem/1.4 system-ui,sans-serif!important;text-decoration:none!important;min-width:0;white-space:normal}
+body.ml-standard-lab .ml-lab-nav-fold .ml-guide-grid button:hover,body.ml-standard-lab .ml-lab-nav-fold .ml-guide-links a:hover{border-color:#a18546!important;background:#fff!important}
+body.ml-standard-lab .ml-lab-nav-fold .ml-guide-grid span{color:#806124;font-size:.72rem;font-weight:650}
+body.ml-standard-lab .ml-lab-nav-fold nav{box-sizing:border-box;position:static!important;max-width:100%!important;width:100%!important;left:auto!important;top:auto!important;margin:0!important;padding:8px 12px!important;background:transparent!important;box-shadow:none!important;overflow-wrap:anywhere}
+.ml-lab-nav-fold nav .shell,.ml-lab-nav-fold nav .wrap{max-width:100%!important;width:100%!important;margin:0!important;min-width:0}
+.ml-lab-nav-fold .ml-lab-original-toc{margin:8px 0 0!important;padding:5px 8px!important;background:transparent!important}
+.ml-lab-nav-fold .ml-lab-original-toc summary{font-size:.78rem;color:#526176;cursor:pointer}
+.ml-lab-nav-fold .pv-toc{margin-bottom:0}
+body.ml-focus-mode>.ml-lab-nav-shell{display:none!important}
+body.ml-standard-lab :is(#ml-check,#knowledge-check){scroll-margin-top:20px}
+body.ml-standard-lab .ml-standard-quiz{max-width:860px;width:100%;margin:18px auto 0;padding:0;min-width:0}
+body.ml-standard-lab .ml-standard-quiz fieldset.ml-quiz-question{box-sizing:border-box;min-width:0;margin:18px 0!important;padding:12px 0 18px!important;background:transparent!important;border:0!important;border-bottom:1px solid #e0e2e5!important;border-radius:0!important;box-shadow:none!important}
+body.ml-standard-lab .ml-standard-quiz .ml-quiz-question legend{font:600 1rem/1.55 system-ui,sans-serif!important;color:#10254a!important;max-width:100%;padding:0;white-space:normal}
+body.ml-standard-lab .ml-quiz-num{font:650 .74rem/1.5 system-ui,sans-serif;color:#806124;margin-right:8px}
+body.ml-standard-lab .ml-standard-quiz .ml-quiz-option{box-sizing:border-box;display:flex!important;align-items:flex-start;gap:10px;min-width:0;margin:5px 0!important;padding:9px 12px!important;border:1px solid transparent!important;border-radius:6px!important;background:#f8f7f2!important;color:#35465d!important;cursor:pointer;font:400 .92rem/1.5 system-ui,sans-serif!important;white-space:normal;text-align:left}
+body.ml-standard-lab .ml-quiz-option input[type=radio]{display:inline-block!important;flex:0 0 auto!important;width:auto!important;height:auto!important;margin:5px 0 0!important;accent-color:#1769aa}
+body.ml-standard-lab .ml-quiz-option span{display:block;flex:1;min-width:0}
+body.ml-standard-lab .ml-standard-quiz .ml-quiz-option:hover{background:#eef4fa!important}
+body.ml-standard-lab .ml-standard-quiz .ml-quiz-option.is-answer{background:#e7f1eb!important;border-color:#8ab7a1!important}
+body.ml-standard-lab .ml-standard-quiz .ml-quiz-option.is-selected-wrong{background:#fbf0e7!important;border-color:#d7a487!important}
+body.ml-standard-lab .ml-standard-quiz .ml-quiz-feedback{max-width:none!important;font:400 .86rem/1.6 system-ui,sans-serif!important;color:#34465e!important;background:#f5f3ed!important;border-left:3px solid #c7a64b!important;padding:10px 13px!important;border-radius:4px!important;margin:10px 0 0!important}
+body.ml-standard-lab .ml-quiz-feedback[hidden]{display:none!important}
+body.ml-standard-lab .ml-quiz-actions{display:flex!important;gap:8px;align-items:center;flex-wrap:wrap;margin:16px 0}
+body.ml-standard-lab .ml-standard-quiz .ml-quiz-actions button{font:550 .87rem/1.4 system-ui,sans-serif!important;background:#10254a!important;color:#fff!important;border:1px solid #10254a!important;border-radius:6px!important;padding:9px 14px!important;box-shadow:none!important;cursor:pointer}
+body.ml-standard-lab .ml-standard-quiz .ml-quiz-actions button[type=reset]{background:#fff!important;color:#10254a!important}
+body.ml-standard-lab .ml-standard-quiz .ml-quiz-score{display:inline-block!important;background:transparent!important;border:0!important;border-radius:0!important;padding:5px!important;margin:0!important;font:600 .87rem/1.4 system-ui,sans-serif!important;color:#10254a!important;white-space:normal}
+body.ml-standard-lab .ml-quiz-revision{margin:20px 0!important;padding:12px 14px!important}
+body.ml-standard-lab .ml-quiz-revision>summary{font:600 .9rem/1.5 system-ui,sans-serif!important;color:#526176!important;cursor:pointer}
+body.ml-standard-lab .ml-lab-nav-shell :focus-visible,body.ml-standard-lab .ml-standard-quiz :focus-visible{outline:2px solid #a18546!important;outline-offset:2px}
+@media(max-width:650px){.ml-lab-nav-shell{width:calc(100% - 24px);margin:10px auto}.ml-lab-nav-heading{gap:5px 8px}.ml-lab-quiz-link{margin-left:0}.ml-lab-nav-fold .ml-guide-grid{grid-template-columns:repeat(2,minmax(0,1fr))!important}body.ml-standard-lab .ml-standard-quiz .ml-quiz-option{font-size:.87rem!important;padding:8px 9px!important}.ml-quiz-actions{align-items:flex-start}}
