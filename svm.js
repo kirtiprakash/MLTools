@@ -812,6 +812,7 @@
   function show(focus){
     const hash=location.hash.slice(1);
     if(hash==="lesson"&&focus){$("lesson").focus();return}
+    if(focus&&hash&&hash!=="town"&&!lessons.some(p=>p.id===hash)&&$(hash)){for(let e=$(hash);e;e=e.parentElement)if(e.tagName==="DETAILS")e.open=true;$(hash).scrollIntoView({block:"start"});return;}
     current=hash==="town"?"lift":lessons.some(p=>p.id===hash)?hash:"margin";
     stopLift();cancelAnimationFrame(renderRequest);
     lessons.forEach(p=>p.hidden=p.id!==current);

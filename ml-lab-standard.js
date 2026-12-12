@@ -21,7 +21,7 @@ else{
  // The original contents list duplicates the newly generated guide. Its links are retained in a compact supplementary panel.
  if(oldToc){const d=el('details','ml-lab-original-toc');d.append(el('summary','','Original chapter list'),oldToc);g.append(d)}
 }
-if(activity.length||oldNav){const f=makeFold('ml-activities-fold','Activities and resources');activity.forEach(a=>{a.open=false;const summary=a.querySelector(':scope > summary');if(activity.length===1&&!oldNav&&summary){while(a.children.length>1){const child=[...a.children].find(n=>n!==summary);if(!child)break;f.append(child)}a.remove()}else f.append(a)});if(oldNav)f.append(oldNav)}
+if(activity.length===1&&!oldNav){const a=activity[0];a.classList.add('ml-lab-nav-fold');a.id=a.id||'ml-activities-fold';a.open=false;const summary=a.querySelector(':scope > summary');if(summary)summary.textContent='Activities and resources';folds.append(a)}else if(activity.length||oldNav){const f=makeFold('ml-activities-fold','Activities and resources');activity.forEach(a=>{a.open=false;f.append(a)});if(oldNav)f.append(oldNav)}
 if(legacySVM&&!legacySVM.querySelector('.ml-chapter-guide,.ml-activities,nav'))legacySVM.remove();
 const quiz=document.querySelector('form[data-ml-quiz]');if(quiz){const link=el('a','ml-lab-quiz-link','Knowledge check · 10 questions');const target=quiz.closest('section[id]');link.href='#'+(target?.id||quiz.id);bar.append(link)}
 main.before(shell);
