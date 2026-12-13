@@ -5,15 +5,15 @@ const server=http.createServer((req,res)=>{const p=path.resolve(root,'.'+new URL
 (async()=>{
 await new Promise(r=>server.listen(0,'127.0.0.1',r));const origin='http://127.0.0.1:'+server.address().port,b=await chromium.launch();
 try{
-const page=await b.newPage({viewport:{width:1365,height:900}});
+const page=await b.newPage({reducedMotion:'reduce',isMobile:true,hasTouch:true,viewport:{width:1365,height:900}});
 await page.route('**/*',r=>r.request().url().startsWith(origin)?r.continue():r.abort());page.on('pageerror',e=>console.log('pageerr',page.url(),e.message.slice(0,110)));
-for(const [width,files] of [[320,['experiments','atlas','notation','knn','graph-learning','linear-regression','mathematical-optimisation','reinforcement-learning','index','intelligence','model-comparison']], [768,['probability','dimensionality-reduction','atlas','discrete-mathematics','curriculum-roadmap']], [844,['decision-trees']], [1120,['decision-trees','atlas']]]){
+for(const [width,files] of [[320,['decision-trees','experiments','atlas','notation','knn','graph-learning','linear-regression','mathematical-optimisation','reinforcement-learning','index','intelligence','model-comparison']], [390,['decision-trees','graph-learning','knn']],[768,['probability','dimensionality-reduction','atlas','discrete-mathematics','curriculum-roadmap']], [844,['decision-trees']], [1120,['decision-trees','atlas']]]){
  await page.setViewportSize({width,height:760});
  for (const name of files){
   await page.goto(origin+'/'+name+'.html',{waitUntil:'load'});
   await page.evaluate(()=>{window.MLToolsLabPath?.setReading(true);if(location.pathname.endsWith('index.html'))document.querySelector('#expand-parts')?.click()});
   await page.waitForTimeout(150);
-  const out=await page.evaluate(()=>{if(document.documentElement.scrollWidth<=innerWidth+2)return '';
+  if(await page.evaluate(()=>document.documentElement.scrollWidth)<=width+2)continue; const out=await page.evaluate(()=>{
    let found=[];for(const n of document.querySelectorAll('body *')){
     if(n.getBoundingClientRect().right<=innerWidth+2)continue;
     let path=[],contained=false;
