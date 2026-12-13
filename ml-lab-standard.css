@@ -173,3 +173,58 @@ body.ml-focus-mode .ml-path-strip{top:44px}
 @media print{.ml-path-strip,.ml-path-location,.ml-path-controls,.ml-path-local,.ml-path-switch{display:none!important}body.ml-path-mode #ml-six-folds > .ml-six-fold,body.ml-path-mode .ml-path-hidden{display:block!important}body.ml-path-mode #ml-six-folds > .ml-six-fold > .ml-six-summary{display:flex!important}body.ml-path-mode #ml-six-folds > .ml-six-fold > .ml-six-content{display:block!important}}
 
 body.ml-path-course-mode .ml-path-chooser{display:block}body.ml-path-course-mode .ml-path-where{display:none}.ml-path-location{scroll-margin-top:95px}.ml-path-strip-row>.ml-path-reading{flex:none}
+
+
+/* Unnumbered learning roadmap: orientation before the focused activity, not an activity. */
+body.ml-six-layout .ml-roadmap-legacy[hidden]{display:none!important}
+body.ml-six-layout .ml-learning-roadmap,body.ml-six-layout .ml-roadmap-background,body.ml-six-layout .ml-roadmap-extra{box-sizing:border-box;width:100%;min-width:0;max-width:none!important;border:1px solid #ded8c9!important;border-radius:8px!important;background:#fffdf9!important;box-shadow:none!important;padding:0!important;margin:0 0 14px!important;scroll-margin-top:96px}
+body.ml-six-layout .ml-learning-roadmap{border-left:3px solid #c7a64b!important}
+body.ml-six-layout .ml-roadmap-summary{display:flex!important;align-items:center;gap:11px;list-style:none!important;padding:12px 14px!important;background:#f6f1e5!important;color:#10254a!important;border-radius:7px;cursor:pointer;min-width:0;font:inherit!important;white-space:normal!important}
+.ml-roadmap-summary::-webkit-details-marker,.ml-roadmap-summary::marker{display:none;content:''}
+body.ml-six-layout .ml-roadmap-summary:before,body.ml-six-layout .ml-roadmap-summary:after{display:none!important;content:none!important}
+.ml-roadmap-icon{flex:none;width:32px;height:32px;display:grid;place-items:center;border:1px solid #dfd2b1;border-radius:6px;color:#806124;background:#fffaf0}
+.ml-roadmap-title{display:flex;flex-direction:column;flex:1;min-width:0;gap:3px}
+.ml-roadmap-title strong{font:650 .98rem/1.35 system-ui,sans-serif;color:#10254a}
+.ml-roadmap-title small{font:400 .76rem/1.45 system-ui,sans-serif;color:#6b5b39;overflow-wrap:anywhere}
+.ml-roadmap-chevron,.ml-roadmap-row-arrow{width:7px;height:7px;border-right:1.7px solid #927337;border-bottom:1.7px solid #927337;transform:rotate(-45deg);flex:none;margin-right:4px}
+.ml-learning-roadmap[open]>.ml-roadmap-summary .ml-roadmap-chevron{transform:rotate(45deg)}
+.ml-learning-roadmap[open]>.ml-roadmap-summary{border-bottom:1px solid #ded8c9!important;border-radius:7px 7px 0 0}
+.ml-roadmap-body{padding:8px 14px 14px}
+body.ml-six-layout ol.ml-roadmap-list{display:block!important;list-style:none!important;margin:0 0 12px!important;padding:0!important}
+.ml-roadmap-item{list-style:none!important;margin:0!important;padding:0!important;border-bottom:1px solid #e5e2db}
+.ml-roadmap-item:last-child{border-bottom:0}
+body.ml-six-layout button.ml-roadmap-destination{display:flex!important;align-items:center;gap:12px;text-align:left;box-sizing:border-box;width:100%;min-width:0;background:transparent!important;color:#10254a!important;border:0!important;border-radius:5px!important;box-shadow:none!important;padding:10px 8px!important;cursor:pointer;white-space:normal!important;font:inherit!important}
+body.ml-six-layout button.ml-roadmap-destination:hover,body.ml-six-layout button.ml-roadmap-destination.is-current{background:#f1f3f5!important}
+.ml-roadmap-number{display:grid;place-items:center;flex:none;width:30px;height:30px;border:1px solid #e1d6b8;border-radius:5px;color:#806124;background:#f6f0e1;font:650 .75rem/1 system-ui,sans-serif}
+.ml-roadmap-row-text{display:flex;flex-direction:column;gap:3px;flex:1;min-width:0}
+.ml-roadmap-row-text strong{font:650 .9rem/1.35 system-ui,sans-serif;color:#10254a}
+.ml-roadmap-row-text small{font:400 .79rem/1.45 system-ui,sans-serif;color:#526176;overflow-wrap:anywhere}
+body.ml-six-layout button.ml-roadmap-begin{display:block;width:100%;max-width:310px;margin:8px 0 0 auto;padding:10px 14px!important;border-radius:6px!important;background:#10254a!important;color:white!important;border:1px solid #10254a!important;box-shadow:none!important;cursor:pointer;font:650 .85rem/1.4 system-ui,sans-serif!important}
+body.ml-six-layout button.ml-roadmap-side{display:block!important;box-sizing:border-box;width:calc(100% - 12px);margin:0 6px 13px!important;padding:8px 9px!important;background:#f6f1e5!important;color:#806124!important;border:1px solid #ded3b6!important;border-radius:5px!important;box-shadow:none!important;text-align:left;font:650 .78rem/1.4 system-ui,sans-serif!important;cursor:pointer}
+.ml-path-strip-tools{display:flex;align-items:center;gap:6px;flex:none}
+body.ml-six-layout button.ml-path-roadmap{background:#f6f1e5!important;color:#806124!important;border-color:#ded3b6!important}
+body.ml-six-layout .ml-roadmap-background>summary,body.ml-six-layout .ml-roadmap-extra>summary{display:list-item!important;padding:10px 14px!important;cursor:pointer;color:#10254a!important;font:650 .88rem/1.45 system-ui,sans-serif!important;background:#f8f6ef!important;border-radius:6px}
+.ml-roadmap-background-body,.ml-roadmap-extra-body{box-sizing:border-box;padding:12px 14px;min-width:0}
+.ml-roadmap-background-body p{color:#526176;font-size:.83rem;margin:0 0 10px!important}
+body.ml-six-layout ul.ml-roadmap-resource-list{display:flex;flex-wrap:wrap;gap:7px;margin:0!important;padding:0!important;list-style:none!important}
+.ml-roadmap-resource-list li{list-style:none!important;margin:0!important;padding:0!important}
+body.ml-six-layout .ml-roadmap-resource-list a{display:inline-block;padding:7px 10px;border:1px solid #d9dde4!important;border-radius:5px;background:#fff!important;color:#315679!important;text-decoration:none!important;font:550 .8rem/1.4 system-ui,sans-serif!important}
+body.ml-six-layout .ml-roadmap-resource-list a:hover{background:#edf3fa!important;text-decoration:underline!important}
+.ml-roadmap-supplement{display:grid;grid-template-columns:minmax(0,1fr);gap:7px;margin:16px 0 24px}
+body.ml-six-layout .ml-roadmap-supplement .ml-roadmap-extra{margin:0!important}
+body.ml-six-layout .ml-roadmap-extra-body>section,body.ml-six-layout .ml-roadmap-extra-body>.ml-workspace-next{width:100%!important;max-width:none!important;min-width:0;margin:0 0 12px!important;box-sizing:border-box}
+body.ml-six-layout .ml-roadmap-extra-body a{color:#315679!important}
+body.ml-six-layout .ml-learning-roadmap :focus-visible,body.ml-six-layout .ml-roadmap-side:focus-visible{outline:2px solid #1769aa!important;outline-offset:2px}
+@media(max-width:600px){
+ body.ml-six-layout .ml-roadmap-summary{padding:10px!important;gap:8px}
+ .ml-roadmap-meta{font-size:.72rem!important}
+ .ml-roadmap-body{padding:5px 8px 10px}
+ body.ml-six-layout button.ml-roadmap-destination{padding:9px 4px!important;gap:8px}
+ .ml-roadmap-row-text small{font-size:.73rem}
+ .ml-roadmap-number{width:27px;height:27px}
+ .ml-path-strip-row{flex-wrap:wrap;align-items:flex-end}
+ .ml-path-strip-tools{justify-content:flex-end;gap:5px}
+ .ml-path-strip-row>.ml-path-chooser{flex:1 1 160px}
+ body.ml-six-layout button.ml-path-roadmap,body.ml-six-layout button.ml-path-reading{font-size:.72rem!important;padding:7px 8px!important;max-width:none}
+}
+@media print{.ml-learning-roadmap,.ml-roadmap-side,.ml-roadmap-legacy{display:none!important}}

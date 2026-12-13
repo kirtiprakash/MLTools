@@ -135,6 +135,29 @@ function setup(){
  const reviewIds=new Set(['quiz','questions','practice','challenge','knowledge-check','ml-check']);
  const specificInteractive=new Set(['visual-laboratory','introductory-experiment','applied-practice','advanced-methods','ml-public','experiments','public-data','comparison','preprocessing','playground','cross-validation','leakage','lab','intel-further']);
  const quizBlocks=[];
+ // Older labs embed mathematical reasoning in activity cards. These are the original
+ // mathematics destinations, not new or duplicated lessons.
+ const mathHomes={
+   'intelligence':['optional-mathematics'],
+   'data-splitting':['cross-validation'],
+   'knn':['distance','choose-k'],
+   'linear-regression':['math','optimization'],
+   'logistic-regression':['odds','softmax'],
+   'bayesian-learning':['conditional','paradigms','distributions','estimation'],
+   'classification-evaluation':['ev-metrics','ev-probability-loss'],
+   'regularisation':['math','bias'],
+   'decision-trees':['gain','purity'],
+   'ensemble-learning':['el-statistics','el-stacking'],
+   'svm':['ml-deeper'],
+   'clustering':['distance','cl-proximity'],
+   'dimensionality-reduction':['dr-foundations'],
+   'anomaly-detection':['ad-statistics','ad-probability'],
+   'optimisation':['bridge'],
+   'reinforcement-learning':['mathematics'],
+   'data-ethics-privacy':['eth-conflict','eth-objectives'],
+   'model-comparison':['mathematics']
+ };
+ const mathIds=new Set(mathHomes[page]||[]);
  function classify(e){
    if(e===originalIntro||e===originalSummary||e.parentElement===intro||e.parentElement===visual)return;
    if(e.matches('script,style,noscript,.ml-workspace-breadcrumb,.ml-workspace-next,.ml-svm-guide,.ml-activities,.ml-chapter-guide,nav,.ml-svm-kicker'))return;
@@ -149,6 +172,7 @@ function setup(){
    }
    if(pythonIds.has(e.id)){colab.append(e);return}
    if(e.id==='next'||e.matches('.intel-next')){chapter.append(e);return}
+   if(e.matches('.pv-chapter')||mathIds.has(e.id)||e.id==='math'||e.id==='mathematics'){chapter.append(e);return}
    if(specificInteractive.has(e.id)||e.matches('.lesson,.activity,.ml-advanced-lab,.mla,.mlx-extensions,.dr-group:not(#dr-foundations)')||e.querySelector('input[type="range"],canvas,select,button:not([data-ml-jump]):not(.ml-opening-jump),[data-advanced-lab],[data-applied],iframe')){
      interactive.append(e);return;
    }
@@ -186,17 +210,86 @@ function setup(){
      const b=E('a','','Download .ipynb');b.href=file;b.download='';links.append(a,b);li.append(name,links);ul.append(li)
    }shelf.append(ul);colab.prepend(shelf)
  }
- // Build a cross-section guide from original headings. Do not copy derivations or interactive controls.
- const links=E('section','ml-six-chapter-index');links.append(E('h2','','Chapter sequence'),E('p','','Read in order or jump directly to a topic. Equations and worked examples tied to an experiment remain beside it.'));
- const list=E('div','ml-six-chapter-links'),seen=new Set();
- for(const s of qa('section[id],.dr-group[id]',hub)){
-   if(s.matches('#ml-visual-opening,#summary-figure,#next,#reading,#colab-practical,#ml-check,#knowledge-check,#quiz,#ml-python,#python,#logistic-python,#reproducible,#optional-python')||colab.contains(s)||assessment.contains(s)||visual.contains(s)||intro.contains(s)||s.hidden&&page!=='svm')continue;
-   if(seen.has(s.id))continue;const h=q('h2',s)||q('h3',s);if(!h)continue;seen.add(s.id);
-   const a=E('a','',h.textContent.trim());a.href='#'+s.id;list.append(a)
- }links.append(list);chapter.prepend(links);
- // Original navigator contains no other course content after the move.
+ // A single roadmap will replace the visible legacy navigation. Keep the original
+ // routing nodes mounted, out of the reading surface, for scripts such as the SVM router.
+ const legacy=E('div','ml-roadmap-legacy');legacy.hidden=true;legacy.setAttribute('aria-hidden','true');
+ const background=E('details','ml-roadmap-background');background.id='ml-helpful-background';
+ background.append(E('summary','','Helpful background'));
+ const bgBody=E('div','ml-roadmap-background-body'),bgList=E('ul','ml-roadmap-resource-list');
+ bgBody.append(E('p','','Optional resources and related topics. You can start this laboratory without reading them first.'),bgList);
+ background.append(bgBody);
+ const guideNodes=[...new Set([oldGuide,...oldActivities,...oldNav].filter(Boolean))];
+ const resources=new Set();
+ for(const nav of guideNodes){
+   for(const a of qa('a[href]',nav)){
+     const href=a.getAttribute('href'),name=a.textContent.trim();
+     if(!href||!name||href.startsWith('#')||/^index\.html(?:#|$)/.test(href)||/\.ipynb(?:[?#]|$)|colab\.research/.test(href))continue;
+     if(resources.has(href))continue;resources.add(href);
+     const li=E('li'),link=E('a','',name);link.href=href;li.append(link);bgList.append(li)
+   }
+ }
+ // Original activity menus are navigators, not mathematical chapters. A menu that also
+ // contains a substantive worked example keeps that example in the laboratory.
+ for(const nav of guideNodes){
+   if(!nav.isConnected)continue;
+   if(nav.matches('details.ml-activities')){
+     const extra=[...nav.children].filter(n=>!n.matches('summary,nav,.ml-local-nav,.ml-guide-grid')&&!n.matches('#tabs,#parts'));
+     for(const node of extra)if(node.querySelector('p,pre,canvas,svg,input,form')||node.matches('p,pre,section,article'))chapter.append(node);
+   }
+   legacy.append(nav);
+ }
+ // Some advanced lessons have an inline chapter list plus a real notebook description.
+ // Remove only the redundant list and keep the substantive notebook information.
+ for(const toc of qa('.pv-toc',hub))toc.remove();
+ for(const d of qa('details',hub)){
+   const sum=q(':scope > summary',d);
+   if(sum&&/^Chapter guide and Python notebook$/i.test(sum.textContent.trim())){
+     sum.textContent='Notebook and practical notes';colab.append(d)
+   }
+ }
+ for(const node of qa('.ml-six-svm-resume',interactive))node.remove();
+ if(resources.size)intro.append(background);
+ // The old chapter guide may contain the original mathematics jump. Use it if needed,
+ // retaining the entire source teaching block and its bound controls.
+ const mathJump=qa('[data-ml-jump]',legacy).find(b=>/mathematics|equations/i.test(b.textContent))?.dataset.mlJump;
+ if(page==='intelligence'){
+   const optional=q('#optional-mathematics');if(optional&&!chapter.contains(optional))chapter.append(optional);
+ }
+ // Further reading and onward navigation are supplementary: neither is a task or a chapter.
+ const supplement=E('div','ml-roadmap-supplement');supplement.id='ml-lab-supplement';
+ const further=E('details','ml-roadmap-extra');further.id='ml-further-reading';
+ further.append(E('summary','','Further reading & limitations'));
+ const furtherBody=E('div','ml-roadmap-extra-body');further.append(furtherBody);
+ const onward=E('details','ml-roadmap-extra');onward.id='ml-continue-learning';
+ onward.append(E('summary','','Continue learning'));
+ const onwardBody=E('div','ml-roadmap-extra-body');onward.append(onwardBody);
+ const refs=qa('#reading,#historical-perspective,#ml-original-review,#optional-history,#ml-limitations,#limitations,.ml-history',hub);
+ for(const node of refs){
+   if(!hub.contains(node)||node.closest('form[data-ml-quiz]'))continue;
+   // Limitations sections with live teaching controls are not merely references.
+   if(node.matches('#ml-limitations,#limitations')&&node.querySelector('canvas,input[type=range],select,[data-beginner-lab],[data-applied],iframe'))continue;
+   furtherBody.append(node)
+ }
+ for(const node of qa('#next,.intel-next',hub))if(hub.contains(node))onwardBody.append(node);
+ for(const root of [...chapter.children,...interactive.children]){
+   const h=q(':scope > h2',root);
+   if(h&&/^(Where next\?|Continue learning|Bring learning and decision-making together)$/i.test(h.textContent.trim()))onwardBody.append(root);
+ }
+ const nextCourse=q(':scope > .ml-workspace-next',main);if(nextCourse)onwardBody.append(nextCourse);
+ const seenNext=new Set();for(const a of qa('a[href]',onwardBody)){const href=a.getAttribute('href');if(seenNext.has(href))a.remove();else seenNext.add(href)}
+ if(furtherBody.children.length)supplement.append(further);
+ if(onwardBody.children.length)supplement.append(onward);
+ // Ensure older labs with interleaved mathematical reasoning keep a genuine teaching
+ // block in Mathematics. Move the existing block, never clone its inputs or charts.
+ if(![...chapter.children].some(n=>!n.matches('.ml-chapter-guide,.ml-activities,nav')&&(q('h2,h3,summary',n)||n.id))){
+   const target=mathJump&&document.getElementById(mathJump);
+   const root=target&&[...interactive.children].find(n=>n===target||n.contains(target));
+   const candidate=root||[...interactive.children].find(n=>n.id==='ml-deeper'||n.querySelector('.ml-neural-equation,.ml-equation,.eq,.math,math,.ml-explain-equation'));
+   if(candidate&&interactive.children.length>1)chapter.append(candidate);
+ }
+ // Only navigation elements are hidden; legacy ID-based routing remains operational.
+ main.append(legacy);
  if(oldShell)oldShell.remove();
-
  // One adaptive sidebar, one visible learning activity. Original DOM nodes and bound handlers
  // remain mounted; navigation never clones a control, rebuilds a quiz or reloads a notebook.
  body.classList.add('ml-six-layout','ml-path-mode');
@@ -210,7 +303,7 @@ function setup(){
  };
  function ensureId(node,g,n){
    if(node.id)return node.id;
-   const id='ml-activity-'+(g+1)+'-'+n;node.id=id;return id
+   const prefix='ml-activity-'+(g+1)+'-';let id=prefix+n,k=1;while(document.getElementById(id)&&document.getElementById(id)!==node)id=prefix+n+'-'+(++k);node.id=id;return id
  }
  function register(g,root,node,label,whole=false){
    if(registered.has(node))return;
@@ -246,17 +339,48 @@ function setup(){
    }
    if(!unitGroups[g].length)register(g,panel,panel,labels[g],true);
  }
- // Include the original chapter guide as a discrete destination rather than repeating it
- // above every mathematical chapter.
- const index=q('.ml-six-chapter-index',panels[3]);
- if(index){const helpersNodes=[...panels[3].children].filter(n=>n.matches(helpers));
-   const guideRoot=E('div','ml-path-guide-root');guideRoot.id='ml-chapter-index';
-   panels[3].prepend(guideRoot);helpersNodes.forEach(n=>guideRoot.append(n));
-   register(3,guideRoot,guideRoot,'Chapter guide');
-   const u=unitGroups[3].pop();unitGroups[3].unshift(u);
- }
  unitGroups.forEach((units,g)=>units.forEach((u,i)=>u.number=i+1));
  allUnits.splice(0,allUnits.length,...unitGroups.flat());
+
+ // Orientation is separate from the six learning sections and from completion tracking.
+ const roadmap=E('details','ml-learning-roadmap');roadmap.id='ml-learning-roadmap';
+ const roadSummary=E('summary','ml-roadmap-summary'),roadIcon=E('span','ml-roadmap-icon','');
+ roadIcon.setAttribute('aria-hidden','true');
+ roadIcon.innerHTML='<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"><path d="m3 6 6-3 6 3 6-3v15l-6 3-6-3-6 3zM9 3v15M15 6v15"/></svg>';
+ const roadTitle=E('span','ml-roadmap-title');roadTitle.append(E('strong','','Learning roadmap'),E('small','ml-roadmap-meta',''));
+ const roadChevron=E('span','ml-roadmap-chevron','');roadChevron.setAttribute('aria-hidden','true');
+ roadSummary.append(roadIcon,roadTitle,roadChevron);roadmap.append(roadSummary);
+ const roadBody=E('div','ml-roadmap-body'),roadList=E('ol','ml-roadmap-list');
+ const questions=quiz?qa('fieldset.ml-quiz-question',quiz).length:0;
+ const experiments=unitGroups[2].length;
+ const mathCount=unitGroups[3].filter(u=>!u.whole).length;
+ const noun=(n,s)=>n+' '+s+(n===1?'':'s');
+ const meta=['6 sections',noun(experiments,'interactive activity')];
+ if(mathCount)meta.push(noun(mathCount,'mathematics chapter'));
+ if(notebooks.size)meta.push(noun(notebooks.size,'notebook'));
+ if(questions)meta.push(noun(questions,'question'));
+ q('.ml-roadmap-meta',roadTitle).textContent=meta.join(' · ');
+ const descriptions=[
+   'Understand the motivation and learning objectives.',
+   'See the main idea in a labelled figure.',
+   noun(experiments,'interactive activity')+' to explore, predict and explain.',
+   mathCount?noun(mathCount,'chapter')+' with mathematical reasoning and worked examples.':'Mathematical reasoning is integrated into the learning activities.',
+   notebooks.size?'Run or download '+noun(notebooks.size,'notebook')+'.':'Reproduce the computational examples.',
+   questions?'Check your understanding with '+noun(questions,'question')+'.':'Review your understanding.'
+ ];
+ const roadmapRows=[];
+ for(let g=0;g<labels.length;g++){
+   const li=E('li','ml-roadmap-item'),b=E('button','ml-roadmap-destination');b.type='button';b.dataset.roadmapGroup=String(g);
+   const n=E('span','ml-roadmap-number',String(g+1).padStart(2,'0'));
+   const text=E('span','ml-roadmap-row-text');text.append(E('strong','',labels[g]),E('small','',descriptions[g]));
+   const arrow=E('span','ml-roadmap-row-arrow','');arrow.setAttribute('aria-hidden','true');
+   b.append(n,text,arrow);b.onclick=()=>select(unitGroups[g][0],{navigate:true,scroll:true});
+   li.append(b);roadList.append(li);roadmapRows.push(b)
+ }
+ roadBody.append(roadList);
+ const begin=E('button','ml-roadmap-begin','Begin learning →');begin.type='button';begin.onclick=()=>select(unitGroups[0][0],{navigate:true,scroll:true});roadBody.append(begin);
+ roadmap.append(roadBody);hub.before(roadmap);
+ function openRoadmap(){roadmap.open=true;roadmap.scrollIntoView({block:'start',behavior:'auto'});roadSummary.focus({preventScroll:true})}
  const local=E('div','ml-path-local');local.id='ml-path-local';local.setAttribute('aria-label','Laboratory activity navigation');
  const mode=E('div','ml-path-switch'),labMode=E('button','ml-path-switch-button','This lab'),courseMode=E('button','ml-path-switch-button','All laboratories');
  labMode.type=courseMode.type='button';mode.append(labMode,courseMode);
@@ -264,12 +388,14 @@ function setup(){
  if(course&&sideMenu){sideMenu.insertBefore(mode,course);course.after(local)}
  const back=E('a','ml-path-back','← Curriculum overview');back.href='index.html'+(q('.ml-sidebar-part.is-current',sidebar||document)?.dataset.part?'#'+q('.ml-sidebar-part.is-current',sidebar||document).dataset.part:'');
  local.append(back,E('div','ml-path-local-kicker','CURRENT LABORATORY'),E('div','ml-path-lab-title',title));
+ const sideRoad=E('button','ml-roadmap-side','Learning roadmap');sideRoad.type='button';sideRoad.onclick=()=>{if(innerWidth<1100&&q('.ml-sidebar-toggle')?.getAttribute('aria-expanded')==='true')q('.ml-sidebar-toggle').click();openRoadmap()};local.append(sideRoad);
  const nav=E('nav','ml-path-nav');nav.setAttribute('aria-label','Six learning sections');local.append(nav);
  const navRows=[],navItems=new Map();
  function button(cls,text){const b=E('button',cls,text);b.type='button';return b}
  const storage='mltools.path.v1.'+page;
  let saved={};try{saved=JSON.parse(localStorage.getItem(storage)||'{}')||{}}catch(_){}
- const completed=new Set(Array.isArray(saved.completed)?saved.completed.filter(x=>typeof x==='string'):[]);
+ const validIds=new Set(allUnits.map(u=>u.id));
+ const completed=new Set(Array.isArray(saved.completed)?saved.completed.filter(x=>typeof x==='string'&&validIds.has(x)):[]);
  let selected=null,reading=false,renderingHash=false,redrawFrame=0;
  function persist(){try{localStorage.setItem(storage,JSON.stringify({last:selected?.id,completed:[...completed]}))}catch(_){}}
  function modeTo(which){
@@ -308,11 +434,12 @@ function setup(){
  chooserWrap.append(label,chooser);
  const readButton=button('ml-path-button ml-path-reading','Reading mode'),readHint=E('span','ml-path-reading-hint','');
  readButton.setAttribute('aria-pressed','false');
- stripRow.append(where,chooserWrap,readButton);strip.append(stripRow,readHint);
+ const roadButton=button('ml-path-button ml-path-roadmap','Roadmap');roadButton.setAttribute('aria-controls',roadmap.id);roadButton.setAttribute('aria-expanded','false');roadButton.onclick=()=>{if(roadmap.open)roadmap.open=false;else openRoadmap()};roadmap.addEventListener('toggle',()=>roadButton.setAttribute('aria-expanded',String(roadmap.open)));
+ const tools=E('div','ml-path-strip-tools');tools.append(roadButton,readButton);stripRow.append(where,chooserWrap,tools);strip.append(stripRow,readHint);
  const marker=E('div','ml-path-location');marker.id='ml-path-location';marker.setAttribute('aria-live','polite');
  const controls=E('div','ml-path-controls');const prev=button('ml-path-button ml-path-prev','← Previous'),done=button('ml-path-button ml-path-complete','Mark complete'),next=button('ml-path-button ml-path-next','Next →');
  done.setAttribute('aria-pressed','false');controls.append(prev,done,next);
- hub.before(strip);hub.before(marker);hub.after(controls);
+ hub.before(strip);hub.before(marker);hub.after(controls);if(supplement.children.length)controls.after(supplement);
  const allRoots=panels.map(p=>[...p.children]);
  const nestedNodes=allUnits.filter(u=>!u.whole&&u.node!==u.root);
  function clearMasks(){for(const roots of allRoots)for(const r of roots)r.classList.remove('ml-path-hidden');for(const u of nestedNodes)u.node.classList.remove('ml-path-hidden')}
@@ -322,6 +449,7 @@ function setup(){
  function update(){
    const count=allUnits.filter(u=>completed.has(u.id)).length,groupsDone=unitGroups.filter(a=>a.every(u=>completed.has(u.id))).length;
    bar.value=count;progressLabel.textContent=groupsDone+' of 6 sections complete · '+count+'/'+allUnits.length+' activities';
+ for(let g=0;g<roadmapRows.length;g++){const active=selected?.g===g&&!reading;roadmapRows[g].classList.toggle('is-current',active);if(active)roadmapRows[g].setAttribute('aria-current','step');else roadmapRows[g].removeAttribute('aria-current')}
    for(let i=0;i<navRows.length;i++){
      const active=selected?.g===i&&!reading;navRows[i].top.classList.toggle('is-current',active);navRows[i].top.setAttribute('aria-expanded',String(active));navRows[i].list.hidden=!active;
    }
@@ -357,7 +485,7 @@ function setup(){
  function select(u,opts={}){
    if(!u)return;
    reading=false;selected=u;body.classList.remove('ml-path-reading-mode');body.classList.add('ml-path-mode');
-   if(opts.navigate&&location.hash!=='#'+u.id)history.pushState(null,'','#'+encodeURIComponent(u.id));
+   if(opts.navigate){roadmap.open=false;if(location.hash!=='#'+u.id){try{window.history.pushState(null,'','#'+encodeURIComponent(u.id))}catch(_){location.hash=encodeURIComponent(u.id)}}}
    mask();if(opts.navigate||opts.route)routeSVM(u);update();persist();redraw();
    if(opts.scroll)requestAnimationFrame(()=>{marker.scrollIntoView({block:'start',behavior:'auto'});const h=headingOf(u.node)?q('h2,h3',u.node):null;if(h){h.tabIndex=-1;h.focus({preventScroll:true})}});
  }
@@ -379,11 +507,12 @@ function setup(){
    if(g>=0){return unitGroups[g].find(u=>u.root===target||u.root.contains(target)||target.contains(u.node))||unitGroups[g][0]}
    return null
  }
- function targetFor(id){try{return document.getElementById(decodeURIComponent(id))}catch(_){return null}}
+ function targetFor(id){try{const key=decodeURIComponent(id);return document.getElementById(key==='ml-chapter-index'?'ml-learning-roadmap':key)}catch(_){return null}}
  function reveal(id,scroll=false){
    if(!id)return;
    if(page==='svm'&&id==='town')id='lift';
    const target=targetFor(id);if(!target)return;
+   if(target===roadmap){openRoadmap();return}
    const u=byTarget(target);
    if(u&&!reading)select(u,{navigate:false,route:false,scroll:false});
    openAncestors(target);
@@ -406,7 +535,7 @@ function setup(){
  const hash=location.hash.slice(1),initial=byTarget(targetFor(page==='svm'&&hash==='town'?'lift':hash))||allUnits.find(u=>u.id===saved.last)||unitGroups[0][0];
  select(initial,{navigate:false,scroll:false,route:true});if(hash)reveal(hash,true);
  // Resume a saved SVM activity with its own router. Do not change model parameters.
- if(!hash&&page==='svm'&&initial.node.matches('.lesson')){history.replaceState(null,'','#'+initial.id);routeSVM(initial)}
+ if(!hash&&page==='svm'&&initial.node.matches('.lesson')){window.history.replaceState(null,'','#'+initial.id);routeSVM(initial)}
 
 }
 if(document.readyState==='complete')setup();else document.addEventListener('DOMContentLoaded',setup,{once:true});
