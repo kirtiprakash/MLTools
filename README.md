@@ -10,7 +10,7 @@ Shared benchmark partitions use seed 2026. Malignant is the positive class for b
 
 
 ## Capstone
-[Model Comparison & Selection](model-comparison.html) brings together classification, regression, shared partitions, training-set size, scaling, equal-candidate cross-validation, measured browser timing and prediction explanations. The test reveal uses the existing dataset-specific browser reminder; no genuine blind holdout is implied.
+[The Machine Learning Research Laboratory](model-comparison.html) preserves the capstone address and integrates the MLTools Experiment Engine. It provides selectable supervised candidates, manual settings, train-only imputation/scaling/PCA, controlled validation perturbations and training imbalance, seeded one-factor sweeps in a worker, clustering, representation reconstruction, synthetic anomaly detection, and equal-budget search. Results, hypotheses and interpretations are stored locally (last 30 records); JSON, validation CSV, Markdown and investigation SVG exports support reproducibility. The companion research notebook uses independent Python library implementations. The final supervised test remains clean and separate; public benchmark partitions are not confidential holdouts.
 
 
 ## References

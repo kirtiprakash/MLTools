@@ -1534,46 +1534,53 @@
     "answer": "No. Accuracy does not measure subgroup harms, data disclosure, suitability or accountability. These require separate evidence and safeguards."
   },
   "model-comparison": {
-    "idea": "No algorithm is universally best. Compare models on the same problem, splits, metrics and selection rules, then reserve the final test for evaluation of the selected approach.",
-    "uses": "Reproducible benchmark studies, model selection and scientific reporting.",
+    "idea": "Scientific machine learning is an experimental discipline. Form a hypothesis, compare methods under controlled conditions, examine errors and uncertainty, and defend a conclusion using reproducible evidence.",
+    "uses": "Model selection, robustness and representation studies, unsupervised investigations, optimisation and reproducible scientific reports.",
     "anatomy": [
-      "Common dataset partitions, candidate algorithms and task metrics",
-      "Fitted candidates and validation-based selection",
-      "A justified model choice and independent test assessment"
+      "Public data, a research question, candidate methods and evaluation rules",
+      "Controlled pipelines, training-only fitting, validation comparisons and recorded settings",
+      "Computed evidence, a justified conclusion and a reproducible research record"
     ],
     "outcomes": [
-      "Compare classification or regression models under matched conditions.",
-      "Explain why preprocessing and tuning must be fitted without test leakage.",
-      "Interpret score, computation and model-complexity trade-offs.",
-      "Report limitations and avoid declaring a universal winner."
+      "Design a fair one-factor investigation using public benchmark data.",
+      "Compare supervised models, representations, clusters and search methods using task-appropriate metrics.",
+      "Distinguish synthetic robustness evidence, repeated validation and an independent final evaluation.",
+      "Document hypotheses, seeds, settings, numerical results, limitations and conclusions."
     ],
     "vocab": [
       [
-        "Baseline",
-        "A reference predictor against which improvement is measured."
+        "Controlled comparison",
+        "An investigation that varies one factor while holding other design choices fixed."
       ],
       [
-        "Hyperparameter",
-        "A setting selected outside ordinary model-parameter fitting."
+        "Pipeline",
+        "A sequence of fitted preprocessing and model steps."
       ],
       [
         "Validation",
-        "Evaluation used to choose a model or setting."
+        "Evaluation used to choose models or configurations."
+      ],
+      [
+        "Reproducibility",
+        "Recording enough data, settings and methods to repeat an investigation."
       ],
       [
         "Held-out test",
-        "Data reserved for final assessment rather than selection."
+        "Data reserved for final assessment rather than model selection."
       ]
     ],
     "builds": [
       "data-splitting",
       "classification-evaluation",
       "regularisation",
+      "clustering",
+      "dimensionality-reduction",
+      "optimisation",
       "data-ethics-privacy"
     ],
     "next": [],
-    "question": "Why should the final test results not be used to select the winning candidate and then reported as an independent evaluation?",
-    "answer": "Selection using those results leaks test information into the choice and produces an optimistic estimate. Select using validation and evaluate the chosen candidate on the reserved test."
+    "question": "Why is the highest validation score not enough to establish that a model is scientifically superior?",
+    "answer": "Validation scores depend on the data, metric, sampling, pipeline and search budget. Repeated comparison can overfit validation. Consider variability, costs, failure modes and limitations, then use fresh independent evidence for a final claim."
   }
 };
 if(typeof module==='object'&&module.exports)module.exports=data;else root.MLToolsGlance=data;

@@ -52,6 +52,41 @@ for(const p of publishedLabs){
  }
  console.log('PASS adaptive lab workspace',p);
 }
+
+await page.setViewportSize({width:1365,height:900});
+await page.goto(origin+'/model-comparison.html#comparison',{waitUntil:'domcontentloaded'});
+assert.equal(await page.locator('h1').innerText(),'The Machine Learning Research Laboratory');
+await page.locator('#cap-models input').evaluateAll(nodes=>nodes.forEach(e=>{e.checked=['majority','knn','logistic'].includes(e.value);e.dispatchEvent(new Event('change',{bubbles:true}))}));
+await page.locator('#cap-size').selectOption('.25');
+await page.locator('#cap-components').selectOption('2');
+await page.locator('#comparison .research-stress summary').click();
+await page.locator('#cap-missing').selectOption('.25');
+await page.locator('#cap-hypothesis').fill('Compare missing-input robustness.');
+await page.locator('#cap-run').click();await page.locator('#cap-results').waitFor({state:'visible',timeout:30000});
+assert.equal(await page.locator('#cap-table tbody tr').count(),3);
+assert.ok((await page.locator('#cap-protocol').innerText()).includes('PCA'));
+assert.ok((await page.locator('#cap-explanation').innerText()).includes('Record #'));
+await page.evaluate(()=>window.MLToolsLabPath.select('research-sweeps'));
+await page.locator('#research-sweeps [data-research-setting="factor"]').selectOption('fraction');
+await page.locator('#research-sweeps [data-research-run]').click();
+await page.locator('#research-sweeps [data-research-results] svg').first().waitFor({state:'visible',timeout:120000});
+for(const id of ['research-clustering','research-representation','research-anomaly','research-optimisation']){
+ await page.evaluate(id=>window.MLToolsLabPath.select(id),id);
+ await page.locator('#'+id+' [data-research-run]').click();
+ await page.locator('#'+id+' [data-research-results] svg').first().waitFor({state:'visible',timeout:30000});
+ assert.match(await page.locator('#'+id+' [data-research-status]').innerText(),/complete/);
+}
+await page.evaluate(()=>window.MLToolsLabPath.select('research-notebook'));
+await page.locator('#research-notes').fill('Compare the evidence and its limits.');
+await page.locator('#research-save-note').click();
+const journal=await page.evaluate(()=>JSON.parse(localStorage.getItem('mltools.research.journal.v1')));
+assert.ok(journal.length>=6);assert.equal(journal.at(-1).conclusion,'Compare the evidence and its limits.');
+assert.ok(journal.some(r=>r.data.task==='sweep'&&r.data.trials.length===4));
+const download=page.waitForEvent('download');await page.locator('#research-export-json').click();assert.equal((await download).suggestedFilename(),'mltools-research.json');
+await page.setViewportSize({width:390,height:844});assert.ok(await page.locator('#ml-path-select').isVisible());assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+2),'research mobile overflow');
+await page.goto(origin+'/model-comparison.html#research-notebook');assert.ok(await page.locator('#research-record option').count()>=6);
+console.log('Passed research laboratory: supervised pipeline, worker sweep, four additional tasks, local journal and export.');
+
 await page.setViewportSize({width:1365,height:900});
 await page.goto(origin+'/neural-networks.html#experiment-1');
 await page.locator('#experiment-1').waitFor();assert.ok(!(await page.locator('#experiment-2').isVisible()));

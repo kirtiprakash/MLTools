@@ -50,12 +50,31 @@ for(const slug of summaryLabs){
 }
 console.log('Passed nine Part VI static summary plates, accessible SVGs and marker references.');
 
-for(const p of ["intelligence","data-splitting","knn","linear-regression","logistic-regression","bayesian-learning","classification-evaluation","regularisation","decision-trees","ensemble-learning","svm","gaussian-processes","clustering","probabilistic-clustering","dimensionality-reduction","anomaly-detection","graph-learning","probabilistic-graphical-models","probabilistic-networks","hidden-markov-models","time-series","causal-inference","neural-networks","convolutional-learning","neural-sequences","transformers","representation-learning","knowledge-graphs","generative-models","foundation-models","knowledge-grounded-ai","optimisation","reinforcement-learning","data-ethics-privacy","model-comparison"]){const html=read(p+'.html');assert.ok(html.includes('ml-lab-standard.js?v=5')&&html.includes('ml-lab-standard.css?v=5'),p+' six-section assets');}
+for(const p of ["intelligence","data-splitting","knn","linear-regression","logistic-regression","bayesian-learning","classification-evaluation","regularisation","decision-trees","ensemble-learning","svm","gaussian-processes","clustering","probabilistic-clustering","dimensionality-reduction","anomaly-detection","graph-learning","probabilistic-graphical-models","probabilistic-networks","hidden-markov-models","time-series","causal-inference","neural-networks","convolutional-learning","neural-sequences","transformers","representation-learning","knowledge-graphs","generative-models","foundation-models","knowledge-grounded-ai","optimisation","reinforcement-learning","data-ethics-privacy","model-comparison"]){const html=read(p+'.html');assert.ok(html.includes('ml-lab-standard.js?v=5')&&html.includes('ml-lab-standard.css?v=5'),p+' five-section assets');}
 console.log('All 35 published laboratories load the shared layout.');
 
 assert.ok(read('ml-lab-standard.js').includes('window.MLToolsLabPath')&&read('ml-lab-standard.js').includes('ml-path-select'));console.log('Adaptive lab workspace assets present.');
 
 const glanceData=require('../ml-lab-glance.js');assert.equal(Object.keys(glanceData).length,35);
-for(const [slug,d] of Object.entries(glanceData)){assert.equal(d.anatomy.length,3,slug);assert.equal(d.outcomes.length,4,slug);assert.ok(d.vocab.length>=4&&d.question&&d.answer&&d.idea&&d.uses,slug);const html=read(slug+'.html');assert.ok(html.includes('ml-lab-glance.js?v=1'),slug);for(const link of [...d.builds,...d.next])assert.ok(read(link+'.html').includes('<html'),slug+' relation '+link)}
+for(const [slug,d] of Object.entries(glanceData)){assert.equal(d.anatomy.length,3,slug);assert.equal(d.outcomes.length,4,slug);assert.ok(d.vocab.length>=4&&d.question&&d.answer&&d.idea&&d.uses,slug);const html=read(slug+'.html');assert.ok(/ml-lab-glance\.js\?v=[12]/.test(html),slug);for(const link of [...d.builds,...d.next])assert.ok(read(link+'.html').includes('<html'),slug+' relation '+link)}
 assert.ok(read('ml-lab-standard.js').includes("overviewBox.id='ml-lab-at-a-glance'")&&!read('ml-lab-standard.js').includes("roadmap.id='ml-learning-roadmap'"));
 console.log('35 topic-specific Lab at a glance records and five-section workspace assets present.');
+
+vm.runInContext(read('ml-research-core.js'),ctx,{filename:'ml-research-core.js'});
+const Research=ctx.window.MLResearch;
+for(const task of ['classification','regression']){
+ const conf={task,fraction:.25,models:task==='classification'?['knn','logistic']:['knn','linear'],components:2,missing:.25,noise:.5,shift:1,seed:2027,clock:()=>0};
+ const q=C.run(conf),q2=C.run(conf);
+ assert.equal(q.models.length,2);assert.ok(q.models.every(m=>m.pred.every(Number.isFinite)));
+ assert.equal(JSON.stringify(q.models.map(m=>m.pred)),JSON.stringify(q2.models.map(m=>m.pred)));
+ assert.ok(q.data.validation.some(r=>r.x.includes(null)));assert.ok(q.data.test().every(r=>r.x.every(Number.isFinite)));
+ const tr=new Set(q.data.train.map(r=>r.id));assert.ok(q.data.validation.every(r=>!tr.has(r.id)));assert.ok(q.data.test().every(r=>!tr.has(r.id)));
+}
+const cl=Research.clustering({k:3});assert.equal(cl.models.length,2);assert.ok(cl.models.every(m=>m.labels.length===30&&Number.isFinite(m.silhouette)));
+const rep=Research.representation({k:2});assert.equal(rep.models.length,3);assert.ok(rep.models.every(m=>Number.isFinite(m.mse)&&m.retained>=0&&m.retained<=1+1e-6));
+const anomaly=Research.anomaly();assert.equal(anomaly.y.filter(Boolean).length,6);assert.ok(anomaly.models.every(m=>m.auc>=0&&m.auc<=1));
+const opt=Research.optimisation({budget:40});assert.ok(opt.models.every(m=>m.evaluations===40&&m.best.every((v,i)=>!i||v<=m.best[i-1])));
+const sweep=Research.sweep({task:'regression',models:['mean','linear'],seed:2026},{factor:'fraction',values:[.25,.5],repeats:3});
+assert.equal(sweep.trials.length,6);assert.ok(sweep.series.every(s=>s.points.every(p=>p.n===3&&Number.isFinite(p.mean)&&Number.isFinite(p.sd))));
+assert.ok(read('model-comparison.html').includes('The Machine Learning Research Laboratory'));
+console.log('Passed research engine numerical, deterministic, partition separation and equal-budget tests.');
