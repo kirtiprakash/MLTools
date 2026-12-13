@@ -8,9 +8,13 @@ jobs:
   learning:
     runs-on: ubuntu-latest
     timeout-minutes: 12
+    strategy:
+      fail-fast: false
+      matrix:
+        engine: [chromium, webkit]
+        shard: [0, 1]
     steps:
       - uses: actions/checkout@v4
       - run: npm install --no-save playwright
-      - run: npx playwright install --with-deps chromium
-      - run: node tests/learning-review.cjs
-      - run: node tests/learning.cjs
+      - run: npx playwright install --with-deps ${{ matrix.engine }}
+      - run: node tests/route-audit.cjs ${{ matrix.engine }} ${{ matrix.shard }} 2
