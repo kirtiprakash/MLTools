@@ -1,4 +1,44 @@
 (()=>{"use strict";const groups=[{"id":"part-I","title":"Foundations of machine learning","labs":[{"title":"The Intelligence Laboratory","url":"intelligence.html"},{"title":"Data, Validation & Experimental Design","url":"data-splitting.html"},{"title":"K-Nearest Neighbours","url":"knn.html"}]},{"id":"part-II","title":"Learning relationships","labs":[{"title":"Linear Regression","url":"linear-regression.html"},{"title":"Logistic Regression","url":"logistic-regression.html"},{"title":"Bayesian & Probabilistic Learning","url":"bayesian-learning.html"},{"title":"Classification Evaluation","url":"classification-evaluation.html"},{"title":"Generalisation & Regularisation","url":"regularisation.html"}]},{"id":"part-III","title":"Advanced supervised learning","labs":[{"title":"Decision Trees & Random Forests","url":"decision-trees.html"},{"title":"Ensemble Learning & Boosting","url":"ensemble-learning.html"},{"title":"Support Vector Machines & Kernels","url":"svm.html"},{"title":"Gaussian Processes","url":"gaussian-processes.html"}]},{"id":"part-IV","title":"Discovering hidden structure","labs":[{"title":"Unsupervised Clustering","url":"clustering.html"},{"title":"Probabilistic Clustering & EM","url":"probabilistic-clustering.html"},{"title":"Dimensionality Reduction","url":"dimensionality-reduction.html"},{"title":"Anomaly Detection","url":"anomaly-detection.html"},{"title":"Graph & Network Learning","url":"graph-learning.html"}]},{"id":"part-V","title":"Probabilistic, dynamic & causal learning","labs":[{"title":"Probabilistic Graphical Models","url":"probabilistic-graphical-models.html"},{"title":"Boolean & Probabilistic Networks","url":"probabilistic-networks.html"},{"title":"Hidden Markov Models & State-Space Learning","url":"hidden-markov-models.html"},{"title":"Time Series & Dynamical Systems","url":"time-series.html"},{"title":"Causal Inference & Counterfactual Learning","url":"causal-inference.html"}]},{"id":"part-VI","title":"Neural, relational & generative learning","labs":[{"title":"Artificial Neural Networks","url":"neural-networks.html"},{"title":"Convolutional & Spatial Learning","url":"convolutional-learning.html"},{"title":"Neural Sequential Learning","url":"neural-sequences.html"},{"title":"Attention & Transformers","url":"transformers.html"},{"title":"Representation & Self-Supervised Learning","url":"representation-learning.html"},{"title":"Knowledge Graphs & Graph Neural Networks","url":"knowledge-graphs.html"},{"title":"Generative Models","url":"generative-models.html"},{"title":"Transfer Learning & Foundation Models","url":"foundation-models.html"},{"title":"Large Language Models & Knowledge-Grounded AI","url":"knowledge-grounded-ai.html"}]},{"id":"part-VII","title":"Intelligent search & decision-making","labs":[{"title":"Optimisation & Intelligent Search","url":"optimisation.html"},{"title":"Active Learning & Bayesian Optimisation","url":"curriculum-roadmap.html#active-learning"},{"title":"Online & Continual Learning","url":"curriculum-roadmap.html#continual-learning"},{"title":"Reinforcement Learning","url":"reinforcement-learning.html"},{"title":"Planning, Control & Agentic AI","url":"curriculum-roadmap.html#planning-control"}]},{"id":"part-VIII","title":"Trustworthy & responsible learning","labs":[{"title":"Explainable AI & Model Interpretation","url":"curriculum-roadmap.html#explainable-ai"},{"title":"Robustness & Reliable AI","url":"curriculum-roadmap.html#robustness"},{"title":"Data Ethics & Privacy","url":"data-ethics-privacy.html"}]},{"id":"capstone","title":"Bring it all together","labs":[{"title":"The Machine Learning Research Laboratory","url":"model-comparison.html"}]}];if(document.documentElement.classList.contains('ml-embedded'))return;const here=location.pathname.split('/').pop()||'index.html';const home=here==='index.html';
+// A single country widget per top-level MLTools page. Keep embedded exercises,
+// local previews and the test suites out of the hosted counters.
+function addUsageCounters() {
+  const footer = document.querySelector('body > footer');
+  if (!footer || window.self !== window.top || location.hostname !== 'kirtiprakash.github.io' ||
+      !location.pathname.startsWith('/MLTools/')) return;
+  const lab = groups.some(part => part.labs.some(item => item.url === here));
+  if (lab && !footer.querySelector('.ml-page-counter')) {
+    const badge = document.createElement('div');
+    badge.className = 'page-counter ml-page-counter';
+    const img = document.createElement('img');
+    img.alt = 'Page views for this lab';
+    img.height = 20;
+    img.referrerPolicy = 'no-referrer';
+    img.onerror = () => badge.replaceChildren('Page views temporarily unavailable');
+    img.src = 'https://visitor-badge.laobi.icu/badge?page_id=kirtiprakash.MLTools.' +
+      encodeURIComponent(here.slice(0, -5)) + '&left_text=Page%20views&left_color=071a3d&right_color=d71920';
+    badge.append(img);
+    footer.append(badge);
+  }
+  if (here === 'about.html' || footer.querySelector('.ml-country-counter')) return;
+  const details = document.createElement('details');
+  details.className = 'ml-country-counter';
+  const summary = document.createElement('summary');
+  summary.textContent = 'Visitor countries';
+  summary.style.cssText = 'cursor:pointer;padding:8px 0';
+  const link = document.createElement('a');
+  link.href = 'about.html#visitors';
+  const flags = document.createElement('img');
+  flags.alt = 'View lab totals and visitor countries on the About page';
+  flags.style.cssText = 'max-width:100%;height:auto;border-radius:8px';
+  flags.referrerPolicy = 'no-referrer';
+  flags.loading = 'eager';
+  flags.onerror = () => link.replaceChildren('View MLTools statistics');
+  flags.src = 'https://flagcounter.me/kRS';
+  link.append(flags);
+  details.append(summary, link);
+  footer.append(details);
+}
+addUsageCounters();
 // Keep course navigation context within this browser tab. A different tab remains independent.
 const continuityKey='mltools.sidebar.continuity.v1';let continuity={};
 try{const saved=JSON.parse(sessionStorage.getItem(continuityKey)||'{}');if(saved&&typeof saved==='object')continuity=saved}catch(_){}

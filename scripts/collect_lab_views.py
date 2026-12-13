@@ -54,8 +54,12 @@ def collect(previous):
     missing = [lab for lab, n in counts.items() if n is None]
     if len(missing) == len(ids):
         raise RuntimeError("No counters available. Keeping the previous snapshot.")
+    # The release snapshot has verified counts for existing counters and a
+    # starting value of zero for the eighteen newly instrumented labs.
+    initial = json.loads((Path(__file__).resolve().parents[1] / "lab-views-initial.json").read_text())
     for lab in missing:
-        counts[lab] = previous.get("views", {}).get(lab)
+        last = previous.get("views", {}).get(lab)
+        counts[lab] = initial["views"].get(lab) if last is None else last
     known = [n for n in counts.values() if n is not None]
     print(f"{len(known)}/{len(ids)} available, {len(missing)} not refreshed, {sum(known)} views")
     print(json.dumps(counts, sort_keys=True))
