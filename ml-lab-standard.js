@@ -492,7 +492,21 @@ function setup(){
  const marker=E('div','ml-path-location');marker.id='ml-path-location';marker.setAttribute('aria-live','polite');
  const controls=E('div','ml-path-controls');const prev=button('ml-path-button ml-path-prev','← Previous'),done=button('ml-path-button ml-path-complete','Mark complete'),next=button('ml-path-button ml-path-next','Next →');
  done.setAttribute('aria-pressed','false');controls.append(prev,done,next);
- hub.before(strip);hub.before(marker);hub.after(controls);if(supplement.children.length)controls.after(supplement);if(nextCourse?.classList.contains('ml-concept-bridge'))(supplement.isConnected?supplement:controls).after(nextCourse);
+ hub.before(strip);hub.before(marker);hub.after(controls);
+ // Contain wide tables and display equations without altering their semantics or scientific content.
+ // Existing dedicated scroll areas are retained. Do not wrap MathML's internal tables.
+ for(const element of qa('table,math[display="block"]',hub)){
+   if(element.closest('table table')||element.closest('.ml-responsive-scroll'))continue;
+   const parent=element.parentElement;if(!parent)continue;
+   if(parent.matches('.scroll,.cap-scroll,.ml-table-scroll,.ml-summary-svg-wrap,.mlx-table-scroll,.pv-table-scroll,.math-eq,.eq,.equation,.formula,.ml-typeset,.pv-formula,.cl-formula,.bl-formula,.el-formula,.dr-formula,.ml-key-equation,.mini-eq,.math'))continue;
+   if(['auto','scroll'].includes(getComputedStyle(parent).overflowX))continue;
+   const wrap=E('div','ml-responsive-scroll');wrap.tabIndex=0;wrap.setAttribute('role','region');wrap.setAttribute('aria-label',element.tagName.toLowerCase()==='table'?'Scrollable data table':'Scrollable equation');element.before(wrap);wrap.append(element);
+ }
+ // The sticky selector has different heights on phones, landscape and large text.
+ function measureStrip(){document.body.style.setProperty('--ml-sticky-offset',Math.ceil(strip.getBoundingClientRect().height+12)+'px')}
+ if(typeof ResizeObserver!=='undefined'){const observer=new ResizeObserver(measureStrip);observer.observe(strip)}
+ measureStrip();
+ for(const wrap of qa('.ml-summary-svg-wrap',hub)){wrap.tabIndex=0;wrap.setAttribute('role','region');wrap.setAttribute('aria-label','Scrollable scientific diagram')}if(supplement.children.length)controls.after(supplement);if(nextCourse?.classList.contains('ml-concept-bridge'))(supplement.isConnected?supplement:controls).after(nextCourse);
  const allRoots=panels.map(p=>[...p.children]);
  const nestedNodes=allUnits.filter(u=>!u.whole&&u.node!==u.root);
  function clearMasks(){for(const roots of allRoots)for(const r of roots)r.classList.remove('ml-path-hidden');for(const u of nestedNodes)u.node.classList.remove('ml-path-hidden')}
@@ -547,6 +561,7 @@ function setup(){
    if(changed&&opts.navigate&&u.node.animate&&!window.matchMedia('(prefers-reduced-motion: reduce)').matches){
      activityFade=u.node.animate([{opacity:.65},{opacity:1}],{duration:120,easing:'ease-out'});
    }
+   if(opts.scroll&&body.classList.contains('ml-sidebar-mobile-open'))q('.ml-sidebar-toggle')?.click();
    if(opts.scroll)requestAnimationFrame(()=>{marker.scrollIntoView({block:'start',behavior:'auto'});const h=headingOf(u.node)?q('h2,h3',u.node):null;if(h){h.tabIndex=-1;h.focus({preventScroll:true})}});
  }
  function setReading(on){
@@ -581,6 +596,7 @@ function setup(){
  document.addEventListener('click',ev=>{
    const a=ev.target.closest?.('[data-ml-jump],[data-mlx-jump],[data-intel-open],a[href^="#"]');
    if(!a)return;
+   if(a.matches('.skip')&&page==='dimensionality-reduction'){ev.preventDefault();select(unitGroups[1][0],{navigate:true,scroll:true});return}
    const id=a.dataset.mlJump||a.dataset.mlxJump||a.dataset.intelOpen||a.getAttribute('href')?.slice(1);if(id)reveal(id,false);
  },true);
  window.addEventListener('hashchange',()=>{if(!renderingHash)reveal(location.hash.slice(1),true)});

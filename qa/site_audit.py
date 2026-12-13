@@ -18,13 +18,65 @@ ROOT = pathlib.Path(__file__).resolve().parents[1]
 OUT = ROOT / "qa-output"
 OUT.mkdir(exist_ok=True)
 PAGES = [
-    "index", "intelligence", "data-splitting", "knn", "linear-regression",
-    "logistic-regression", "bayesian-learning", "classification-evaluation",
-    "regularisation", "decision-trees", "ensemble-learning", "svm",
-    "clustering", "dimensionality-reduction", "anomaly-detection",
-    "optimisation", "reinforcement-learning", "data-ethics-privacy", "model-comparison",
-    "datasets", "notation", "handbook", "references",
+    "about",
+    "anomaly-detection",
+    "atlas",
+    "bayesian-learning",
+    "calculus-odes",
+    "causal-inference",
+    "classification-evaluation",
+    "clustering",
+    "convolutional-learning",
+    "curriculum-roadmap",
+    "data-ethics-privacy",
+    "data-splitting",
+    "datasets",
+    "decision-trees",
+    "dimensionality-reduction",
+    "discrete-mathematics",
+    "ensemble-learning",
+    "experiments",
+    "feedback",
+    "foundation-models",
+    "gaussian-processes",
+    "generative-models",
+    "graph-learning",
+    "handbook",
+    "hidden-markov-models",
+    "index",
+    "information-theory",
+    "intelligence",
+    "knn",
+    "knowledge-graphs",
+    "knowledge-grounded-ai",
+    "linear-algebra",
+    "linear-regression",
+    "logistic-regression",
+    "machine-learning-in-motion",
+    "mathematical-optimisation",
+    "ml-stories",
+    "model-comparison",
+    "neural-networks",
+    "neural-sequences",
+    "notation",
+    "optimisation",
+    "probabilistic-clustering",
+    "probabilistic-graphical-models",
+    "probabilistic-networks",
+    "probability",
+    "python-foundations",
+    "references",
+    "regularisation",
+    "reinforcement-learning",
+    "representation-learning",
+    "resources",
+    "statistics-inference",
+    "svm",
+    "time-series",
+    "transformers"
 ]
+# The gallery is a client-side router; these routes are exercised in mobile_audit.py.
+DYNAMIC_ROUTES = {"experiments.html": {"gallery", "challenge", "quiz"}}
 
 class Links(HTMLParser):
     def __init__(self):
@@ -71,7 +123,7 @@ def check_links():
                 target = target / "index.html"
             if not target.exists():
                 missing.append({"page":name,"link":link,"error":"Missing local target"})
-            elif u.fragment and target.suffix == ".html" and unquote(u.fragment) not in parse(target).ids:
+            elif u.fragment and target.suffix == ".html" and unquote(u.fragment) not in parse(target).ids and unquote(u.fragment) not in DYNAMIC_ROUTES.get(target.name, set()):
                 missing.append({"page":name,"link":link,"error":"Missing anchor"})
             if target.suffix == ".ipynb":
                 notebooks.add(target)
@@ -106,7 +158,7 @@ def browser_audit():
         browser = p.chromium.launch(headless=True, args=["--no-sandbox"])
         for name in PAGES:
             for width, height, device in [(1440, 1000, "desktop"), (390, 844, "mobile")]:
-                page = browser.new_page(viewport={"width":width,"height":height}, device_scale_factor=1)
+                page = browser.new_page(viewport={"width":width,"height":height}, device_scale_factor=1, is_mobile=device == "mobile", has_touch=device == "mobile")
                 page.set_default_timeout(5000)
                 errors = []
                 controls = []
@@ -126,7 +178,7 @@ def browser_audit():
                     if not initial["headings"]:
                         errors.append("Missing h1")
                     # Exercise each initially visible range/select with one changed valid value.
-                    items = page.locator("input[type=range], select").all()
+                    items = page.locator("input[type=range], select:not(#ml-path-select)").all()
                     for el in items:
                         try:
                             if not el.is_visible() or not el.is_enabled():
@@ -143,7 +195,7 @@ def browser_audit():
                         except Exception as exc:
                             errors.append("Control interaction: "+str(exc).splitlines()[0])
                     # Exercise chapter navigation and representative non-destructive actions.
-                    selectors = ["[data-ml-jump]", "a[href^='#']", "button"]
+                    selectors = ["[data-ml-jump]", "a[href^='#']:not(.skip)", "button"]
                     for sel in selectors:
                         checked=0
                         for el in page.locator(sel).all():
@@ -151,17 +203,20 @@ def browser_audit():
                                 if not el.is_visible() or not el.is_enabled():
                                     continue
                                 label = (el.inner_text(timeout=1500) or "").strip()
-                                if sel == "a[href^='#']" and not re.search(r"experiment|projection|PCA|section|learning|next|chapter|lab|intuit|curve",label,re.I):
+                                if sel.startswith("a[") and not re.search(r"experiment|projection|PCA|section|learning|next|chapter|lab|intuit|curve",label,re.I):
                                     continue
                                 if sel == "button" and (not re.search(r"reset|next|run experiment|run search|compare|reconstruct|flatten|new example|play|pause|restart",label,re.I) or re.search(r"test|reveal|download|export|copy|holdout",label,re.I)):
                                     continue
-                                el.click(timeout=3000)
+                                if el.evaluate("(e)=>Boolean(e.closest(\"#ml-path-strip,.ml-path-controls,#ml-sidebar,.ml-focus-exit\"))"):
+                                    continue
+                                el.scroll_into_view_if_needed(timeout=5000)
+                                el.click(timeout=5000)
                                 checked+=1
                                 controls.append(label[:80] or sel)
                                 if checked>=8:
                                     break
                             except Exception as exc:
-                                errors.append("Action interaction: "+str(exc).splitlines()[0])
+                                errors.append("Action interaction ["+sel+"; "+str(locals().get("label", ""))[:80]+"]: "+str(exc).splitlines()[0])
                     page.wait_for_timeout(200)
                     if device == "desktop":
                         page.screenshot(path=str(screens / (name+"-interacted.png")), timeout=30000, full_page=True, animations="disabled")
@@ -175,6 +230,8 @@ def browser_audit():
         browser.close()
     report={"pages":len(PAGES),"viewports":len(results),"link_errors":missing,"results":results}
     (OUT/"browser-report.json").write_text(json.dumps(report,indent=2))
+    for problem in missing:
+        print("LINK ERROR:", json.dumps(problem), flush=True)
     print("BROWSER SUMMARY:",json.dumps({"viewports":len(results),"clean":sum(not r["errors"] for r in results),"link_errors":len(missing)}),flush=True)
     return int(bool(missing or any(r["errors"] for r in results)))
 

@@ -97,7 +97,8 @@ await page.goto(origin+'/optimisation.html#ml-quiz-fold');
 assert.equal(await page.locator('#ml-concept-bridge a[rel="next"]').getAttribute('href'),'reinforcement-learning.html');
 await page.setViewportSize({width:390,height:844});
 assert.ok(await page.locator('#ml-path-select').isVisible());
-assert.ok(await page.locator('#ml-sidebar').isHidden());
+await page.locator('#ml-sidebar').waitFor({state:'hidden'});
+assert.equal(await page.locator('.ml-sidebar-toggle').getAttribute('aria-expanded'),'false');
 console.log('Passed page continuity: remembered sidebar mode and parts, visible current link, conceptual bridges, reduced motion and mobile drawer.');
 
 await page.setViewportSize({width:1365,height:900});

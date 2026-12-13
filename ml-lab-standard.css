@@ -283,3 +283,50 @@ body.ml-six-layout .ml-glance :focus-visible{outline:2px solid #1769aa!important
 .ml-path-leaf-check{flex:none;width:13px;margin-right:1px;text-align:center;color:#087c69;font:700 .76rem/1 system-ui,sans-serif;visibility:hidden}
 .ml-path-leaf.is-complete .ml-path-leaf-check{visibility:visible}
 body.ml-six-layout button.ml-path-group.ml-path-leaf.is-current{background:#e2ece8!important;color:#075b4c!important;box-shadow:inset 3px 0 #c7a64b!important;font-weight:650!important}
+
+
+/* Phone-sized learning workspace. Do not force complex scientific figures to shrink to illegibility. */
+body.ml-path-mode #ml-six-folds [id],body.ml-six-layout .ml-path-location{scroll-margin-top:var(--ml-sticky-offset,95px)}
+body.ml-six-layout #ml-six-folds,body.ml-six-layout .ml-six-content,body.ml-six-layout .ml-glance-visual{min-inline-size:0;max-inline-size:100%;box-sizing:border-box}
+body.ml-six-layout .ml-six-content :is(.grid,.flex,.panel,.scroll,.tree,.cap-scroll,.ml-table-scroll,.mlx-card){min-inline-size:0}
+body.ml-six-layout .ml-six-content .scroll{max-inline-size:100%;overflow-x:auto}
+body.ml-six-layout .ml-six-content .scroll .tree{min-inline-size:440px}
+body.ml-six-layout .ml-six-content .ml-responsive-scroll{max-inline-size:100%}
+@media(max-width:1099px){
+ body.ml-six-layout button.ml-path-group,body.ml-six-layout button.ml-path-item,body.ml-six-layout button.ml-path-switch-button{min-height:44px;align-items:center}
+ body.ml-six-layout select.ml-path-select{min-height:44px;font-size:16px!important;padding:7px 23px 7px 8px!important}
+ body.ml-six-layout button.ml-path-button{min-height:44px;font-size:.85rem!important}
+ body.ml-six-layout .ml-path-strip-row{align-items:flex-end;gap:6px}
+ body.ml-six-layout .ml-path-chooser{flex:1 1 0;min-width:0}
+ body.ml-six-layout .ml-path-strip-tools{flex:none}
+ body.ml-six-layout button.ml-path-reading{font-size:.8rem!important;min-width:72px;max-width:96px;white-space:normal!important}
+ .ml-path-select-label{font-size:.73rem}
+ .ml-path-strip{padding:7px 0;margin-bottom:8px}
+}
+@media(max-width:600px){
+ body.ml-six-layout .ml-six-content{padding-inline:0}
+ body.ml-six-layout #ml-six-folds .ml-six-content :is(p,li,dd):not(.ml-quiz-feedback):not(.ml-quiz-option):not(.ml-six-notebook-links):not(.cap-small):not(.ml-glance-mastery>small){font-size:1rem;line-height:1.6}
+ body.ml-six-layout #ml-six-folds .ml-glance-idea{font-size:1rem!important}
+ body.ml-six-layout #ml-six-folds .ml-glance-use{font-size:.95rem!important}
+ body.ml-six-layout .ml-six-content :is(.ml-neural-experiment,.research-investigation,.cap-card,.mlx-card){padding:12px!important;min-width:0;max-width:100%;box-sizing:border-box}
+ body.ml-six-layout .ml-six-content :is(.ml-neural-controls,.cap-controls,.mlx-controls,.mla-controls,.ml-summary-grid,.research-two){grid-template-columns:minmax(0,1fr)!important;min-width:0}
+ body.ml-six-layout .ml-six-content :is(.ml-neural-controls,.cap-controls,.mlx-controls,.mla-controls)>*{min-width:0;max-width:100%}
+ body.ml-six-layout .ml-six-content input[type=range]{box-sizing:border-box;max-width:100%;min-height:36px;touch-action:pan-y}
+ body.ml-six-layout .ml-six-content :is(.ml-glance-begin,.ml-quiz-actions button,.ml-quiz-option,.ml-glance-optional>summary,.ml-roadmap-extra>summary,.ml-glance-answer>summary){min-height:44px;box-sizing:border-box}
+ body.ml-six-layout .ml-quiz-option{display:flex;align-items:center;gap:9px}
+ body.ml-six-layout .ml-quiz-option input[type=radio]{flex:none;min-width:18px;min-height:18px}
+ body.ml-six-layout .ml-glance-begin{max-width:100%!important}
+ body.ml-six-layout .ml-path-location{font-size:.82rem}
+ body.ml-six-layout .ml-path-controls{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+ body.ml-six-layout .ml-path-complete{grid-column:1/-1;grid-row:2}
+ body.ml-six-layout .ml-path-prev,body.ml-six-layout .ml-path-next{grid-row:1}
+ body.ml-six-layout .ml-path-next{grid-column:2}
+ body.ml-six-layout .ml-path-prev{grid-column:1}
+ body.ml-six-layout .ml-summary-svg-wrap{overflow-x:auto;overscroll-behavior-inline:contain}
+ body.ml-six-layout .ml-summary-svg-wrap>.ml-summary-svg{min-width:360px!important}
+ body.ml-six-layout .ml-summary-svg-wrap:focus-visible{outline:2px solid #1769aa;outline-offset:2px}
+ body.ml-six-layout .ml-six-content :is(.math-eq,.eq,.equation,.formula,.ml-typeset,.pv-formula,.cl-formula,.bl-formula,.el-formula,.dr-formula,.ml-key-equation,.mini-eq,.math){box-sizing:border-box;max-inline-size:100%;overflow-x:auto;overscroll-behavior-inline:contain;padding-inline:12px!important}
+ body.ml-six-layout .ml-six-content math[display="block"]{font-size:1.12rem!important}
+}
+@media(max-width:360px){body.ml-six-layout .ml-path-strip-row{gap:4px}body.ml-six-layout button.ml-path-reading{font-size:.75rem!important;min-width:66px;padding-inline:6px!important}body.ml-six-layout select.ml-path-select{padding-inline:6px 18px!important}body.ml-six-layout .ml-path-select-label{font-size:.7rem}}
+@media(max-width:900px) and (max-height:480px){body.ml-six-layout .ml-path-strip{padding:3px 0}body.ml-six-layout .ml-path-select-label{display:none}body.ml-six-layout .ml-path-reading-hint{display:none}}
