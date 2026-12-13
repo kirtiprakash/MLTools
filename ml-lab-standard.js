@@ -63,13 +63,24 @@ function setup(){
  const quizSection=quiz?.closest('section')||quiz?.closest('.intel-revision');
  const originalIntro=q('#ml-visual-opening',main);
  const originalSummary=q('#summary-figure',main);
+ const title=q('header h1')?.textContent?.trim()||document.title.split('|')[0].trim();
+ // Use the lab heading for the main notebook. Shared companions have their own titles and reading order.
+ const companions=new Map([
+   ['SVM_Colab.ipynb','SVM Geometry · Finding the Widest Road'],
+   ['notebooks/model-comparison.ipynb','Model Comparison & Selection'],
+   ['notebooks/applied-practice.ipynb','Applied Practice · 16 Short Exercises'],
+   ['notebooks/advanced-algorithm-extensions.ipynb','Advanced Algorithm Extensions']
+ ]);
  const notebooks=new Map();
  for(const a of qa('a[href*=".ipynb"]')){
    const href=a.getAttribute('href');
    const match=href.match(/(?:^|\/)([^/?#]+\.ipynb)(?:[?#].*)?$/);
    if(!match)continue;
    const relative=href.match(/github\/kirtiprakash\/MLTools\/blob\/main\/([^?#]+\.ipynb)/)?.[1]||(!/^[a-z]+:/i.test(href)?href.replace(/^\.\//,'').split(/[?#]/)[0]:null);
-   if(relative&&/^(?:notebooks\/)?[A-Za-z0-9_.-]+\.ipynb$/.test(relative))notebooks.set(relative,relative);
+   if(relative&&/^(?:notebooks\/)?[A-Za-z0-9_.-]+\.ipynb$/.test(relative)){
+     // Preserve the suggested filename when a Colab link repeats a local download.
+     notebooks.set(relative,a.download||notebooks.get(relative)||'');
+   }
  }
  const groups=[
  ['ml-opening-fold','Introduction','What you will learn and why it matters.'],
@@ -204,10 +215,19 @@ function setup(){
  if(notebooks.size){
    const shelf=E('section','ml-six-notebooks');shelf.append(E('h2','','Open or download a notebook'),E('p','','In Colab, run the cells in order. If Colab is unavailable, download the notebook and use Jupyter locally.'));
    const ul=E('ul','ml-six-notebook-list');
-   for(const file of notebooks.keys()){
-     const li=E('li','');const name=E('span','',file.split('/').pop().replace(/\.ipynb$/,'').replace(/-/g,' '));
-     const links=E('span','ml-six-notebook-links');const a=E('a','','Open in Colab ↗');a.href='https://colab.research.google.com/github/kirtiprakash/MLTools/blob/main/'+file;
-     const b=E('a','','Download .ipynb');b.href=file;b.download='';links.append(a,b);li.append(name,links);ul.append(li)
+   const primary=[...notebooks.keys()].filter(file=>!companions.has(file));
+   const extras=[...companions.keys()].filter(file=>notebooks.has(file));
+   for(const file of [...primary,...extras]){
+     const label=companions.get(file)||title;
+     const li=E('li',''),name=E('span','',label);
+     const links=E('span','ml-six-notebook-links');
+     const a=E('a','','Open in Colab ↗');
+     a.href='https://colab.research.google.com/github/kirtiprakash/MLTools/blob/main/'+file;
+     a.setAttribute('aria-label','Open in Colab – '+label);
+     const b=E('a','','Download .ipynb');
+     b.href=file;b.download=notebooks.get(file);
+     b.setAttribute('aria-label','Download .ipynb – '+label);
+     links.append(a,b);li.append(name,links);ul.append(li)
    }shelf.append(ul);colab.prepend(shelf)
  }
  // A single roadmap will replace the visible legacy navigation. Keep the original
@@ -371,7 +391,6 @@ function setup(){
  body.classList.add('ml-six-layout','ml-path-mode');
  toolbar.remove();
  const labels=groups.map(g=>g[1]),sidebar=q('#ml-sidebar'),course=q('.ml-sidebar-content',sidebar||document);
- const title=q('header h1')?.textContent?.trim()||document.title.split('|')[0].trim();
  const unitGroups=groups.map(()=>[]),allUnits=[],registered=new Set(),rootMap=new Map();
  const headingOf=node=>{
    const h=node.matches('details')?q(':scope > summary',node):q(':scope > h2,:scope > h3,:scope > .dr-group-title',node)||q('h2,h3',node);

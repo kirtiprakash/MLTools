@@ -51,6 +51,16 @@ for(const p of publishedLabs){
    }
    assert.ok(await hub.locator('#ml-summary-fold svg').count()>=1,p+' summary');
    assert.ok(await hub.locator('#ml-colab-fold a[href*="colab.research.google.com/github/"]').count()>=1,p+' Colab');
+   const notebooks=await hub.locator('.ml-six-notebook-list li').evaluateAll(rows=>rows.map(row=>{
+     const link=row.querySelector('a[download]');
+     return {label:row.firstElementChild.textContent,file:link.download||link.getAttribute('href').split('/').pop()};
+   }));
+   assert.ok(notebooks.length,p+' notebook list');
+   assert.equal(notebooks[0].label,(await page.locator('header h1').first().textContent()).trim(),p+' topic notebook first');
+   assert.equal(new Set(notebooks.map(n=>n.label)).size,notebooks.length,p+' distinct notebook titles');
+   for(const {label,file} of notebooks){
+     assert.doesNotMatch(label+' '+file,/\bweek[ _-]*\d+/i,p+' topic names for notebooks and downloads');
+   }
    assert.equal(await hub.locator('#ml-quiz-fold form[data-ml-quiz] fieldset').count(),10,p+' quiz');
    await page.evaluate(id=>window.MLToolsLabPath.select(id),units[0].id);
    assert.ok(await glance.isVisible(),p+' glance visible');
