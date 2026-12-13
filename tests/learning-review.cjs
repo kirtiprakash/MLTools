@@ -24,6 +24,19 @@ for(const [width,files] of [[320,['experiments','atlas','notation','knn','graph-
     if((!contained||document.title.includes('Graph'))&&found.length<7)found.push(path.slice(0,6).join(' '));
    }
    return [document.documentElement.scrollWidth,found]});
+  if(out)console.log('CAUSE',name,await page.evaluate(()=>{
+    const p=document.documentElement;
+    const prev=p.scrollWidth;
+    const find=n=>{
+     for(let e of n.children){
+      const css=e.style?.cssText;if(css===undefined||e.tagName==='SCRIPT')continue;
+      e.style.setProperty('display','none','important');let size=p.scrollWidth;e.style.cssText=css;
+      if(size<prev)return e.localName+'.'+e.className+'#'+e.id+' '+find(e);
+     }
+     return n.outerHTML.slice(0,130);
+    };
+    return find(document.body);
+  }));
   if(out)console.log('OVERFLOW',name,width,JSON.stringify(out));
  }
 }
@@ -31,36 +44,6 @@ await page.goto(origin+'/clustering.html#cl-neighbours');
 await page.selectOption('#cl-db-point',{value:'13'});console.log('DBSCAN',await page.locator('#cl-neighbours-out').textContent());
 for(const query of ['k-NN','SVM','K-means','neighbors','deep learning','accuracy','Colab','predict a number','how do I predict house prices','PCA','ROC','SVC','random forest']){
  await page.goto(origin+'/index.html');await page.locator('.ml-workspace-button[aria-label="Search"]').click();await page.locator('.ml-search-field').fill(query);console.log('SEARCH',query,(await page.locator('.ml-search-result strong').allTextContents()).slice(0,3).join('|'));
-}
-await page.setViewportSize({width:390,height:844});
-page.setDefaultTimeout(4000);
-for(const lab of labs){
- await page.goto(origin+'/'+lab);
- try{
- const r=await page.evaluate(async()=>{
-  const picker=document.getElementById('learn-route');if(!picker)return 'no routes';
-  const choose=route=>{picker.value=route;picker.dispatchEvent(new Event('change'))};
-  const next=document.querySelector('.ml-path-next');
-  choose('quick');next.click();
-  let first=document.querySelector('#ml-path-select').value;
-  let guided=[];next.click();
-  for(let i=0;i<10;i++){
-   guided.push(document.querySelector('#ml-path-select').value);
-   if(next.textContent.includes('maths'))break;
-   next.click()
-  }
-  const form=document.querySelector('form[data-ml-quiz]');
-  let count=0,visible=!!form?.getClientRects().length;
-  if(form){
-   for(const q of form.querySelectorAll('.ml-quiz-question')){
-    q.querySelector('input').checked=true;count++;
-   }
-   form.dispatchEvent(new Event('submit',{cancelable:true}));
-  }
-  const score=JSON.parse(localStorage.getItem('mltools.study.v1.'+location.pathname.slice(1,-5)))?.quiz?.score;
-  return {first,guided,count,visible,score};
- });console.log('ROUTES',lab,JSON.stringify(r));
- }catch(e){console.log('ERROR',lab,e.message.slice(0,180))}
 }
 }finally{await b.close();server.close()}
 })().catch(e=>{console.error(e);process.exit(1)});

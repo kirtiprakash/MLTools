@@ -145,6 +145,7 @@ function rank(x,terms,query){
  let score=query&&name===query?100:0;
  if(query&&topic.startsWith(query+' '))score+=15;
  if(terms.includes('colab')&&x.url==='python-foundations.html')score+=20;
+ if((query==='deep learning'||query==='dl')&&x.url==='neural-networks.html')score+=20;
  for(const term of terms){
    const value=[name,topic,group].reduce((best,s,i)=>{
      const words=s.split(' '),weight=[12,9,2][i];
