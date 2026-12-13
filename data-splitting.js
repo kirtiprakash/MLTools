@@ -247,13 +247,13 @@ function buildCode(){
 '',
 '# Validation set can be used for model-selection decisions.',
 'pipeline.fit(X_train, y_train)',
-'print("Validation accuracy:", accuracy_score(y_val, pipeline.predict(X_val)).round(3))',
+'print("Validation accuracy:", round(accuracy_score(y_val, pipeline.predict(X_val)), 3))',
 '',
 '# After finalising K: refit on training + validation, evaluate test ONCE.',
 'from pandas import concat',
 'X_final = concat([X_train, X_val]); y_final = concat([y_train, y_val])',
 'pipeline.fit(X_final, y_final)',
-'print("Final test accuracy:", accuracy_score(y_test, pipeline.predict(X_test)).round(3))'
+'print("Final test accuracy:", round(accuracy_score(y_test, pipeline.predict(X_test)), 3))'
  ];
  $('python-code').textContent=snippet.join('\n');
  $('code-note').textContent='The app and Python both demonstrate '+s.method+' splitting. Python uses scikit-learn’s own random generator, so individual rows may be assigned differently from the browser even with the same seed; proportions and leakage safeguards remain comparable.';

@@ -63,6 +63,11 @@ for(const p of publishedLabs){
    assert.equal(await practical.locator('.ml-python-example pre').count(),await practical.locator('.ml-python-example').count(),p+' one code block per example');
    assert.equal(await practical.locator('.ml-python-example .ml-example-copy').count(),await practical.locator('.ml-python-example').count(),p+' one copy control per example');
    assert.equal(await practical.locator('.ml-python-notes').count(),1,p+' practical notes');
+   if(p==='data-splitting'||p==='knn'){
+     const snippet=await practical.locator('#python-code').textContent();
+     if(p==='knn')assert.match(snippet,/unknown = pd\.DataFrame\(\[\[[^\n]+\]\],/,p+' single-row query');
+     else for(const part of ['val','test'])assert.ok(snippet.includes('round(accuracy_score(y_'+part+', pipeline.predict(X_'+part+')), 3)'),p+' scalar accuracy');
+   }
    if(p==='linear-regression'){
      assert.equal(await practical.locator('.ml-python-example').count(),3);
      await practical.locator('details#python > summary').click();

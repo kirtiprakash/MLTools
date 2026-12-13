@@ -287,7 +287,7 @@ function updateCode(){
  "plt.title('Unseen test examples'); plt.show()",
  '',
  '# 5. Predict the point you placed on the graph.',
- "unknown = pd.DataFrame([["+fmt(query[0],3)+", "+fmt(query[1],3)+"],",
+ "unknown = pd.DataFrame([["+fmt(query[0],3)+", "+fmt(query[1],3)+"]],",
  "                       columns=['feature_1', 'feature_2'])",
  'print("Prediction for unknown point:", model.predict(unknown)[0])',
  "# Classes: 0 = "+c.classes[0]+"; 1 = "+c.classes[1],
