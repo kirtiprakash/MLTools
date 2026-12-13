@@ -34,6 +34,31 @@
     text-transform: uppercase;
   }
   .ml-bio { grid-column: 1 / -1; max-width: 74ch; }
+  .ml-profile-links {
+    grid-column: 1 / -1;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0 1.4rem;
+  }
+  body[data-ml-week] .ml-profile-links a[href] {
+    display: inline-flex;
+    align-items: center;
+    gap: .45rem;
+    min-height: 44px;
+    color: #79571e;
+    font-size: .9rem;
+    font-weight: 650;
+    line-height: 1.35;
+    text-decoration: none;
+  }
+  .ml-profile-links svg { flex: none; width: 1.15rem; height: 1.15rem; fill: #946c2e; }
+  body[data-ml-week] .ml-profile-links a:is(:hover, :focus-visible) {
+    color: var(--ml-navy);
+    text-decoration: underline;
+  }
+  @media (max-width: 650px) {
+    .ml-profile-links { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: .75rem; }
+  }
   .ml-contributor:first-child { grid-column: 1 / -1; }
   .ml-contributor + .ml-contributor { border-top: 1px solid var(--ml-border); padding-top: 1.25rem; }
   .ml-contributors > .ml-contributor:first-child h3 { font-size: 1.5rem; }
@@ -52,8 +77,8 @@
       row-gap: .5rem;
       align-content: center;
     }
-    .ml-contributor:first-child img { grid-row: 1 / 3; }
-    .ml-contributor:first-child .ml-bio { grid-column: 2; align-self: start; }
+    .ml-contributor:first-child img { grid-row: 1 / 4; }
+    .ml-contributor:first-child :is(.ml-bio, .ml-profile-links) { grid-column: 2; align-self: start; }
     .ml-contributor:first-child .ml-name { align-self: end; }
   }
   @media (max-width: 760px) {
@@ -77,6 +102,24 @@
           <p class="ml-role">Creator of MLTools</p>
         </div>
         <p class="ml-bio">Kirti is a Senior Lecturer in AI and Applications at Anglia Ruskin University. He created MLTools to help students with little or no background in maths or programming understand machine learning through interactive experiments.</p>
+        <div class="ml-profile-links" role="group" aria-label="Profile links">
+          <a href="https://www.aru.ac.uk/people/kirti-prakash">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 1 1 7v2h22V7L12 1ZM4 11h3v8H4zm6.5 0h3v8h-3zm6.5 0h3v8h-3zM2 20h20v2H2z"/></svg>
+            ARU profile
+          </a>
+          <a href="https://www.linkedin.com/in/kirtiprakash7">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path fill-rule="evenodd" d="M3 1h18a2 2 0 0 1 2 2v18a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V3a2 2 0 0 1 2-2Zm3 3a1.8 1.8 0 1 0 0 3.6A1.8 1.8 0 0 0 6 4ZM4.5 9h3v10.5h-3zM10 9h3v1.45c.6-1 1.7-1.75 3.35-1.75 3 0 3.95 1.8 3.95 4.7v6.1h-3.2v-5.4c0-1.6-.3-2.6-1.8-2.6-1.6 0-2.1 1.1-2.1 2.6v5.4H10z"/></svg>
+            LinkedIn
+          </a>
+          <a href="https://kirtiprakash.github.io/">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2 1 11h3v10h6v-7h4v7h6V11h3z"/></svg>
+            Personal homepage
+          </a>
+          <a href="https://scholar.google.de/citations?user=rHTbFIoAAAAJ&amp;hl=en">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M0 9.5 12 0l12 9.5-5.3 4.2a7 7 0 0 0-13.4 0Z"/><circle cx="12" cy="16.5" r="6.2"/></svg>
+            Google Scholar
+          </a>
+        </div>
       </article>
 
       <!-- Add up to four more profiles here by copying the article above.
