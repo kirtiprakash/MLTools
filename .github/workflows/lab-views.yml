@@ -1,0 +1,42 @@
+name: Refresh laboratory views
+on:
+  schedule:
+    - cron: '23 * * * *'
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - .github/workflows/lab-views.yml
+      - scripts/collect_lab_views.py
+      - ml-sidebar.js
+
+permissions:
+  contents: write
+concurrency: mltools-lab-views
+
+jobs:
+  snapshot:
+    if: github.repository == 'kirtiprakash/MLTools' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - name: Read counters and publish only the aggregate data
+        run: |
+          set -eu
+          snapshot="$RUNNER_TEMP/lab-views.json"
+          if git ls-remote --exit-code --heads origin refs/heads/lab-statistics; then
+            git fetch --depth=1 origin refs/heads/lab-statistics
+            git show FETCH_HEAD:lab-views.json > "$snapshot"
+            parent=$(git rev-parse FETCH_HEAD)
+          fi
+          python3 scripts/collect_lab_views.py "$snapshot"
+          if [ -n "${parent:-}" ]; then
+            git switch --create lab-statistics "$parent"
+          else
+            git switch --orphan lab-statistics
+          fi
+          cp "$snapshot" lab-views.json
+          git add lab-views.json
+          git -c user.name='github-actions[bot]' -c user.email='41898282+github-actions[bot]@users.noreply.github.com' commit -m 'Refresh lab page view totals'
+          git push origin HEAD:refs/heads/lab-statistics
