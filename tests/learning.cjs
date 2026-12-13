@@ -47,7 +47,7 @@ await btn('Save to notebook');await page.locator('.learn-reflect [role=status]')
 assert.ok(await page.evaluate(()=>!!JSON.parse(localStorage.getItem('mltools.study.v1.notebook'))[0].plot));
 const fan=await share();assert.ok(!Buffer.from(new URL(fan).searchParams.get('setup'),'base64').toString().includes('PRIVATE'));
 await page.goto(fan);assert.equal(await page.inputValue('#fan-temp'),'31');
-assert.equal(await page.locator('.learn-tools [role=status]').textContent(),'Shared settings loaded.');
+assert.equal(await page.locator('.learn-tools > [role=status]').textContent(),'Shared settings loaded.');
 await btn('My learning');await btn('Bookmarks');assert.equal(await page.locator('.learn-list a').count(),1);
 await btn('Notebook');assert.ok((await page.locator('.learn-list').innerText()).includes('PRIVATE PREDICTION'));
 for(const format of ['Markdown','JSON']){
