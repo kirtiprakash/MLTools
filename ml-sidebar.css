@@ -172,3 +172,7 @@ body.ml-learning-workspace section:has(> .ml-glossary){min-width:0;overflow-x:au
  body.ml-learning-workspace #ml-six-folds .math-card{overflow-x:auto}
  body.ml-learning-workspace #ml-six-folds .layout{grid-template-columns:minmax(0,1fr)!important}
 }
+@media(max-width:1099px){
+ body.ml-learning-workspace .ml-workspace-button span{display:none!important}
+ body.ml-learning-workspace .ml-workspace-button{justify-content:center}
+}

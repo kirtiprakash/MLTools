@@ -122,7 +122,7 @@ const topics={
  'probabilistic-networks':'boolean networks dynamic state transitions',
  'time-series':'forecasting trends forecast sequence time series arima dynamics',
  'causal-inference':'cause effect causality correlation confounders treatment',
- 'neural-networks':'nn deep learning dl deep neural network learn weights gradients backprop',
+ 'neural-networks':'deep learning nn dl deep neural network learn weights gradients backprop',
  'convolutional-learning':'deep learning cnn images computer vision convolutional neural networks classify images',
  'neural-sequences':'deep learning rnn recurrent neural networks sequences',
  'transformers':'deep learning transformer attention nlp language models',
@@ -136,7 +136,7 @@ const topics={
  'data-ethics-privacy':'bias ethics fairness privacy explainability discrimination',
  'model-comparison':'compare algorithms models capstone research experiments notebook validation benchmark choose best model'
 };
-const normalize=s=>s.toLowerCase().normalize('NFKD').replace(/neighbor/g,'neighbour')
+const normalize=s=>s.toLowerCase().normalize('NFKD').replace(/k[ -]+nn\b/g,'knn').replace(/neighbor/g,'neighbour')
  .replace(/([a-z])iz(e|ation)/g,'$1is$2').replace(/k[\s-]*means\b/g,'kmeans')
  .replace(/[^a-z0-9]+/g,' ').trim();
 const stop=new Set('i a an do does can should to and or for in of me how my is it the with want need what which find learn about lab labs show using use'.split(' '));
@@ -144,6 +144,7 @@ function rank(x,terms,query){
  const name=normalize(x.title),topic=normalize(x.keywords),group=normalize(x.group);
  let score=query&&name===query?100:0;
  if(query&&topic.startsWith(query+' '))score+=15;
+ if(terms.includes('colab')&&x.url==='python-foundations.html')score+=20;
  for(const term of terms){
    const value=[name,topic,group].reduce((best,s,i)=>{
      const words=s.split(' '),weight=[12,9,2][i];
