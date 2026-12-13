@@ -467,7 +467,7 @@ function setup(){
  const firstUnitId=unitGroups[0][0].id;
  if(saved.layout!==5&&!(previousCompleted.includes(firstUnitId)&&previousCompleted.includes('ml-activity-2-1')))completed.delete(firstUnitId);
  if(saved.last==='ml-activity-2-1'||saved.last==='ml-learning-roadmap'||saved.last==='ml-chapter-index')saved.last=firstUnitId;
- let selected=null,reading=false,renderingHash=false,redrawFrame=0;
+ let syncStudy=null,selected=null,reading=false,renderingHash=false,redrawFrame=0;
  function persist(){try{localStorage.setItem(storage,JSON.stringify({layout:5,last:selected?.id,completed:[...completed]}))}catch(_){}}
  function modeTo(which,remember=false){
    if(!course||!sidebar)return;
@@ -560,7 +560,7 @@ function setup(){
    readHint.textContent=reading?'All sections are visible for revision. Routed legacy activities keep their original controls.':'';
    prev.disabled=i<=0||reading;next.disabled=i>=allUnits.length-1||reading;
    done.disabled=reading;done.textContent=completed.has(selected.id)?'Completed ✓':'Mark complete';done.setAttribute('aria-pressed',String(completed.has(selected.id)));
-   controls.hidden=reading;
+   controls.hidden=reading;syncStudy?.();
    if(nextCourse?.classList.contains('ml-concept-bridge'))nextCourse.hidden=!(reading||selected.g===groups.length-1);
  }
  function mask(){
@@ -640,6 +640,13 @@ function setup(){
  const duplicateToggle=q('#ml-workspace-tools [aria-controls="ml-local-contents"]');if(duplicateToggle)duplicateToggle.hidden=true;
  const hash=location.hash.slice(1),initial=byTarget(targetFor(page==='svm'&&hash==='town'?'lift':hash))||allUnits.find(u=>u.id===saved.last)||unitGroups[0][0];
  select(initial,{navigate:false,scroll:false,route:true});if(hash)reveal(hash,true);
+ // Preserve the original workspace when optional study tools are unavailable.
+ function connectStudy(){
+   if(!window.MLToolsStudy||syncStudy)return;
+   syncStudy=window.MLToolsStudy({page,units:allUnits,select,current:()=>selected,reading:()=>reading,marker,controls,next,prev,done,navItems,update});
+ }
+ if(window.MLToolsStudy)connectStudy();
+ else window.addEventListener('ml-study-ready',connectStudy,{once:true});
  // Resume a saved SVM activity with its own router. Do not change model parameters.
  if(!hash&&page==='svm'&&initial.node.matches('.lesson')){window.history.replaceState(null,'','#'+initial.id);routeSVM(initial)}
 

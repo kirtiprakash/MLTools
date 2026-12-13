@@ -149,3 +149,34 @@ body.ml-learning-workspace>main :is(.scroll,.cap-scroll,.ml-table-scroll,.ml-sum
  body.ml-learning-workspace>header .hero>svg[aria-hidden="true"]{display:none}
 }
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto!important}}
+
+/* Keep plots, mathematical content and long option labels inside the column. */
+body.ml-learning-workspace .atlas-controls > label,
+body.ml-learning-workspace .atlas-controls select,
+body.ml-learning-workspace #ml-six-folds :is(.layout > *, .math-card, label, select, .controls, .plot, .panel){
+ min-width:0;max-width:100%;box-sizing:border-box
+}
+body.ml-learning-workspace #ml-six-folds :is(#r-evidence-answer,#fx,#plot),
+body.ml-learning-workspace .atlas-controls .atlas-select{width:100%;min-width:0!important;max-width:100%!important}
+body.ml-learning-workspace :is(.ml-glossary,math[display="block"]){max-width:100%;overflow-x:auto}
+body.ml-learning-workspace section:has(> .ml-glossary){min-width:0;overflow-x:auto}
+@media(max-width:900px){
+ body.ml-learning-workspace>header .ml-topline .ml-week{display:none!important}
+ body.ml-learning-workspace>header .ml-workspace-tools{margin-left:auto}
+ body.ml-learning-workspace #ml-six-folds :is(.layout,.math-grid,.math-cards,.grid):has(> .math-card,> div > #plot){grid-template-columns:minmax(0,1fr)!important}
+ body.ml-learning-workspace .atlas-controls{grid-template-columns:minmax(0,1fr)!important;flex-wrap:wrap}
+ body.ml-learning-workspace .atlas-controls label{width:100%;min-width:0!important}
+}
+@media(max-width:560px){
+ body.ml-learning-workspace main math{max-width:100%;overflow-x:auto}
+ body.ml-learning-workspace #ml-six-folds .math-card{overflow-x:auto}
+ body.ml-learning-workspace #ml-six-folds .layout{grid-template-columns:minmax(0,1fr)!important}
+}
+@media(max-width:1099px){
+ body.ml-learning-workspace .ml-workspace-button span{display:none!important}
+ body.ml-learning-workspace .ml-workspace-button{justify-content:center}
+}
+@media(max-width:480px){
+ body.ml-six-layout #ml-six-folds .ml-symbol-guide{grid-template-columns:minmax(0,1fr)!important}
+ body.ml-six-layout #ml-six-folds .ml-symbol-guide :is(dt,dd){min-width:0;white-space:normal!important;overflow-wrap:anywhere;grid-column:1;max-width:100%}
+}

@@ -16,6 +16,7 @@ jobs:
       - run: node tests/smoke.cjs
       - run: npm install --no-save playwright
       - run: npx playwright install --with-deps chromium
+      - run: node tests/learning.cjs
       - run: node tests/browser.cjs
   notebooks:
     runs-on: ubuntu-latest
@@ -30,5 +31,5 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: '3.11'
-      - run: python -m pip install "numpy<3" pandas matplotlib "scikit-learn>=1.4,<2" nbformat nbclient ipykernel
+      - run: python -m pip install "numpy<3" pandas matplotlib networkx "scikit-learn>=1.4,<2" nbformat nbclient ipykernel
       - run: python tests/check_notebooks.py

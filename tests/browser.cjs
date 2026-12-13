@@ -131,7 +131,7 @@ await page.goto(origin+'/optimisation.html#ml-quiz-fold');
 assert.equal(await page.locator('#ml-concept-bridge a[rel="next"]').getAttribute('href'),'reinforcement-learning.html');
 await page.setViewportSize({width:390,height:844});
 assert.ok(await page.locator('#ml-path-select').isVisible());
-await page.locator('#ml-sidebar').waitFor({state:'hidden'});
+await page.locator('#ml-sidebar[hidden]').waitFor({state:'attached'});
 assert.equal(await page.locator('.ml-sidebar-toggle').getAttribute('aria-expanded'),'false');
 console.log('Passed page continuity: remembered sidebar mode and parts, visible current link, conceptual bridges, reduced motion and mobile drawer.');
 
@@ -221,7 +221,7 @@ await page.locator('#cl-reset').click();
 let first=page.locator('#cl-steps-plot [data-centre="0"]');await first.scrollIntoViewIfNeeded();let c=await first.boundingBox();let before=await first.getAttribute('cx');await page.mouse.move(c.x+c.width/2,c.y+c.height/2);await page.mouse.down();await page.mouse.move(c.x+c.width/2+20,c.y+c.height/2+10,{steps:4});await page.mouse.up();assert.notEqual(await first.getAttribute('cx'),before,'centre drag');
 await page.locator('#cl-next').click();assert.ok((await page.locator('#cl-steps-out').innerText()).includes('Assigned'));await page.locator('#cl-next').click();assert.ok((await page.locator('#cl-steps-out').innerText()).includes('moved'));await page.locator('#cl-run').click();assert.ok((await page.locator('#cl-steps-out').innerText()).includes('Converged'));await page.locator('#cl-starts').click();assert.equal(await page.locator('#cl-starts-plot rect').count(),20);
 for(const mode of ['single','complete','average','ward']){await page.locator('#cl-hlink').selectOption(mode);for(let k=1;k<=6;k++){await page.locator('#cl-cut').fill(String(k));assert.ok((await page.locator('#cl-six-out').innerText()).startsWith(k+' groups'))}}
-await page.locator('#cl-db-mode').selectOption('clusters');await page.locator('#cl-db-point').selectOption('13');assert.ok((await page.locator('#cl-neighbours-out').innerText()).includes('Selected point 14'));
+await page.locator('#cl-db-mode').selectOption('clusters');await page.locator('#cl-db-point').selectOption({value:'13'});assert.ok((await page.locator('#cl-neighbours-out').innerText()).includes('Selected point 14'));
 await page.locator('#cl-eval-shape').selectOption('uniform');assert.equal(await page.locator('#cl-eval-table tbody tr').count(),7);
 await page.locator('#dataset').selectOption('cancer');await page.locator('#evaluate').click();assert.equal(await page.locator('#cl-public-metrics tbody tr').count(),7);await page.locator('#dataset').selectOption('iris');assert.equal(await page.locator('#cl-public-metrics tbody tr').count(),0);
 await page.setViewportSize({width:390,height:844});assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1),'clustering mobile overflow');await page.setViewportSize({width:1365,height:900});assert.deepEqual(errors,[],'clustering interaction errors');console.log('PASS clustering targeted controls, pointer drag, hierarchy and mobile layout');

@@ -50,7 +50,7 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: '3.11'
-      - run: python -m pip install 'numpy<2.3' 'scipy<1.16' 'scikit-learn>=1.5,<1.8' pandas matplotlib seaborn nbformat nbclient ipykernel ipywidgets umap-learn hdbscan
+      - run: python -m pip install 'numpy<2.3' 'scipy<1.16' 'scikit-learn>=1.5,<1.8' pandas matplotlib seaborn networkx nbformat nbclient ipykernel ipywidgets umap-learn hdbscan
       - run: python -m ipykernel install --user --name python3
       - run: python qa/site_audit.py notebooks --shard ${{ matrix.shard }} --shards 4
       - uses: actions/upload-artifact@v4
