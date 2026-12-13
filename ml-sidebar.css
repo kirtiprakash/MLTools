@@ -176,3 +176,7 @@ body.ml-learning-workspace section:has(> .ml-glossary){min-width:0;overflow-x:au
  body.ml-learning-workspace .ml-workspace-button span{display:none!important}
  body.ml-learning-workspace .ml-workspace-button{justify-content:center}
 }
+@media(max-width:480px){
+ body.ml-six-layout #ml-six-folds .ml-symbol-guide{grid-template-columns:minmax(0,1fr)!important}
+ body.ml-six-layout #ml-six-folds .ml-symbol-guide :is(dt,dd){min-width:0;white-space:normal!important;overflow-wrap:anywhere;grid-column:1;max-width:100%}
+}

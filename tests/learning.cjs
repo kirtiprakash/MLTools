@@ -34,7 +34,7 @@ assert.ok(await page.locator('#ml-start a[href="linear-regression.html"]').isVis
 for(const [q,url] of Object.entries({'KNN':'knn','k-NN':'knn','neighbors':'knn','svm':'svm','k-means':'clustering','kmeans':'clustering','deep learning':'neural-networks','ROC':'classification-evaluation','accuracy':'classification-evaluation','Colab':'python-foundations','how do I predict house prices':'linear-regression'})){
  await page.keyboard.press('Control+k');await page.locator('.ml-search-field').fill(q);
  assert.equal(await page.locator('.ml-search-result').first().getAttribute('href'),url+'.html',q);
- await page.keyboard.press('Escape');
+ await page.keyboard.press('Escape');await page.locator('.ml-search-dialog').waitFor({state:'hidden'});
 }
 console.log('Passed curriculum, pathways and search');
 await page.locator('#ml-start a.learn-primary').click();
@@ -68,7 +68,7 @@ await btn('View revision');assert.equal(await page.locator('.learn-list a[href*=
 await page.locator('.learn-list a[href*="review="]').first().click();
 await page.waitForFunction(()=>document.activeElement.classList.contains('ml-quiz-question'));
 await go('index.html');assert.ok((await page.locator('#ml-start a.learn-primary').getAttribute('href')).startsWith('classification-evaluation.html'));
-await btn('My learning');page.once('dialog',d=>d.accept());await btn('Clear learning data');await page.waitForSelector('#ml-start a.learn-primary[href="intelligence.html#automation"]');
+await btn('My learning');page.once('dialog',d=>d.accept());await btn('Clear learning data');await page.waitForSelector('#ml-start a.learn-primary[href="intelligence.html?route=quick#automation"]');
 console.log('Passed classroom sharing, notebook, exports, bookmarks, revision and clearing');
 await page.setViewportSize({width:390,height:844});
 for(const lab of labs){

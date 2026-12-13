@@ -64,6 +64,7 @@ const courses={
 };
 const labs=Object.fromEntries(window.MLToolsCurriculum.flatMap(g=>g.labs).filter(l=>l.url.endsWith('.html')).map(l=>[l.url.slice(0,-5),l.title]));
 const keys=Object.keys(labs);
+const firstLab='intelligence.html?route=quick#automation';
 const prefix='mltools.study.v1.', pathKey=k=>'mltools.path.v1.'+k, notesKey=prefix+'notebook';
 function get(key,fallback={}){
  try{return JSON.parse(localStorage.getItem(key))??fallback}catch{return fallback}
@@ -132,7 +133,7 @@ function myLearning(view='Progress'){
  const recent=keys.filter(k=>status(k).last).sort((a,b)=>(record(b).time||0)-(record(a).time||0));
  if(view==='Progress'){
   box.append(el('p',recent.filter(k=>status(k).finished).length+' of '+keys.length+' labs complete · '+recent.length+' visited'));
-  if(!recent.length)box.append(link('Start your first experiment','intelligence.html#automation'));
+  if(!recent.length)box.append(link('Start your first experiment',firstLab));
   for(const k of recent){
    const s=status(k);
    box.append(row(link(labs[k],resume(k,s.last)),el('small',s.completed+'/'+s.total+' completed'+(s.label?' · '+s.label:''))));
@@ -175,7 +176,7 @@ function refreshHome(){
  const start=$('#ml-start');if(!start)return;
  const k=keys.filter(k=>status(k).last).sort((a,b)=>(record(b).time||0)-(record(a).time||0))[0];
  const s=k&&status(k);
- const launch=link(k?'Continue learning':'Start your first experiment',k?resume(k,s.last):'intelligence.html#automation','learn-primary');
+ const launch=link(k?'Continue learning':'Start your first experiment',k?resume(k,s.last):firstLab,'learn-primary');
  const picker=choice('Find a lab by problem',[['','Find a lab by problem'],...problems.map(([goal,labs])=>[labs,goal])]);
  const links=row();links.setAttribute('aria-live','polite');
  picker.onchange=()=>{links.replaceChildren();if(picker.value)for(const k of picker.value.split(' '))links.append(link(labs[k],k+'.html'))};
@@ -194,7 +195,7 @@ function refreshHome(){
    for(const item of prior)req.append(link(labs[item],item+'.html'));
    meta.append(req);
   }else meta.append(el('small','No prior knowledge required'));
-  const progress=el('span',p.finished?'Complete':p.last?p.completed+'/'+p.total+' activities complete':'New');
+  const progress=el('span',p.finished?'Complete':p.last?p.completed+'/'+p.total+' activities complete':'Not started');
   meta.append(row(progress,bookmark(slug)));a.before(meta);
   if(p.last){a.firstChild.textContent=p.finished?'Revisit ':'Continue ';a.setAttribute('aria-label',a.firstChild.textContent+labs[slug])}
  }
@@ -368,7 +369,8 @@ function renderNotebook(box){
 }
 function reflection(k,u){
  const box=el('details',null,'learn-reflect learn-ui'),hint=el('summary','Predict and reflect');
- const question=u.id===courses[k][2][0]?courses[k][3]:'What do you expect to change in “'+u.label+'” if you vary just one setting?';
+ const question=u.id===courses[k][2][0]?courses[k][3]:
+  u.label.endsWith('?')?u.label:'Change one setting in this activity. What do you expect to happen, and why?';
  box.append(hint,el('p',question));
  const prompts=['I expect…','What changed? Record a value or a pattern.','Why did it happen?','What would you try next?'];
  const inputs=fields.map((name,i)=>{
@@ -439,7 +441,12 @@ function mount({page:k,units,select,current,reading,marker,controls,next,prev,do
  const check=units.find(u=>u.node.contains(quiz))||units.find(u=>u.g===4);
  const routes={quick:[first,practice[0]],guided:[first,...practice,check],deep:units};
  const chooser=choice('Learning route',[['quick','Quick start · 5–10 min'],['guided','Guided lab · '+estimate(k)+' min'],['deep','Deep dive · 60+ min']]);
- chooser.id='learn-route';chooser.value=Object.hasOwn(routes,record(k).route)?record(k).route:'deep';
+ const startURL=new URL(location.href);
+ const requested=startURL.searchParams.get('route')||record(k).route;
+ chooser.id='learn-route';chooser.value=Object.hasOwn(routes,requested)?requested:'deep';
+ if(startURL.searchParams.has('route')){
+  startURL.searchParams.delete('route');history.replaceState(history.state,'',startURL);
+ }
  const toolbar=el('div',null,'learn-tools learn-ui');
  const saved=bookmark(k);
  const actions=row(chooser,saved,button('My learning',()=>myLearning()),button('Share & teach',()=>share(current())));
@@ -454,13 +461,18 @@ function mount({page:k,units,select,current,reading,marker,controls,next,prev,do
  const bottom=row(reflect);bottom.classList.add('learn-ui','learn-record');controls.before(bottom);
  const route=()=>routes[chooser.value];
  const steps=()=>route().includes(current())?route():units;
+ let now;
+ const resumeRoute=button('Return to route',()=>select(route()[1],{navigate:true,scroll:true}));
+ toolbar.insertBefore(resumeRoute,message);
  function sync(){
   const u=current();if(!u)return;
   const index=route().indexOf(u),focused=!reading();
+  if(now!==u)message.textContent='';
+  now=u;resumeRoute.hidden=index>=0;
   toolbar.hidden=!focused;bottom.hidden=!focused||u.g!==1;
   if(!focused)return;
   const label=chooser.value==='quick'?'Overview and one experiment':chooser.value==='guided'?'Selected experiments and knowledge check':'All activities, maths and Python';
-  info.textContent=index<0?'Extra activity · Choose a route to return to its sequence.':label+' · '+(index+1)+' of '+route().length;
+  info.textContent=index<0?'Extra activity · All sections are available.':label+' · '+(index+1)+' of '+route().length;
   for(const [unit,item] of navItems)item.classList.toggle('learn-optional',!route().includes(unit));
   const seq=steps(),i=seq.indexOf(u);
   prev.disabled=i<=0;
