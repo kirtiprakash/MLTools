@@ -362,3 +362,19 @@ plot.addEventListener('pointerup',()=>dragging=false);
 plot.addEventListener('pointercancel',()=>dragging=false);
 window.addEventListener('resize',()=>{boundaryCache=null;render();renderValidation();});
 reset('flowers');
+
+// Recreate the query and added teaching examples after the seeded data and controls.
+window.MLToolsExperimentState={lab:{
+ save(){return [query,points.slice(dataset(type).length).map(p=>[p.x,p.y,p.label]),state.k]},
+ restore(extra){
+  if(!Array.isArray(extra))return false;
+  const [xy,added,k]=extra,[xmin,xmax,ymin,ymax]=CONFIG[type].range;
+  const valid=p=>Array.isArray(p)&&Number.isFinite(p[0])&&Number.isFinite(p[1])&&p[0]>=xmin&&p[0]<=xmax&&p[1]>=ymin&&p[1]<=ymax;
+  if(!valid(xy)||!Array.isArray(added)||added.length>120||!added.every(p=>valid(p)&&[0,1].includes(p[2])))return false;
+  const base=dataset(type);
+  if(!Number.isInteger(k)||k<1||k>base.length+added.length)return false;
+  points=base;serial=points.length;
+  for(const [x,y,label] of added)points.push({x,y,label,id:serial++});
+  query=xy.slice(0,2);state.k=k;$('k').max=points.length;$('k').value=k;version++;update();return true;
+ }
+}};

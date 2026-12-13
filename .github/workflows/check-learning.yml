@@ -13,4 +13,4 @@ jobs:
       - run: npm install --no-save playwright
       - run: npx playwright install --with-deps chromium
       - run: node tests/learning-review.cjs
-      - run: node tests/browser.cjs
+      - run: node tests/learning.cjs
