@@ -110,7 +110,8 @@ function makeBoundary(w,h,g){
  boundaryCache={key,canvas:c};return c;
 }
 function render(){
- const canvas=$('plot'),{ctx,w,h}=resizeCanvas(canvas),g=geometry(w,h),c=CONFIG[type];
+ const canvas=$('plot');if(!canvas.getBoundingClientRect().width||!canvas.getBoundingClientRect().height)return;
+ const {ctx,w,h}=resizeCanvas(canvas),g=geometry(w,h),c=CONFIG[type];
  ctx.clearRect(0,0,w,h);ctx.fillStyle='#fbfcfd';ctx.fillRect(0,0,w,h);
  if(state.boundary)ctx.drawImage(makeBoundary(w,h,g),0,0,w,h);
  ctx.font='12px system-ui,sans-serif';ctx.strokeStyle='#d6e0e5';ctx.lineWidth=1;
@@ -203,7 +204,8 @@ function looScores(){
  return looCache;
 }
 function renderValidation(){
- const cv=$('validation-plot'),{ctx,w,h}=resizeCanvas(cv),data=looScores();
+ const cv=$('validation-plot');if(!cv.getBoundingClientRect().width||!cv.getBoundingClientRect().height)return;
+ const {ctx,w,h}=resizeCanvas(cv),data=looScores();
  const s=data.scores,train=data.training,maxK=s.length;
  ctx.clearRect(0,0,w,h);ctx.fillStyle='#fff';ctx.fillRect(0,0,w,h);
  const l=49,r=18,t=24,b=47,bot=h-b;

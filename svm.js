@@ -828,7 +828,7 @@
     if(focus){$(current).querySelector("h2").focus({preventScroll:true});$(current).scrollIntoView({block:"start"})}
   }
   let resize;
-  window.addEventListener("resize",()=>{cancelAnimationFrame(resize);resize=requestAnimationFrame(()=>draws[current]())});
+  window.addEventListener("resize",()=>{cancelAnimationFrame(resize);resize=requestAnimationFrame(()=>{if($(current).getClientRects().length)draws[current]()})});
   window.addEventListener("hashchange",()=>show(true));
   changeScene(true);quiz();show(false);
 })();

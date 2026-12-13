@@ -116,6 +116,7 @@ def browser_audit():
                 try:
                     response = page.goto(base+name+".html", wait_until="load", timeout=45000)
                     page.wait_for_timeout(400)
+                    page.evaluate("() => window.MLToolsLabPath?.setReading(true)")
                     if not response or not response.ok:
                         errors.append("Navigation unsuccessful")
                     page.screenshot(path=str(screens / (name+"-"+device+".png")), timeout=30000, full_page=True, animations="disabled")

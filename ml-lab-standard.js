@@ -72,12 +72,12 @@ function setup(){
    if(relative&&/^(?:notebooks\/)?[A-Za-z0-9_.-]+\.ipynb$/.test(relative))notebooks.set(relative,relative);
  }
  const groups=[
- ['ml-opening-fold','Opening intro','What you will learn and why it matters.'],
- ['ml-summary-fold','Summary figure','The key idea in one visual overview.'],
- ['ml-interactive-fold','Interactive visual laboratory','Predict, change a control, observe and explain.'],
- ['ml-chapter-fold','Chapter guide / equations','The learning sequence, mathematical reasoning and further reading.'],
- ['ml-colab-fold','Colab','Reproduce the examples with Python, or download a notebook.'],
- ['ml-quiz-fold','Quiz','Check understanding, receive feedback and try again.']
+ ['ml-opening-fold','Introduction','What you will learn and why it matters.'],
+ ['ml-summary-fold','Visual overview','The key idea in one visual overview.'],
+ ['ml-interactive-fold','Interactive laboratory','Predict, change a control, observe and explain.'],
+ ['ml-chapter-fold','Mathematics','The learning sequence, mathematical reasoning and further reading.'],
+ ['ml-colab-fold','Python & Colab','Reproduce the examples with Python, or download a notebook.'],
+ ['ml-quiz-fold','Knowledge check','Check understanding, receive feedback and try again.']
  ];
  const hub=E('div','ml-six-folds');hub.id='ml-six-folds';
  const toolbar=E('div','ml-six-toolbar'),kicker=E('span','ml-six-kicker','LABORATORY GUIDE');
@@ -196,31 +196,218 @@ function setup(){
  }links.append(list);chapter.prepend(links);
  // Original navigator contains no other course content after the move.
  if(oldShell)oldShell.remove();
- // Generated older opening button previously assumed the next direct sibling was an experiment.
- for(const b of qa('.ml-opening-jump',intro)){b.onclick=()=>{folds[2].open=true;folds[2].scrollIntoView({block:'start'});folds[2].querySelector('summary').focus({preventScroll:true})}}
- body.classList.add('ml-six-layout');
- function redraw(){requestAnimationFrame(()=>{window.dispatchEvent(new Event('resize'))})}
- const sync=()=>{expand.disabled=folds.every(f=>f.open);collapse.disabled=folds.every(f=>!f.open)};
- for(const f of folds){
-   f.open=false;
-   f.addEventListener('toggle',()=>{sync();if(f.open)redraw()})
+
+ // One adaptive sidebar, one visible learning activity. Original DOM nodes and bound handlers
+ // remain mounted; navigation never clones a control, rebuilds a quiz or reloads a notebook.
+ body.classList.add('ml-six-layout','ml-path-mode');
+ toolbar.remove();
+ const labels=groups.map(g=>g[1]),sidebar=q('#ml-sidebar'),course=q('.ml-sidebar-content',sidebar||document);
+ const title=q('header h1')?.textContent?.trim()||document.title.split('|')[0].trim();
+ const unitGroups=groups.map(()=>[]),allUnits=[],registered=new Set(),rootMap=new Map();
+ const headingOf=node=>{
+   const h=node.matches('details')?q(':scope > summary',node):q(':scope > h2,:scope > h3,:scope > .dr-group-title',node)||q('h2,h3',node);
+   return h?.textContent?.trim().replace(/\s+/g,' ')||'';
+ };
+ function ensureId(node,g,n){
+   if(node.id)return node.id;
+   const id='ml-activity-'+(g+1)+'-'+n;node.id=id;return id
  }
- expand.onclick=()=>{folds.forEach(f=>f.open=true);sync();redraw()};
- collapse.onclick=()=>{folds.forEach(f=>f.open=false);sync();hub.scrollIntoView({block:'start'})};
- sync();
- // Hash navigation and existing chapter buttons open *all* ancestors, including nested optional sections.
+ function register(g,root,node,label,whole=false){
+   if(registered.has(node))return;
+   const n=unitGroups[g].length+1,id=ensureId(node,g,n);
+   const unit={g,root,node,id,label:label||headingOf(node)||labels[g],whole,number:n};
+   registered.add(node);unitGroups[g].push(unit);allUnits.push(unit);rootMap.set(node,unit);
+ }
+ // Split independent nested labs, not shared control/plot pairs. The parent introduction,
+ // context, and controls outside the selected sub-lab stay visible.
+ const nestedSelector=[
+ '.ml-neural-experiment','.mla-lab','.r-lab','.intel-core-activity','.intel-activity',
+ '.dr-group > section[id]','.dr-group > details','.mlx-extensions > section[id]',
+ '#ml-public.ml-chapter-support > section[id]','#experiments > section[id]',
+ '#intel-further > details[id]','#intel-further > section[id]'
+ ].join(',');
+ const helpers='.ml-six-chapter-index,.ml-chapter-guide,.ml-activities,nav,.ml-six-svm-resume';
+ for(let g=0;g<panels.length;g++){
+   const panel=panels[g],roots=[...panel.children];
+   if(g===0||g===1||g===4){
+     register(g,panel,panel,labels[g],true);continue;
+   }
+   for(const root of roots){
+     if(root.matches(helpers))continue;
+     // Keep a quiz form intact. A legacy SVM lesson is independently routed by its own script.
+     const nested=g===2&&!root.matches('.lesson')?qa(nestedSelector,root).filter(n=>headingOf(n)):g===3&&root.matches('.dr-group')?qa(':scope > section[id],:scope > details',root).filter(n=>headingOf(n)):[];
+     const independent=nested.filter(n=>!nested.some(p=>p!==n&&p.contains(n)));
+     if(independent.length>=2){
+       for(const n of independent)register(g,root,n,headingOf(n));
+     }else{
+       const name=headingOf(root);
+       if(name||root.id)register(g,root,root,name||labels[g]);
+     }
+   }
+   if(!unitGroups[g].length)register(g,panel,panel,labels[g],true);
+ }
+ // Include the original chapter guide as a discrete destination rather than repeating it
+ // above every mathematical chapter.
+ const index=q('.ml-six-chapter-index',panels[3]);
+ if(index){const helpersNodes=[...panels[3].children].filter(n=>n.matches(helpers));
+   const guideRoot=E('div','ml-path-guide-root');guideRoot.id='ml-chapter-index';
+   panels[3].prepend(guideRoot);helpersNodes.forEach(n=>guideRoot.append(n));
+   register(3,guideRoot,guideRoot,'Chapter guide');
+   const u=unitGroups[3].pop();unitGroups[3].unshift(u);
+ }
+ unitGroups.forEach((units,g)=>units.forEach((u,i)=>u.number=i+1));
+ allUnits.splice(0,allUnits.length,...unitGroups.flat());
+ const local=E('div','ml-path-local');local.id='ml-path-local';local.setAttribute('aria-label','Laboratory activity navigation');
+ const mode=E('div','ml-path-switch'),labMode=E('button','ml-path-switch-button','This lab'),courseMode=E('button','ml-path-switch-button','All laboratories');
+ labMode.type=courseMode.type='button';mode.append(labMode,courseMode);
+ const sideMenu=q('.ml-sidebar-menu',sidebar||document);
+ if(course&&sideMenu){sideMenu.insertBefore(mode,course);course.after(local)}
+ const back=E('a','ml-path-back','← Curriculum overview');back.href='index.html'+(q('.ml-sidebar-part.is-current',sidebar||document)?.dataset.part?'#'+q('.ml-sidebar-part.is-current',sidebar||document).dataset.part:'');
+ local.append(back,E('div','ml-path-local-kicker','CURRENT LABORATORY'),E('div','ml-path-lab-title',title));
+ const nav=E('nav','ml-path-nav');nav.setAttribute('aria-label','Six learning sections');local.append(nav);
+ const navRows=[],navItems=new Map();
+ function button(cls,text){const b=E('button',cls,text);b.type='button';return b}
+ const storage='mltools.path.v1.'+page;
+ let saved={};try{saved=JSON.parse(localStorage.getItem(storage)||'{}')||{}}catch(_){}
+ const completed=new Set(Array.isArray(saved.completed)?saved.completed.filter(x=>typeof x==='string'):[]);
+ let selected=null,reading=false,renderingHash=false,redrawFrame=0;
+ function persist(){try{localStorage.setItem(storage,JSON.stringify({last:selected?.id,completed:[...completed]}))}catch(_){}}
+ function modeTo(which){
+   if(!course||!sidebar)return;
+   const isLab=which==='lab';
+   sidebar.classList.toggle('ml-path-sidebar-lab',isLab);body.classList.toggle('ml-path-course-mode',!isLab);
+   course.hidden=isLab;local.hidden=!isLab;
+   labMode.setAttribute('aria-pressed',String(isLab));courseMode.setAttribute('aria-pressed',String(!isLab));
+   const summary=q('.ml-sidebar-menu > summary',sidebar);if(summary)summary.textContent=isLab?'Laboratory navigation':'Course navigation';
+ }
+ labMode.onclick=()=>modeTo('lab');courseMode.onclick=()=>modeTo('course');modeTo('lab');
+ for(let g=0;g<groups.length;g++){
+   const row=E('div','ml-path-nav-group'),top=button('ml-path-group','');
+   top.dataset.group=String(g);top.setAttribute('aria-expanded','false');
+   top.append(E('span','ml-path-num',String(g+1).padStart(2,'0')),E('span','ml-path-group-label',labels[g]),E('span','ml-path-arrow',''));
+   const list=E('div','ml-path-subnav');list.hidden=true;list.id='ml-path-subnav-'+g;top.setAttribute('aria-controls',list.id);
+   for(const u of unitGroups[g]){
+     const b=button('ml-path-item','');b.dataset.unit=u.id;
+     const check=E('span','ml-path-dot','');check.setAttribute('aria-hidden','true');
+     b.append(check,E('span','ml-path-item-label',(g+1)+'.'+u.number+' '+u.label));b.onclick=()=>select(u,{navigate:true,scroll:true});list.append(b);navItems.set(u,b);
+   }
+   top.onclick=()=>select(unitGroups[g][0],{navigate:true,scroll:true});
+   row.append(top,list);nav.append(row);navRows.push({top,list})
+ }
+ const progress=E('div','ml-path-progress');const progressLabel=E('p','ml-path-progress-label','');
+ const bar=document.createElement('progress');bar.max=allUnits.length;bar.value=0;bar.setAttribute('aria-label','Activities marked complete');
+ progress.append(E('small','','LEARNING PROGRESS'),bar,progressLabel);local.append(progress);
+ // Sticky selector is available whenever a permanent sidebar is not available. Native optgroups
+ // provide an accessible, scrollable list of the individual experiments and chapters on phones.
+ const strip=E('div','ml-path-strip');strip.id='ml-path-strip';
+ const stripRow=E('div','ml-path-strip-row'),where=E('div','ml-path-where');
+ const groupLabel=E('span','ml-path-current-group'),activityLabel=E('span','ml-path-current-activity');
+ where.append(groupLabel,activityLabel);
+ const chooserWrap=E('div','ml-path-chooser'),label=E('label','ml-path-select-label','Go to activity'),chooser=E('select','ml-path-select');chooser.id='ml-path-select';label.htmlFor=chooser.id;
+ for(let g=0;g<groups.length;g++){const optgroup=document.createElement('optgroup');optgroup.label=String(g+1).padStart(2,'0')+' · '+labels[g];for(const u of unitGroups[g]){const opt=E('option','',unitGroups[g].length===1?labels[g]:(g+1)+'.'+u.number+' '+u.label);opt.value=u.id;optgroup.append(opt)}chooser.append(optgroup)}
+ chooserWrap.append(label,chooser);
+ const readButton=button('ml-path-button ml-path-reading','Reading mode'),readHint=E('span','ml-path-reading-hint','');
+ readButton.setAttribute('aria-pressed','false');
+ stripRow.append(where,chooserWrap,readButton);strip.append(stripRow,readHint);
+ const marker=E('div','ml-path-location');marker.id='ml-path-location';marker.setAttribute('aria-live','polite');
+ const controls=E('div','ml-path-controls');const prev=button('ml-path-button ml-path-prev','← Previous'),done=button('ml-path-button ml-path-complete','Mark complete'),next=button('ml-path-button ml-path-next','Next →');
+ done.setAttribute('aria-pressed','false');controls.append(prev,done,next);
+ hub.before(strip);hub.before(marker);hub.after(controls);
+ const allRoots=panels.map(p=>[...p.children]);
+ const nestedNodes=allUnits.filter(u=>!u.whole&&u.node!==u.root);
+ function clearMasks(){for(const roots of allRoots)for(const r of roots)r.classList.remove('ml-path-hidden');for(const u of nestedNodes)u.node.classList.remove('ml-path-hidden')}
+ function redraw(){
+   cancelAnimationFrame(redrawFrame);redrawFrame=requestAnimationFrame(()=>window.dispatchEvent(new Event('resize')));
+ }
+ function update(){
+   const count=allUnits.filter(u=>completed.has(u.id)).length,groupsDone=unitGroups.filter(a=>a.every(u=>completed.has(u.id))).length;
+   bar.value=count;progressLabel.textContent=groupsDone+' of 6 sections complete · '+count+'/'+allUnits.length+' activities';
+   for(let i=0;i<navRows.length;i++){
+     const active=selected?.g===i&&!reading;navRows[i].top.classList.toggle('is-current',active);navRows[i].top.setAttribute('aria-expanded',String(active));navRows[i].list.hidden=!active;
+   }
+   for(const [u,b] of navItems){const active=u===selected&&!reading;b.classList.toggle('is-current',active);b.classList.toggle('is-complete',completed.has(u.id));if(active)b.setAttribute('aria-current','step');else b.removeAttribute('aria-current')}
+   if(!selected)return;
+   const i=allUnits.indexOf(selected),many=unitGroups[selected.g].length>1;
+   chooser.value=selected.id;groupLabel.textContent=String(selected.g+1).padStart(2,'0')+' · '+labels[selected.g];
+   activityLabel.textContent=many?selected.label: title;
+   marker.textContent=reading?'Reading mode · all six sections':labels[selected.g]+' / '+(many?selected.number+' of '+unitGroups[selected.g].length+' · '+selected.label:'Activity 1 of 1')+' · '+groupsDone+'/6 sections complete';
+   readButton.textContent=reading?'Focused mode':'Reading mode';readButton.setAttribute('aria-pressed',String(reading));
+   readHint.textContent=reading?'All sections are visible for revision. Routed legacy activities keep their original controls.':'';
+   prev.disabled=i<=0||reading;next.disabled=i>=allUnits.length-1||reading;
+   done.disabled=reading;done.textContent=completed.has(selected.id)?'Completed ✓':'Mark complete';done.setAttribute('aria-pressed',String(completed.has(selected.id)));
+   controls.hidden=reading;
+ }
+ function mask(){
+   clearMasks();
+   for(let g=0;g<folds.length;g++){folds[g].open=true;folds[g].classList.toggle('ml-path-active',g===selected?.g)}
+   if(reading||!selected)return;
+   if(!selected.whole){
+     for(const r of allRoots[selected.g])if(r!==selected.root)r.classList.add('ml-path-hidden');
+     for(const u of nestedNodes)if(u.root===selected.root&&u!==selected)u.node.classList.add('ml-path-hidden');
+   }
+   openAncestors(selected.node);
+ }
+ // Keep SVM's pre-existing routed lesson controller in charge of the lesson's hidden state.
+ // It also redraws when given the actual lesson hash. The native quiz's state is untouched.
+ function routeSVM(u){
+   if(page!=='svm'||!u.node.matches('.lesson'))return;
+   if(location.hash!=='#'+u.id)return;
+   renderingHash=true;window.dispatchEvent(new HashChangeEvent('hashchange'));renderingHash=false;
+ }
+ function select(u,opts={}){
+   if(!u)return;
+   reading=false;selected=u;body.classList.remove('ml-path-reading-mode');body.classList.add('ml-path-mode');
+   if(opts.navigate&&location.hash!=='#'+u.id)history.pushState(null,'','#'+encodeURIComponent(u.id));
+   mask();if(opts.navigate||opts.route)routeSVM(u);update();persist();redraw();
+   if(opts.scroll)requestAnimationFrame(()=>{marker.scrollIntoView({block:'start',behavior:'auto'});const h=headingOf(u.node)?q('h2,h3',u.node):null;if(h){h.tabIndex=-1;h.focus({preventScroll:true})}});
+ }
+ function setReading(on){
+   reading=Boolean(on);body.classList.toggle('ml-path-reading-mode',on);body.classList.toggle('ml-path-mode',!on);mask();update();redraw()
+ }
+ readButton.onclick=()=>setReading(!reading);chooser.onchange=()=>select(allUnits.find(u=>u.id===chooser.value),{navigate:true,scroll:true});
+ prev.onclick=()=>select(allUnits[allUnits.indexOf(selected)-1],{navigate:true,scroll:true});
+ next.onclick=()=>select(allUnits[allUnits.indexOf(selected)+1],{navigate:true,scroll:true});
+ done.onclick=()=>{if(completed.has(selected.id))completed.delete(selected.id);else completed.add(selected.id);persist();update()};
+ // Existing links (including intra-lesson anchors and chapter-guide buttons) reveal the unit
+ // containing their destination before native or legacy scroll/route handlers run.
+ function byTarget(target){
+   if(!target)return null;
+   let best=null;
+   for(const u of allUnits){if(u.node===target||u.node.contains(target)){if(!best||best.node.contains(u.node))best=u}}
+   if(best)return best;
+   const f=target.closest?.('.ml-six-fold'),g=folds.indexOf(f);
+   if(g>=0){return unitGroups[g].find(u=>u.root===target||u.root.contains(target)||target.contains(u.node))||unitGroups[g][0]}
+   return null
+ }
+ function targetFor(id){try{return document.getElementById(decodeURIComponent(id))}catch(_){return null}}
  function reveal(id,scroll=false){
-   if(!id)return;let target;try{target=document.getElementById(decodeURIComponent(id))}catch(_){return}
-   if(!target)return;openAncestors(target);redraw();
+   if(!id)return;
+   if(page==='svm'&&id==='town')id='lift';
+   const target=targetFor(id);if(!target)return;
+   const u=byTarget(target);
+   if(u&&!reading)select(u,{navigate:false,route:false,scroll:false});
+   openAncestors(target);
    if(scroll)requestAnimationFrame(()=>target.scrollIntoView({block:'start',behavior:'auto'}));
  }
  document.addEventListener('click',ev=>{
    const a=ev.target.closest?.('[data-ml-jump],[data-mlx-jump],[data-intel-open],a[href^="#"]');
-   if(!a)return;const id=a.dataset.mlJump||a.dataset.mlxJump||a.dataset.intelOpen||a.getAttribute('href')?.slice(1);
-   if(id)reveal(id,false);
+   if(!a)return;
+   const id=a.dataset.mlJump||a.dataset.mlxJump||a.dataset.intelOpen||a.getAttribute('href')?.slice(1);if(id)reveal(id,false);
  },true);
- window.addEventListener('hashchange',()=>reveal(location.hash.slice(1),true));
- if(location.hash)reveal(location.hash.slice(1),true);
+ window.addEventListener('hashchange',()=>{if(!renderingHash)reveal(location.hash.slice(1),true)});
+ window.addEventListener('popstate',()=>{if(!renderingHash){if(location.hash)reveal(location.hash.slice(1),false);else if(!reading)select(unitGroups[0][0],{})}});
+ for(const b of qa('.ml-opening-jump',intro))b.onclick=()=>select(unitGroups[2][0],{navigate:true,scroll:true});
+ // Expose a simple reading-mode toggle for print, accessibility and automated regression tests.
+ window.MLToolsLabPath={setReading,select:id=>{const u=allUnits.find(x=>x.id===id);if(u)select(u,{navigate:true,scroll:false})},units:allUnits.map(u=>({id:u.id,group:u.g,label:u.label}))};
+ // The previous "Contents" control opened a duplicate floating navigation tree. The adaptive
+ // sidebar and sticky selector replace it; search and focus mode remain unchanged.
+ const duplicate=q('#ml-local-contents');if(duplicate)duplicate.hidden=true;
+ const duplicateToggle=q('#ml-workspace-tools [aria-controls="ml-local-contents"]');if(duplicateToggle)duplicateToggle.hidden=true;
+ const hash=location.hash.slice(1),initial=byTarget(targetFor(page==='svm'&&hash==='town'?'lift':hash))||allUnits.find(u=>u.id===saved.last)||unitGroups[0][0];
+ select(initial,{navigate:false,scroll:false,route:true});if(hash)reveal(hash,true);
+ // Resume a saved SVM activity with its own router. Do not change model parameters.
+ if(!hash&&page==='svm'&&initial.node.matches('.lesson')){history.replaceState(null,'','#'+initial.id);routeSVM(initial)}
+
 }
 if(document.readyState==='complete')setup();else document.addEventListener('DOMContentLoaded',setup,{once:true});
 })();

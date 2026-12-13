@@ -5,29 +5,49 @@ const server=http.createServer((req,res)=>{let u=new URL(req.url,'http://localho
 (async()=>{await new Promise(r=>server.listen(0,'127.0.0.1',r));let origin='http://127.0.0.1:'+server.address().port;const b=await chromium.launch({headless:true});try{
 const page=await b.newPage({viewport:{width:1365,height:900}});await page.route('**/*',r=>r.request().url().startsWith(origin)?r.continue():r.abort());let errors=[];page.on('pageerror',e=>errors.push(e.message));
 
-async function gotoExpanded(url,opts){const r=await page.goto(url,opts);const expand=page.locator('.ml-six-action').filter({hasText:'Expand all'});if(await expand.count()&&await expand.isEnabled())await expand.click();return r}
+async function gotoExpanded(url,opts){const r=await page.goto(url,opts);await page.evaluate(()=>window.MLToolsLabPath?.setReading(true));return r}
 const publishedLabs=["intelligence","data-splitting","knn","linear-regression","logistic-regression","bayesian-learning","classification-evaluation","regularisation","decision-trees","ensemble-learning","svm","gaussian-processes","clustering","probabilistic-clustering","dimensionality-reduction","anomaly-detection","graph-learning","probabilistic-graphical-models","probabilistic-networks","hidden-markov-models","time-series","causal-inference","neural-networks","convolutional-learning","neural-sequences","transformers","representation-learning","knowledge-graphs","generative-models","foundation-models","knowledge-grounded-ai","optimisation","reinforcement-learning","data-ethics-privacy","model-comparison"];
 for(const p of publishedLabs){
-  for(const width of [1365,390]){
-    errors=[];await page.setViewportSize({width,height:900});
-    await page.goto(origin+'/'+p+'.html',{waitUntil:'domcontentloaded'});
-    const folds=page.locator('#ml-six-folds > details.ml-six-fold');
-    assert.equal(await folds.count(),6,p+' six sections');
-    assert.deepEqual(await folds.locator(':scope > summary .ml-six-title').allTextContents(),['Opening intro','Summary figure','Interactive visual laboratory','Chapter guide / equations','Colab','Quiz'],p+' order');
-    assert.equal(await page.locator('#ml-six-folds > details[open]').count(),0,p+' default closed');
-    for(const f of await folds.all()){await f.locator(':scope > summary').click();assert.ok(await f.locator(':scope > .ml-six-content').isVisible(),p+' expands');await f.locator(':scope > summary').click();assert.equal(await f.getAttribute('open'),null,p+' collapses')}
-    await folds.nth(1).locator('summary').first().click();
-    assert.ok(await folds.nth(1).locator('svg').count()>=1,p+' summary figure');
-    await folds.nth(4).locator('summary').first().click();
-    assert.ok(await folds.nth(4).locator('a[href*="colab.research.google.com/github/"]').count()>=1,p+' Colab');
-    assert.equal(await folds.nth(5).locator('form[data-ml-quiz] fieldset').count(),10,p+' quiz preserved');
-    const bounds=await page.locator('#ml-six-folds').boundingBox();assert.ok(bounds.x>=-1&&bounds.x+bounds.width<=width+1,p+' layout width '+width);
-    assert.deepEqual(errors,[],p+' JS errors');
-  }
-  console.log('PASS six-section layout',p);
+ for(const width of [1365,390]){
+   errors=[];await page.setViewportSize({width,height:900});
+   await page.goto(origin+'/'+p+'.html',{waitUntil:'domcontentloaded'});
+   const hub=page.locator('#ml-six-folds');await hub.waitFor();
+   assert.equal(await hub.locator(':scope > details.ml-six-fold').count(),6,p+' six sections');
+   const units=await page.evaluate(()=>window.MLToolsLabPath.units);
+   assert.deepEqual([...new Set(units.map(u=>u.group))],[0,1,2,3,4,5],p+' group order');
+   assert.equal(await hub.locator(':scope > details:visible').count(),1,p+' single section');
+   assert.equal(await page.locator('#ml-path-select').isVisible(),width===390||await page.locator('#ml-sidebar').isHidden(),p+' mobile / collapsed selector');
+   for(let g=0;g<6;g++){
+      const u=units.find(u=>u.group===g);
+      if(width===390){await page.locator('#ml-path-select').selectOption(u.id)}
+      else {await page.evaluate(id=>window.MLToolsLabPath.select(id),u.id)}
+      assert.equal(await hub.locator(':scope > details:visible').count(),1,p+' section isolation');
+      assert.equal(await hub.locator(':scope > details.ml-path-active').getAttribute('data-lab-section'),String(g+1),p+' active group');
+   }
+   assert.ok(await hub.locator('#ml-summary-fold svg').count()>=1,p+' summary');
+   assert.ok(await hub.locator('#ml-colab-fold a[href*="colab.research.google.com/github/"]').count()>=1,p+' Colab');
+   assert.equal(await hub.locator('#ml-quiz-fold form[data-ml-quiz] fieldset').count(),10,p+' quiz');
+   await page.locator('.ml-path-reading').click();
+   assert.equal(await hub.locator(':scope > details:visible').count(),6,p+' reading mode');
+   await page.locator('.ml-path-reading').click();
+   assert.equal(await hub.locator(':scope > details:visible').count(),1,p+' restore focused');
+   const bounds=await hub.boundingBox();assert.ok(bounds.x>=-1&&bounds.x+bounds.width<=width+1,p+' width '+width);
+   await page.evaluate(()=>new Promise(r=>requestAnimationFrame(()=>requestAnimationFrame(r))));
+   assert.deepEqual(errors,[],p+' JS errors');
+ }
+ console.log('PASS adaptive lab workspace',p);
 }
 await page.setViewportSize({width:1365,height:900});
-console.log('Passed all 35 six-section desktop/mobile layouts.');
+await page.goto(origin+'/neural-networks.html#experiment-1');
+await page.locator('#experiment-1').waitFor();assert.ok(!(await page.locator('#experiment-2').isVisible()));
+const weight=page.locator('#experiment-1 input[type=range]').first();await weight.fill('2.5');const value=await weight.inputValue();
+const units=await page.evaluate(()=>window.MLToolsLabPath.units.filter(u=>u.group===2));
+assert.equal(units.length,2);
+await page.locator('.ml-path-next').click();assert.ok(await page.locator('#experiment-2').isVisible());assert.ok(!(await page.locator('#experiment-1').isVisible()));
+await page.locator('.ml-path-prev').click();assert.equal(await weight.inputValue(),value);
+await page.locator('.ml-path-complete').click();assert.equal(await page.locator('.ml-path-complete').getAttribute('aria-pressed'),'true');
+await page.goto(origin+'/neural-networks.html');assert.ok(await page.locator('#experiment-1').isVisible());assert.equal(await page.locator('.ml-path-complete').getAttribute('aria-pressed'),'true');
+console.log('Passed all 35 adaptive desktop/mobile workspaces, ANN state retention and local resume.');
 
 
 
@@ -74,5 +94,5 @@ await page.locator('#dataset').selectOption('cancer');await page.locator('#evalu
 await page.setViewportSize({width:390,height:844});assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1),'clustering mobile overflow');await page.setViewportSize({width:1365,height:900});assert.deepEqual(errors,[],'clustering interaction errors');console.log('PASS clustering targeted controls, pointer drag, hierarchy and mobile layout');
 await gotoExpanded(origin+'/reinforcement-learning.html');assert.equal(await page.locator('.ml-chapter-guide .ml-guide-grid button').count(),7);assert.equal(await page.locator('#ml-check form[data-ml-quiz] fieldset').count(),10);assert.ok((await page.locator('#r-shape-out').innerText()).includes('Same episode count'));assert.ok((await page.locator('#r-transfer-out').innerText()).includes('Frozen policies'));await page.locator('[data-r-action="1"]').click();assert.ok((await page.locator('#r-manual-out').innerText()).includes('steps 1'));await page.locator('#r-actor-run').click();assert.ok((await page.locator('#r-actor-out').innerText()).includes('Trials 50'));await page.locator('#r-evidence-answer').selectOption('0');await page.locator('#r-evidence-check').click();assert.ok((await page.locator('#r-evidence-out').innerText()).includes('Correct.'));await page.locator('#r-slip').fill('80');assert.ok((await page.locator('#r-transfer-out').innerText()).includes('80%'));await page.locator('#r-terminal').selectOption('1');assert.ok((await page.locator('#r-update-out').innerText()).includes('no future'));await gotoExpanded(origin+'/ensemble-learning.html');await page.locator('#rf-go').click();assert.ok((await page.locator('#forest-diagnostics .mla-result').innerText()).includes('OOB coverage'));
 await page.setViewportSize({width:390,height:844});await gotoExpanded(origin+'/index.html');assert.equal(await page.locator('.ml-part:not(#beyond) .ready').count(),35);assert.equal(await page.locator('#capstone a[href="model-comparison.html"]').count(),1);assert.equal(await page.locator('.ml-ref-entry').count(),0);await gotoExpanded(origin+'/resources.html');assert.equal(await page.locator('a#references').getAttribute('href'),'references.html');await page.locator('a#references').click();await page.waitForURL('**/references.html');assert.equal(await page.locator('#references .ml-ref-entry').count(),135);await page.locator('#ml-ref-search').fill('Tang');assert.equal(await page.locator('#references .ml-ref-entry:not([hidden])').count(),1);await page.locator('#ml-ref-search').fill('');await page.locator('#ml-ref-collapse').click();assert.equal(await page.locator('#references .ml-ref-group[open]').count(),0);await page.locator('#ml-ref-expand').click();assert.equal(await page.locator('#references .ml-ref-group[open]').count(),9);await gotoExpanded(origin+'/index.html#references');await page.waitForURL('**/references.html');
-await page.setViewportSize({width:1365,height:900});await gotoExpanded(origin+'/model-comparison.html');assert.equal(await page.locator('div.ml-chapter-guide .ml-guide-grid button[data-ml-jump]').count(),7);assert.equal(await page.locator('nav.ml-chapter-guide').count(),0);assert.equal(await page.locator('.ml-guide-grid button span').count(),7);assert.equal(await page.locator('.ml-guide-grid button span').first().innerText(),'01');if(await page.locator('#ml-chapter-fold').getAttribute('open')===null)await page.locator('#ml-chapter-fold > summary').click();let guideBox=await page.locator('.ml-chapter-guide').boundingBox();assert.ok(guideBox.x>20&&guideBox.width<=1181);await page.locator('[data-ml-jump="comparison"]').click();assert.ok(await page.locator('#comparison').evaluate(e=>Math.abs(e.getBoundingClientRect().top)<50));await page.locator('#cap-run').click();await page.locator('#cap-results').waitFor({state:'visible',timeout:30000});assert.equal(await page.locator('#cap-table tbody tr').count(),6);assert.ok((await page.locator('#cap-explanation').innerText()).includes('Record #'));await page.locator('#cap-test').click();assert.ok((await page.locator('#cap-test-output').innerText()).includes('Locked:'));assert.ok(await page.locator('#cap-run').isDisabled());await page.locator('#cap-reset').click();await page.locator('#cap-task').selectOption('regression');await page.locator('#cap-size').selectOption('.5');await page.locator('#cap-run').click();await page.locator('#cap-results').waitFor({state:'visible',timeout:30000});assert.equal(await page.locator('#cap-table tbody tr').count(),6);assert.ok((await page.locator('#cap-table').innerText()).includes('MAE'));console.log('Passed browser smoke, capstone and mobile homepage checks.');
+await page.setViewportSize({width:1365,height:900});await gotoExpanded(origin+'/model-comparison.html');assert.equal(await page.locator('div.ml-chapter-guide .ml-guide-grid button[data-ml-jump]').count(),7);assert.equal(await page.locator('nav.ml-chapter-guide').count(),0);assert.equal(await page.locator('.ml-guide-grid button span').count(),7);assert.equal(await page.locator('.ml-guide-grid button span').first().innerText(),'01');if(await page.locator('#ml-chapter-fold').getAttribute('open')===null)await page.locator('#ml-chapter-fold').evaluate(e=>e.open=true);let guideBox=await page.locator('.ml-chapter-guide').boundingBox();assert.ok(guideBox.x>20&&guideBox.width<=1181);await page.locator('[data-ml-jump="comparison"]').click();assert.ok(await page.locator('#comparison').evaluate(e=>Math.abs(e.getBoundingClientRect().top)<50));await page.locator('#cap-run').click();await page.locator('#cap-results').waitFor({state:'visible',timeout:30000});assert.equal(await page.locator('#cap-table tbody tr').count(),6);assert.ok((await page.locator('#cap-explanation').innerText()).includes('Record #'));await page.locator('#cap-test').click();assert.ok((await page.locator('#cap-test-output').innerText()).includes('Locked:'));assert.ok(await page.locator('#cap-run').isDisabled());await page.locator('#cap-reset').click();await page.locator('#cap-task').selectOption('regression');await page.locator('#cap-size').selectOption('.5');await page.locator('#cap-run').click();await page.locator('#cap-results').waitFor({state:'visible',timeout:30000});assert.equal(await page.locator('#cap-table tbody tr').count(),6);assert.ok((await page.locator('#cap-table').innerText()).includes('MAE'));console.log('Passed browser smoke, capstone and mobile homepage checks.');
 }finally{await b.close();server.close()}})().catch(e=>{console.error(e);server.close();process.exitCode=1});
