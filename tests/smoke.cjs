@@ -50,7 +50,7 @@ for(const slug of summaryLabs){
 }
 console.log('Passed nine Part VI static summary plates, accessible SVGs and marker references.');
 
-for(const p of ["intelligence","data-splitting","knn","linear-regression","logistic-regression","bayesian-learning","classification-evaluation","regularisation","decision-trees","ensemble-learning","svm","gaussian-processes","clustering","probabilistic-clustering","dimensionality-reduction","anomaly-detection","graph-learning","probabilistic-graphical-models","probabilistic-networks","hidden-markov-models","time-series","causal-inference","neural-networks","convolutional-learning","neural-sequences","transformers","representation-learning","knowledge-graphs","generative-models","foundation-models","knowledge-grounded-ai","optimisation","reinforcement-learning","data-ethics-privacy","model-comparison"]){const html=read(p+'.html');assert.ok(html.includes('ml-lab-standard.js?v=6')&&html.includes('ml-lab-standard.css?v=5'),p+' five-section assets');}
+for(const p of ["intelligence","data-splitting","knn","linear-regression","logistic-regression","bayesian-learning","classification-evaluation","regularisation","decision-trees","ensemble-learning","svm","gaussian-processes","clustering","probabilistic-clustering","dimensionality-reduction","anomaly-detection","graph-learning","probabilistic-graphical-models","probabilistic-networks","hidden-markov-models","time-series","causal-inference","neural-networks","convolutional-learning","neural-sequences","transformers","representation-learning","knowledge-graphs","generative-models","foundation-models","knowledge-grounded-ai","optimisation","reinforcement-learning","data-ethics-privacy","model-comparison"]){const html=read(p+'.html');assert.ok(html.includes('ml-lab-standard.js?v=7')&&html.includes('ml-lab-standard.css?v=6'),p+' five-section assets');}
 console.log('All 35 published laboratories load the shared layout.');
 
 assert.ok(read('ml-lab-standard.js').includes('window.MLToolsLabPath')&&read('ml-lab-standard.js').includes('ml-path-select'));console.log('Adaptive lab workspace assets present.');
@@ -82,6 +82,8 @@ console.log('Passed research engine numerical, deterministic, partition separati
 const continuitySource=read('ml-sidebar.js');
 const bridgeData=JSON.parse(continuitySource.slice(continuitySource.indexOf('const bridges=')+14,continuitySource.indexOf(';\nconst idx=allLabs.findIndex')));
 assert.equal(Object.keys(bridgeData).length,35);assert.equal(new Set(Object.values(bridgeData)).size,35);
-for(const [url,bridge] of Object.entries(bridgeData)){assert.ok(bridge.length>60,url);const html=read(url);assert.ok(html.includes('ml-sidebar.js?v=7')&&html.includes('ml-sidebar.css?v=7')&&html.includes('ml-lab-standard.js?v=6'),url+' continuity assets')}
+for(const [url,bridge] of Object.entries(bridgeData)){assert.ok(bridge.length>60,url);const html=read(url);assert.ok(html.includes('ml-sidebar.js?v=7')&&html.includes('ml-sidebar.css?v=7')&&html.includes('ml-lab-standard.js?v=7'),url+' continuity assets')}
 assert.ok(read('ml-sidebar.css').includes('@view-transition{navigation:auto}')&&read('ml-sidebar.css').includes('@view-transition{navigation:none}'));
 console.log('Passed all 35 conceptual bridge and shared transition asset checks.');
+
+assert.ok(read('ml-lab-standard.js').includes("top.classList.add('ml-path-leaf')"));console.log('Single-activity navigation uses direct destinations.');

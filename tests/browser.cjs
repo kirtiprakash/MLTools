@@ -15,6 +15,20 @@ for(const p of publishedLabs){
    assert.equal(await hub.locator(':scope > details.ml-six-fold').count(),5,p+' five sections');
    const units=await page.evaluate(()=>window.MLToolsLabPath.units);
    assert.deepEqual([...new Set(units.map(u=>u.group))],[0,1,2,3,4],p+' group order');
+   const navigation=await page.locator('.ml-path-nav-group').evaluateAll(rows=>rows.map(row=>{const b=row.querySelector('.ml-path-group');return {single:b.classList.contains('ml-path-leaf'),expanded:b.hasAttribute('aria-expanded'),controls:b.hasAttribute('aria-controls'),arrow:!!b.querySelector('.ml-path-arrow'),children:row.querySelectorAll('.ml-path-item').length,lists:row.querySelectorAll('.ml-path-subnav').length}}));
+   assert.equal(navigation.length,5,p+' five sidebar groups');
+   for(let g=0;g<5;g++){
+      const count=units.filter(u=>u.group===g).length,r=navigation[g],single=count===1;
+      assert.equal(r.single,single,p+' direct single-activity group '+g);
+      assert.equal(r.expanded,!single,p+' disclosure semantics '+g);
+      assert.equal(r.controls,!single,p+' disclosure controls '+g);
+      assert.equal(r.arrow,!single,p+' chevron only for multi-activity groups '+g);
+      assert.equal(r.children,single?0:count,p+' no redundant child '+g);
+      assert.equal(r.lists,single?0:1,p+' no redundant list '+g);
+   }
+   assert.equal(await page.locator('#ml-path-select > option').count(),navigation.filter(r=>r.single).length,p+' mobile direct destinations');
+   assert.equal(await page.locator('#ml-path-select > optgroup').count(),navigation.filter(r=>!r.single).length,p+' mobile grouped destinations');
+
    assert.equal(await hub.locator(':scope > details:visible').count(),1,p+' single section');
    const glance=page.locator('#ml-lab-at-a-glance');assert.equal(await glance.count(),1,p+' one overview');
    assert.equal(await page.locator('#ml-learning-roadmap,.ml-path-roadmap,.ml-roadmap-side').count(),0,p+' no redundant roadmap');

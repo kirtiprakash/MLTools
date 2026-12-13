@@ -452,17 +452,26 @@ function setup(){
    if(isLab)sidebar.scrollTop=0;else continuity?.restore();
  }
  labMode.onclick=()=>modeTo('lab',true);courseMode.onclick=()=>modeTo('course',true);modeTo(window.MLToolsSidebarContinuity?.mode||'lab');
+ // A single activity is a direct destination, not an expandable group.
  for(let g=0;g<groups.length;g++){
-   const row=E('div','ml-path-nav-group'),top=button('ml-path-group','');
-   top.dataset.group=String(g);top.setAttribute('aria-expanded','false');
-   top.append(E('span','ml-path-num',String(g+1).padStart(2,'0')),E('span','ml-path-group-label',labels[g]),E('span','ml-path-arrow',''));
+   const row=E('div','ml-path-nav-group'),top=button('ml-path-group',''),units=unitGroups[g],single=units.length===1;
+   top.dataset.group=String(g);
+   top.append(E('span','ml-path-num',String(g+1).padStart(2,'0')),E('span','ml-path-group-label',labels[g]));
+   top.onclick=()=>select(units[0],{navigate:true,scroll:true});
+   if(single){
+     top.classList.add('ml-path-leaf');top.dataset.unit=units[0].id;
+     const tick=E('span','ml-path-leaf-check','✓');tick.setAttribute('aria-hidden','true');top.append(tick);
+     navItems.set(units[0],top);
+     row.append(top);nav.append(row);navRows.push({top,list:null});
+     continue;
+   }
+   top.setAttribute('aria-expanded','false');top.append(E('span','ml-path-arrow',''));
    const list=E('div','ml-path-subnav');list.hidden=true;list.id='ml-path-subnav-'+g;top.setAttribute('aria-controls',list.id);
-   for(const u of unitGroups[g]){
+   for(const u of units){
      const b=button('ml-path-item','');b.dataset.unit=u.id;
      const check=E('span','ml-path-dot','');check.setAttribute('aria-hidden','true');
      b.append(check,E('span','ml-path-item-label',(g+1)+'.'+u.number+' '+u.label));b.onclick=()=>select(u,{navigate:true,scroll:true});list.append(b);navItems.set(u,b);
    }
-   top.onclick=()=>select(unitGroups[g][0],{navigate:true,scroll:true});
    row.append(top,list);nav.append(row);navRows.push({top,list})
  }
  const progress=E('div','ml-path-progress');const progressLabel=E('p','ml-path-progress-label','');
@@ -475,7 +484,7 @@ function setup(){
  const groupLabel=E('span','ml-path-current-group'),activityLabel=E('span','ml-path-current-activity');
  where.append(groupLabel,activityLabel);
  const chooserWrap=E('div','ml-path-chooser'),label=E('label','ml-path-select-label','Go to activity'),chooser=E('select','ml-path-select');chooser.id='ml-path-select';label.htmlFor=chooser.id;
- for(let g=0;g<groups.length;g++){const optgroup=document.createElement('optgroup');optgroup.label=String(g+1).padStart(2,'0')+' · '+labels[g];for(const u of unitGroups[g]){const opt=E('option','',unitGroups[g].length===1?labels[g]:(g+1)+'.'+u.number+' '+u.label);opt.value=u.id;optgroup.append(opt)}chooser.append(optgroup)}
+ for(let g=0;g<groups.length;g++){const units=unitGroups[g],heading=String(g+1).padStart(2,'0')+' · '+labels[g];if(units.length===1){const opt=E('option','',heading);opt.value=units[0].id;chooser.append(opt);continue;}const optgroup=document.createElement('optgroup');optgroup.label=heading;for(const u of units){const opt=E('option','',(g+1)+'.'+u.number+' '+u.label);opt.value=u.id;optgroup.append(opt)}chooser.append(optgroup)}
  chooserWrap.append(label,chooser);
  const readButton=button('ml-path-button ml-path-reading','Reading mode'),readHint=E('span','ml-path-reading-hint','');
  readButton.setAttribute('aria-pressed','false');
@@ -495,14 +504,14 @@ function setup(){
    bar.value=count;progressLabel.textContent=groupsDone+' of '+groups.length+' sections complete · '+count+'/'+allUnits.length+' activities';
 
    for(let i=0;i<navRows.length;i++){
-     const active=selected?.g===i&&!reading;navRows[i].top.classList.toggle('is-current',active);navRows[i].top.setAttribute('aria-expanded',String(active));navRows[i].list.hidden=!active;
+     const active=selected?.g===i&&!reading,row=navRows[i];row.top.classList.toggle('is-current',active);if(row.list){row.top.setAttribute('aria-expanded',String(active));row.list.hidden=!active;}
    }
-   for(const [u,b] of navItems){const active=u===selected&&!reading;b.classList.toggle('is-current',active);b.classList.toggle('is-complete',completed.has(u.id));if(active)b.setAttribute('aria-current','step');else b.removeAttribute('aria-current')}
+   for(const [u,b] of navItems){const active=u===selected&&!reading,complete=completed.has(u.id);b.classList.toggle('is-current',active);b.classList.toggle('is-complete',complete);if(active)b.setAttribute('aria-current','step');else b.removeAttribute('aria-current');if(b.classList.contains('ml-path-leaf'))b.setAttribute('aria-label',String(u.g+1).padStart(2,'0')+' '+labels[u.g]+(complete?', completed':''));}
    if(!selected)return;
    const i=allUnits.indexOf(selected),many=unitGroups[selected.g].length>1;
    chooser.value=selected.id;groupLabel.textContent=String(selected.g+1).padStart(2,'0')+' · '+labels[selected.g];
    activityLabel.textContent=many?selected.label: title;
-   marker.textContent=reading?'Reading mode · all five sections':labels[selected.g]+' / '+(many?selected.number+' of '+unitGroups[selected.g].length+' · '+selected.label:'Activity 1 of 1')+' · '+groupsDone+'/'+groups.length+' sections complete';
+   marker.textContent=reading?'Reading mode · all five sections':labels[selected.g]+(many?' / '+selected.number+' of '+unitGroups[selected.g].length+' · '+selected.label:'')+' · '+groupsDone+'/'+groups.length+' sections complete';
    readButton.textContent=reading?'Focused mode':'Reading mode';readButton.setAttribute('aria-pressed',String(reading));
    readHint.textContent=reading?'All sections are visible for revision. Routed legacy activities keep their original controls.':'';
    prev.disabled=i<=0||reading;next.disabled=i>=allUnits.length-1||reading;

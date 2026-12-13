@@ -277,3 +277,9 @@ body.ml-six-layout button.ml-glance-begin{display:block!important;box-sizing:bor
 body.ml-six-layout .ml-glance :focus-visible{outline:2px solid #1769aa!important;outline-offset:2px}
 @media(max-width:600px){body.ml-six-layout dl.ml-glance-anatomy-grid,body.ml-six-layout ul.ml-glance-outcome-list,.ml-glance-connections{grid-template-columns:minmax(0,1fr)}.ml-glance-idea{font-size:.96rem}.ml-glance-anatomy-cell{padding:10px}.ml-glance-vocabulary>div,.ml-glance-depths>div{grid-template-columns:minmax(0,1fr);gap:3px}.ml-glance-extras{gap:6px}.ml-path-strip-row{flex-wrap:nowrap!important}.ml-path-strip-row>.ml-path-chooser{flex:1;min-width:0}.ml-path-strip-tools{flex:none}}
 @media print{.ml-glance-begin{display:none!important}}
+
+
+/* Single-activity sections are direct links in the learning hierarchy. */
+.ml-path-leaf-check{flex:none;width:13px;margin-right:1px;text-align:center;color:#087c69;font:700 .76rem/1 system-ui,sans-serif;visibility:hidden}
+.ml-path-leaf.is-complete .ml-path-leaf-check{visibility:visible}
+body.ml-six-layout button.ml-path-group.ml-path-leaf.is-current{background:#e2ece8!important;color:#075b4c!important;box-shadow:inset 3px 0 #c7a64b!important;font-weight:650!important}

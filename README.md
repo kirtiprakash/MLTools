@@ -21,3 +21,5 @@ All 35 published laboratories share five learning sections: Lab at a glance, Int
 
 ## Page continuity
 Published laboratories and the curriculum use native same-origin CSS view transitions (180 ms) where supported, with ordinary navigation elsewhere and reduced-motion support. Activity selection uses a short 120 ms opacity change without replacing experiment DOM. The current tab remembers sidebar mode, expanded curriculum parts and course scroll offset; the current laboratory is kept in view when needed. The mobile drawer still closes when navigating. Each published laboratory has a concise conceptual bridge and previous/next published-lab links at the end of Knowledge check or in reading mode; planned modules remain accessible through the curriculum. No router, library, prefetch, artificial navigation delay or new website tab is required.
+
+Single-activity sections use a single selectable sidebar row without an expandable duplicate. Multi-activity sections retain their nested navigation. The mobile selector uses direct options for single destinations and labelled groups for multiple activities; completion and saved activity IDs are unchanged.
