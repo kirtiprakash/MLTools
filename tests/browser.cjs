@@ -50,6 +50,25 @@ for(const p of publishedLabs){
       assert.equal(await hub.locator(':scope > details.ml-path-active').getAttribute('data-lab-section'),String(g+1),p+' active group');
    }
    assert.ok(await hub.locator('#ml-summary-fold svg').count()>=1,p+' summary');
+   await page.evaluate(id=>window.MLToolsLabPath.select(id),units.find(u=>u.group===3).id);
+   const practical=hub.locator('#ml-colab-fold .ml-six-content');
+   assert.equal(await practical.locator(':scope > *').count(),1,p+' one Python practical');
+   assert.deepEqual(await practical.locator('h2').allTextContents(),['Open or download a notebook'],p+' one notebook heading');
+   assert.equal(await practical.locator('.ml-python-task > p').count(),1,p+' one notebook task');
+   assert.equal(await practical.locator('.ml-notebook-sources,.tag,.mlx-kicker,.r-tag,.ml-visual-kicker').count(),0,p+' no legacy notebook headings or links');
+   const downloads=await practical.locator('a[download]').evaluateAll(links=>links.map(a=>a.href));
+   assert.equal(downloads.length,new Set(downloads).size,p+' no duplicate downloads');
+   assert.equal(downloads.length,await practical.locator('.ml-six-notebook-list li').count(),p+' one download per notebook');
+   assert.equal(await practical.locator('.ml-python-example[open]').count(),0,p+' examples initially collapsed');
+   assert.equal(await practical.locator('.ml-python-example pre').count(),await practical.locator('.ml-python-example').count(),p+' one code block per example');
+   assert.equal(await practical.locator('.ml-python-example .ml-example-copy').count(),await practical.locator('.ml-python-example').count(),p+' one copy control per example');
+   assert.equal(await practical.locator('.ml-python-notes').count(),1,p+' practical notes');
+   if(p==='linear-regression'){
+     assert.equal(await practical.locator('.ml-python-example').count(),3);
+     await practical.locator('details#python > summary').click();
+     assert.ok(await practical.locator('#copy').isVisible()&&await practical.locator('#code').isVisible());
+     await practical.locator('details#python > summary').click();
+   }
    assert.ok(await hub.locator('#ml-colab-fold a[href*="colab.research.google.com/github/"]').count()>=1,p+' Colab');
    const notebooks=await hub.locator('.ml-six-notebook-list li').evaluateAll(rows=>rows.map(row=>{
      const link=row.querySelector('a[download]');

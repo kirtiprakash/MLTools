@@ -142,7 +142,9 @@ function setup(){
  // Extract only known independent sections. Keep mixed interactive lessons intact so local controls,
  // derivations and their event handlers stay together; the chapter guide links into them.
  const chapterIds=new Set(['reading','historical-perspective','ml-limitations','ml-deeper','ml-original-review','math','mathematics','distance','choose-k','bias','cv','features','validation','paradigms','distributions','estimation','advanced','graphical','probabilistic','ev-framework','ev-metrics','ev-statistics','ad-benchmarks','bridge','eth-objectives','eth-oversight','limitations','dr-foundations']);
- const pythonIds=new Set(['python','ml-python','colab-practical','logistic-python','reproducible']);
+ // Each lab supplies one practical. Move it intact, including live code and its copy controls.
+ const practical=q('section.ml-six-notebooks');
+ if(practical)colab.append(practical);
  const reviewIds=new Set(['quiz','questions','practice','challenge','knowledge-check','ml-check']);
  const specificInteractive=new Set(['visual-laboratory','introductory-experiment','applied-practice','advanced-methods','ml-public','experiments','public-data','comparison','preprocessing','playground','cross-validation','leakage','lab','intel-further']);
  const quizBlocks=[];
@@ -173,7 +175,7 @@ function setup(){
    if(e===originalIntro||e===originalSummary||e.parentElement===intro||e.parentElement===visual)return;
    if(e.matches('script,style,noscript,.ml-workspace-breadcrumb,.ml-workspace-next,.ml-svm-guide,.ml-activities,.ml-chapter-guide,nav,.ml-svm-kicker'))return;
    if(e.matches('.ml-chapter-support')&&!e.id){for(const child of [...e.children])classify(child);if(!e.children.length)e.remove();return}
-   if(e.id==='optional-python'){colab.append(e);return}
+   if(e===practical)return;
    if(e===quizSection||(quizSection&&e.contains(quizSection))||reviewIds.has(e.id)&&!((page==='svm'&&e.id==='challenge'))){
      // A large mixed container is not a quiz; only lift the actual assessment subsection.
      if(quizSection&&e.contains(quizSection)&&e!==quizSection&&!e.matches('.intel-revision')&&e.children.length>1){
@@ -181,7 +183,6 @@ function setup(){
        if(!e.textContent.trim()&&!e.querySelector('input,button,svg,canvas')){e.remove();return}
      }else{quizBlocks.push(e);return}
    }
-   if(pythonIds.has(e.id)){colab.append(e);return}
    if(e.id==='next'||e.matches('.intel-next')){chapter.append(e);return}
    if(e.matches('.pv-chapter')||mathIds.has(e.id)||e.id==='math'||e.id==='mathematics'){chapter.append(e);return}
    if(specificInteractive.has(e.id)||e.matches('.lesson,.activity,.ml-advanced-lab,.mla,.mlx-extensions,.dr-group:not(#dr-foundations)')||e.querySelector('input[type="range"],canvas,select,button:not([data-ml-jump]):not(.ml-opening-jump),[data-advanced-lab],[data-applied],iframe')){
@@ -193,9 +194,6 @@ function setup(){
    chapter.append(e);
  }
  for(const e of sources)classify(e);
- // Intelligence's optional notebook was inside a mixed block; move that existing details only.
- const intelPython=q('#optional-python');if(intelPython&&!colab.contains(intelPython))colab.append(intelPython);
- for(const id of pythonIds){const e=document.getElementById(id);if(e&&!colab.contains(e)&&(!quizSection||!e.contains(quizSection)))colab.append(e)}
  // Preserve the original primary quiz first, with legacy revision questions following.
  if(quizSection&&!assessment.contains(quizSection)){
    const containing=quizBlocks.find(e=>e===quizSection||e.contains(quizSection));
@@ -211,9 +209,10 @@ function setup(){
  }
  for(const e of oldActivities)if(!interactive.contains(e)&&!chapter.contains(e)){e.open=false;chapter.append(e)}
  for(const nav of oldNav)if(nav.isConnected)chapter.append(nav);
- // Provide one clear resource shelf for the actual notebooks; existing full Python sections are retained.
- if(notebooks.size){
-   const shelf=E('section','ml-six-notebooks');shelf.append(E('h2','','Open or download a notebook'),E('p','','In Colab, run the cells in order. If Colab is unavailable, download the notebook and use Jupyter locally.'));
+ // Enhance the no-script links once, including additional notebooks linked from the experiments.
+ const sourcesRow=practical&&q(':scope > .ml-notebook-sources',practical);
+ if(sourcesRow&&notebooks.size){
+   const instructions=E('p','ml-notebook-help','Run the cells in order in Colab, or download the notebook and open it in Jupyter.');
    const ul=E('ul','ml-six-notebook-list');
    const primary=[...notebooks.keys()].filter(file=>!companions.has(file));
    const extras=[...companions.keys()].filter(file=>notebooks.has(file));
@@ -228,7 +227,26 @@ function setup(){
      b.href=file;b.download=notebooks.get(file);
      b.setAttribute('aria-label','Download .ipynb – '+label);
      links.append(a,b);li.append(name,links);ul.append(li)
-   }shelf.append(ul);colab.prepend(shelf)
+   }
+   if(extras.length)instructions.prepend('Start with the first notebook. ');
+   sourcesRow.replaceWith(instructions,ul);
+   for(const example of qa('.ml-python-example',practical)){
+     const code=q('pre',example);
+     if(!code)continue;
+     // The CSV examples have their own handlers bound to the live experiment.
+     let copy=q('button',example);
+     if(!copy){
+       copy=E('button','','Copy Python code');copy.type='button';
+       copy.onclick=async()=>{
+         try{await navigator.clipboard.writeText(code.textContent);copy.textContent='Copied'}
+         catch{copy.textContent='Select the code below to copy it'}
+         setTimeout(()=>{copy.textContent='Copy Python code'},2500)
+       };
+       code.before(copy)
+     }
+     copy.classList.add('ml-example-copy');
+     copy.setAttribute('aria-live','polite');
+   }
  }
  // A single roadmap will replace the visible legacy navigation. Keep the original
  // routing nodes mounted, out of the reading surface, for scripts such as the SVM router.
@@ -258,15 +276,8 @@ function setup(){
    }
    legacy.append(nav);
  }
- // Some advanced lessons have an inline chapter list plus a real notebook description.
- // Remove only the redundant list and keep the substantive notebook information.
+ // The workspace navigation already lists the chapters.
  for(const toc of qa('.pv-toc',hub))toc.remove();
- for(const d of qa('details',hub)){
-   const sum=q(':scope > summary',d);
-   if(sum&&/^Chapter guide and Python notebook$/i.test(sum.textContent.trim())){
-     sum.textContent='Notebook and practical notes';colab.append(d)
-   }
- }
  for(const node of qa('.ml-six-svm-resume',interactive))node.remove();
  if(resources.size)intro.append(background);
  // The old chapter guide may contain the original mathematics jump. Use it if needed,
