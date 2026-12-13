@@ -446,6 +446,7 @@ function mount({page:k,units,select,current,reading,marker,controls,next,prev,do
  chooser.id='learn-route';chooser.value=Object.hasOwn(routes,requested)?requested:'deep';
  if(startURL.searchParams.has('route')){
   startURL.searchParams.delete('route');history.replaceState(history.state,'',startURL);
+  requestAnimationFrame(()=>marker.scrollIntoView({block:'start'}));
  }
  const toolbar=el('div',null,'learn-tools learn-ui');
  const saved=bookmark(k);

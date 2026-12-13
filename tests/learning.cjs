@@ -5,7 +5,7 @@ const server=http.createServer((req,res)=>{const p=path.resolve(root,'.'+new URL
 (async()=>{
 await new Promise(r=>server.listen(0,'127.0.0.1',r));const origin='http://127.0.0.1:'+server.address().port,b=await chromium.launch();
 try{
-const page=await b.newPage({viewport:{width:1365,height:900}});
+const page=await b.newPage({reducedMotion:'reduce',viewport:{width:1365,height:900}});
 await page.route('**/*',r=>r.request().url().startsWith(origin)?r.continue():r.abort());page.on('pageerror',e=>console.log('pageerr',page.url(),e.message.slice(0,110)));
 const errors=[];page.on('pageerror',e=>errors.push(e.message));
 page.setDefaultTimeout(6500);
@@ -36,6 +36,9 @@ for(const [q,url] of Object.entries({'KNN':'knn','k-NN':'knn','neighbors':'knn',
  assert.equal(await page.locator('.ml-search-result').first().getAttribute('href'),url+'.html',q);
  await page.keyboard.press('Escape');await page.locator('.ml-search-dialog').waitFor({state:'hidden'});
 }
+await page.keyboard.press('Control+k');await page.locator('.ml-search-field').fill('KNN Colab');
+assert.equal(await page.locator('.ml-search-result').first().getAttribute('href'),'knn.html#ml-colab-fold');
+await page.keyboard.press('Escape');
 console.log('Passed curriculum, pathways and search');
 await page.locator('#ml-start a.learn-primary').click();
 await page.waitForSelector('#learn-route');
