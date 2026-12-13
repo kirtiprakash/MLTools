@@ -275,7 +275,7 @@ function setup(){
    const h=q(':scope > h2',root);
    if(h&&/^(Where next\?|Continue learning|Bring learning and decision-making together)$/i.test(h.textContent.trim()))onwardBody.append(root);
  }
- const nextCourse=q(':scope > .ml-workspace-next',main);if(nextCourse)onwardBody.append(nextCourse);
+ const nextCourse=q(':scope > .ml-workspace-next',main);if(nextCourse){if(nextCourse.classList.contains('ml-concept-bridge'))nextCourse.hidden=true;else onwardBody.append(nextCourse)}
  const seenNext=new Set();for(const a of qa('a[href]',onwardBody)){const href=a.getAttribute('href');if(seenNext.has(href))a.remove();else seenNext.add(href)}
  if(furtherBody.children.length)supplement.append(further);
  if(onwardBody.children.length)supplement.append(onward);
@@ -439,15 +439,19 @@ function setup(){
  if(saved.last==='ml-activity-2-1'||saved.last==='ml-learning-roadmap'||saved.last==='ml-chapter-index')saved.last=firstUnitId;
  let selected=null,reading=false,renderingHash=false,redrawFrame=0;
  function persist(){try{localStorage.setItem(storage,JSON.stringify({layout:5,last:selected?.id,completed:[...completed]}))}catch(_){}}
- function modeTo(which){
+ function modeTo(which,remember=false){
    if(!course||!sidebar)return;
+   const continuity=window.MLToolsSidebarContinuity;
+   if(remember)continuity?.save();
    const isLab=which==='lab';
    sidebar.classList.toggle('ml-path-sidebar-lab',isLab);body.classList.toggle('ml-path-course-mode',!isLab);
    course.hidden=isLab;local.hidden=!isLab;
    labMode.setAttribute('aria-pressed',String(isLab));courseMode.setAttribute('aria-pressed',String(!isLab));
    const summary=q('.ml-sidebar-menu > summary',sidebar);if(summary)summary.textContent=isLab?'Laboratory navigation':'Course navigation';
+   if(remember)continuity?.setMode(which);
+   if(isLab)sidebar.scrollTop=0;else continuity?.restore();
  }
- labMode.onclick=()=>modeTo('lab');courseMode.onclick=()=>modeTo('course');modeTo('lab');
+ labMode.onclick=()=>modeTo('lab',true);courseMode.onclick=()=>modeTo('course',true);modeTo(window.MLToolsSidebarContinuity?.mode||'lab');
  for(let g=0;g<groups.length;g++){
    const row=E('div','ml-path-nav-group'),top=button('ml-path-group','');
    top.dataset.group=String(g);top.setAttribute('aria-expanded','false');
@@ -479,7 +483,7 @@ function setup(){
  const marker=E('div','ml-path-location');marker.id='ml-path-location';marker.setAttribute('aria-live','polite');
  const controls=E('div','ml-path-controls');const prev=button('ml-path-button ml-path-prev','← Previous'),done=button('ml-path-button ml-path-complete','Mark complete'),next=button('ml-path-button ml-path-next','Next →');
  done.setAttribute('aria-pressed','false');controls.append(prev,done,next);
- hub.before(strip);hub.before(marker);hub.after(controls);if(supplement.children.length)controls.after(supplement);
+ hub.before(strip);hub.before(marker);hub.after(controls);if(supplement.children.length)controls.after(supplement);if(nextCourse?.classList.contains('ml-concept-bridge'))(supplement.isConnected?supplement:controls).after(nextCourse);
  const allRoots=panels.map(p=>[...p.children]);
  const nestedNodes=allUnits.filter(u=>!u.whole&&u.node!==u.root);
  function clearMasks(){for(const roots of allRoots)for(const r of roots)r.classList.remove('ml-path-hidden');for(const u of nestedNodes)u.node.classList.remove('ml-path-hidden')}
@@ -504,6 +508,7 @@ function setup(){
    prev.disabled=i<=0||reading;next.disabled=i>=allUnits.length-1||reading;
    done.disabled=reading;done.textContent=completed.has(selected.id)?'Completed ✓':'Mark complete';done.setAttribute('aria-pressed',String(completed.has(selected.id)));
    controls.hidden=reading;
+   if(nextCourse?.classList.contains('ml-concept-bridge'))nextCourse.hidden=!(reading||selected.g===groups.length-1);
  }
  function mask(){
    clearMasks();
@@ -522,14 +527,21 @@ function setup(){
    if(location.hash!=='#'+u.id)return;
    renderingHash=true;window.dispatchEvent(new HashChangeEvent('hashchange'));renderingHash=false;
  }
+ let activityFade=null;
  function select(u,opts={}){
    if(!u)return;
+   const changed=selected!==u||reading;
    reading=false;selected=u;body.classList.remove('ml-path-reading-mode');body.classList.add('ml-path-mode');
    if(opts.navigate){if(location.hash!=='#'+u.id){try{window.history.pushState(null,'','#'+encodeURIComponent(u.id))}catch(_){location.hash=encodeURIComponent(u.id)}}}
    mask();if(opts.navigate||opts.route)routeSVM(u);update();persist();redraw();
+   activityFade?.cancel();activityFade=null;
+   if(changed&&opts.navigate&&u.node.animate&&!window.matchMedia('(prefers-reduced-motion: reduce)').matches){
+     activityFade=u.node.animate([{opacity:.65},{opacity:1}],{duration:120,easing:'ease-out'});
+   }
    if(opts.scroll)requestAnimationFrame(()=>{marker.scrollIntoView({block:'start',behavior:'auto'});const h=headingOf(u.node)?q('h2,h3',u.node):null;if(h){h.tabIndex=-1;h.focus({preventScroll:true})}});
  }
  function setReading(on){
+   activityFade?.cancel();activityFade=null;
    reading=Boolean(on);body.classList.toggle('ml-path-reading-mode',on);body.classList.toggle('ml-path-mode',!on);mask();update();redraw()
  }
  readButton.onclick=()=>setReading(!reading);chooser.onchange=()=>select(allUnits.find(u=>u.id===chooser.value),{navigate:true,scroll:true});

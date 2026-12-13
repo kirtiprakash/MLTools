@@ -27,7 +27,7 @@ for(const p of publishedLabs){
    assert.equal(await hub.locator('.ml-guide-grid:visible,.ml-six-chapter-index:visible,.ml-path-guide-root:visible').count(),0,p+' duplicate guides');
    const supplemental=await page.locator('#ml-lab-supplement [id]').evaluateAll(nodes=>nodes.map(n=>n.id));
    assert.ok(!units.some(u=>supplemental.includes(u.id)||['ml-chapter-index','ml-learning-roadmap'].includes(u.id)),p+' no orientation or reference tasks');
-   assert.equal(await page.locator('#ml-path-select').isVisible(),width===390||await page.locator('#ml-sidebar').isHidden(),p+' mobile / collapsed selector');
+   assert.equal(await page.locator('#ml-path-select').isVisible(),width===390||await page.locator('#ml-sidebar').isHidden()||await page.locator('body').evaluate(e=>e.classList.contains('ml-path-course-mode')),p+' mobile / collapsed selector');
    for(let g=0;g<5;g++){
       const u=units.find(u=>u.group===g);
       if(width===390){await page.locator('#ml-path-select').selectOption(u.id)}
@@ -52,6 +52,39 @@ for(const p of publishedLabs){
  }
  console.log('PASS adaptive lab workspace',p);
 }
+
+
+await page.setViewportSize({width:1365,height:900});
+await page.goto(origin+'/linear-regression.html',{waitUntil:'domcontentloaded'});
+await page.locator('.ml-path-switch-button').filter({hasText:'All laboratories'}).click();
+await page.locator('.ml-sidebar-part[data-part="part-II"]').evaluate(e=>e.open=true);
+await page.locator('.ml-sidebar-part[data-part="part-III"]').evaluate(e=>e.open=true);
+const courseLink=page.locator('#ml-sidebar .ml-sidebar-labs a[href="logistic-regression.html"]');
+await courseLink.scrollIntoViewIfNeeded();
+await page.waitForTimeout(50);
+await Promise.all([page.waitForURL('**/logistic-regression.html'),courseLink.click()]);
+await page.locator('#ml-path-local').waitFor({state:'attached'});
+assert.equal(await page.locator('.ml-path-switch-button').filter({hasText:'All laboratories'}).getAttribute('aria-pressed'),'true');
+assert.notEqual(await page.locator('.ml-sidebar-part[data-part="part-III"]').getAttribute('open'),null);
+assert.equal(await page.locator('#ml-sidebar a[aria-current="page"]').getAttribute('href'),'logistic-regression.html');
+await page.waitForFunction(()=>{const e=document.querySelector('#ml-sidebar a[aria-current="page"]');if(!e)return false;const r=e.getBoundingClientRect(),s=e.closest('#ml-sidebar').getBoundingClientRect();return r.top>=s.top-1&&r.bottom<=s.bottom+1});
+assert.equal(await page.locator('#ml-concept-bridge').count(),1);
+const last=await page.evaluate(()=>window.MLToolsLabPath.units.filter(u=>u.group===4)[0].id);
+await page.evaluate(id=>window.MLToolsLabPath.select(id),last);
+assert.ok(await page.locator('#ml-concept-bridge').isVisible());
+assert.equal(await page.locator('#ml-concept-bridge a[rel="next"]').getAttribute('href'),'bayesian-learning.html');
+assert.ok((await page.locator('.ml-bridge-text').innerText()).includes('evidence'));
+await page.locator('.ml-path-switch-button').filter({hasText:'This lab'}).click();
+await page.emulateMedia({reducedMotion:'reduce'});
+await page.evaluate(()=>window.MLToolsLabPath.select(window.MLToolsLabPath.units[0].id));
+assert.equal(await page.locator('#ml-six-folds').evaluate(e=>e.getAnimations({subtree:true}).length),0);
+await page.emulateMedia({reducedMotion:'no-preference'});
+await page.goto(origin+'/optimisation.html#ml-quiz-fold');
+assert.equal(await page.locator('#ml-concept-bridge a[rel="next"]').getAttribute('href'),'reinforcement-learning.html');
+await page.setViewportSize({width:390,height:844});
+assert.ok(await page.locator('#ml-path-select').isVisible());
+assert.ok(await page.locator('#ml-sidebar').isHidden());
+console.log('Passed page continuity: remembered sidebar mode and parts, visible current link, conceptual bridges, reduced motion and mobile drawer.');
 
 await page.setViewportSize({width:1365,height:900});
 await page.goto(origin+'/model-comparison.html#comparison',{waitUntil:'domcontentloaded'});
