@@ -148,7 +148,29 @@ def server():
         srv.shutdown()
         srv.server_close()
 
-def browser_audit():
+def check_gallery(page, controls):
+    # Each route replaces the main element's children. Reacquire each tile
+    # from the gallery and check its plot, reset control and return link.
+    tiles = page.locator("main a.tile")
+    routes = tiles.evaluate_all("items => items.map(a => a.hash)")
+    if len(set(routes)) != 9 or len(routes) != 9:
+        raise AssertionError("Expected nine distinct gallery experiments")
+    for i, route in enumerate(routes):
+        tiles.nth(i).click()
+        page.wait_for_url("**/experiments.html" + route)
+        page.locator("main #plot").wait_for(state="visible")
+        page.locator("main #reset").click()
+        page.locator('main .pager a[href="#gallery"]').click()
+        tiles.nth(i).wait_for(state="visible")
+        controls.append(route)
+    for tab in ("challenge-link", "quiz-link", "home"):
+        page.locator("#" + tab).click()
+        page.locator("#" + tab + "[aria-current=page]").wait_for(state="visible")
+        page.locator("main h2").first.wait_for(state="visible")
+        controls.append(tab)
+
+def browser_audit(shard=0, shards=1):
+    selected = PAGES[shard::shards]
     from playwright.sync_api import sync_playwright
     missing, _ = check_links()
     results = []
@@ -156,7 +178,7 @@ def browser_audit():
     screens.mkdir(exist_ok=True)
     with server() as base, sync_playwright() as p:
         browser = p.chromium.launch(headless=True, args=["--no-sandbox"])
-        for name in PAGES:
+        for name in selected:
             for width, height, device in [(1440, 1000, "desktop"), (390, 844, "mobile")]:
                 page = browser.new_page(viewport={"width":width,"height":height}, device_scale_factor=1, is_mobile=device == "mobile", has_touch=device == "mobile")
                 page.set_default_timeout(5000)
@@ -196,6 +218,9 @@ def browser_audit():
                             errors.append("Control interaction: "+str(exc).splitlines()[0])
                     # Exercise chapter navigation and representative non-destructive actions.
                     selectors = ["[data-ml-jump]", "a[href^='#']:not(.skip)", "button"]
+                    if name == "experiments":
+                        check_gallery(page, controls)
+                        selectors = []
                     for sel in selectors:
                         checked=0
                         for el in page.locator(sel).all():
@@ -228,7 +253,7 @@ def browser_audit():
                 results.append(result)
                 print(json.dumps(result), flush=True)
         browser.close()
-    report={"pages":len(PAGES),"viewports":len(results),"link_errors":missing,"results":results}
+    report={"pages":len(selected),"viewports":len(results),"link_errors":missing,"results":results}
     (OUT/"browser-report.json").write_text(json.dumps(report,indent=2))
     for problem in missing:
         print("LINK ERROR:", json.dumps(problem), flush=True)
@@ -276,4 +301,4 @@ if __name__=="__main__":
     ap.add_argument("--shard",type=int,default=0)
     ap.add_argument("--shards",type=int,default=1)
     args=ap.parse_args()
-    raise SystemExit(browser_audit() if args.mode=="browser" else notebook_audit(args.shard,args.shards))
+    raise SystemExit(browser_audit(args.shard,args.shards) if args.mode=="browser" else notebook_audit(args.shard,args.shards))

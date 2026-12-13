@@ -20,6 +20,10 @@ jobs:
   browser:
     runs-on: ubuntu-latest
     timeout-minutes: 35
+    strategy:
+      fail-fast: false
+      matrix:
+        shard: [0, 1, 2, 3]
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
@@ -27,11 +31,11 @@ jobs:
           python-version: '3.11'
       - run: python -m pip install playwright
       - run: python -m playwright install --with-deps chromium
-      - run: python qa/site_audit.py browser
+      - run: python qa/site_audit.py browser --shard ${{ matrix.shard }} --shards 4
       - uses: actions/upload-artifact@v4
         if: always()
         with:
-          name: browser-report-and-screenshots
+          name: browser-report-and-screenshots-${{ matrix.shard }}
           path: qa-output/
   notebooks:
     runs-on: ubuntu-latest
