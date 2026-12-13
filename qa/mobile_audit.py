@@ -54,6 +54,8 @@ def run():
                         errors.append(f"{label}: document width {value['width']}, viewport {value['innerWidth']}, expected {width}")
                 try:
                     response=page.goto(base+name+".html",wait_until="domcontentloaded",timeout=30000)
+                    if name=="machine-learning-in-motion":
+                        page.wait_for_url("**/intelligence.html?experiment=gallery#experiments",wait_until="load")
                     check(response is not None and response.ok,"Page response")
                     check(page.locator("h1").count()==1,"One page title")
                     if name in LABS:
