@@ -91,3 +91,22 @@ assert.ok(read('ml-lab-standard.js').includes("top.classList.add('ml-path-leaf')
 require('./stat-chooser.cjs');
 
 require('./statistics-core.cjs');
+
+require('./foundations-core.cjs');
+const foundationContent=require('../ml-foundations-content.js');
+for(const [p,bank] of Object.entries(foundationContent.questions)){
+ const html=read(p+'.html');
+ assert.equal(bank.length,10,p);
+ assert.ok(html.includes('id="ml-visual-opening"')&&html.includes('id="foundation-experiment"')&&html.includes('id="resource-chapter-guide"')&&html.includes('id="original-experiment"'),p);
+ const qs=[...html.matchAll(/<fieldset class="ml-quiz-question" data-answer="(\d+)">([\s\S]*?)<\/fieldset>/g)];
+ assert.equal(qs.length,10,p);
+ assert.ok(qs.every(q=>q[2].includes('value="'+q[1]+'"')&&q[2].includes('ml-quiz-feedback')),p);
+ const ids=[...html.matchAll(/\bid="([^"]+)"/g)].map(m=>m[1]);
+ assert.equal(new Set(ids).size,ids.length,p+' duplicate IDs');
+ for(const m of html.matchAll(/href="#([^"]+)"/g))assert.ok(ids.includes(m[1]),p+' missing '+m[1]);
+ for(const m of html.matchAll(/<script\b[^>]*>([\s\S]*?)<\/script>/gi))new vm.Script(m[1],{filename:p});
+ const nb=JSON.parse(read(p+'.ipynb'));assert.equal(nb.cells[1].cell_type,'code',p);
+ assert.ok(nb.cells.some(c=>c.id==='foundation-opening-code'),p);
+}
+const hub=read('resources.html');assert.equal((hub.match(/class="foundation-card"/g)||[]).length,12);assert.equal((hub.match(/class="foundation-card-visual"/g)||[]).length,8);assert.ok(hub.includes('id="references" href="references.html"'));
+console.log('Passed eight foundation resource structure, notebook and quiz checks.');

@@ -6,6 +6,44 @@ const server=http.createServer((req,res)=>{let u=new URL(req.url,'http://localho
 const page=await b.newPage({viewport:{width:1365,height:900}});await page.route('**/*',r=>r.request().url().startsWith(origin)?r.continue():r.abort());let errors=[];page.on('pageerror',e=>errors.push(e.message));
 
 
+
+const resourcePages=['python-foundations','linear-algebra','probability','calculus-odes','mathematical-optimisation','information-theory','discrete-mathematics'];
+for(const width of [1365,390]){
+  await page.setViewportSize({width,height:900});
+  errors=[];await page.goto(origin+'/resources.html',{waitUntil:'domcontentloaded'});
+  assert.equal(await page.locator('.resource-hub .foundation-card').count(),12);
+  assert.equal(await page.locator('.foundation-card-visual svg').count(),8);
+  assert.equal(await page.locator('.foundation-card-primary').count(),8);
+  assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth-window.innerWidth<=2),'Resources overflow '+width);
+  assert.deepEqual(errors,[],'Resources overview errors');
+  for(const resource of resourcePages){
+    errors=[];await page.goto(origin+'/'+resource+'.html',{waitUntil:'domcontentloaded'});
+    await page.locator('#foundation-result .stat-metrics').waitFor();
+    assert.equal(await page.locator('#ml-visual-opening svg').count(),1,resource);
+    assert.equal(await page.locator('#foundation-quiz fieldset').count(),10,resource);
+    assert.equal(await page.locator('#resource-chapter-guide').getAttribute('open'),null,resource);
+    await page.locator('#resource-chapter-guide > summary').click();
+    assert.notEqual(await page.locator('#resource-chapter-guide').getAttribute('open'),null);
+    await page.locator('#resource-chapter-guide > summary').click();
+    if(resource==='python-foundations'){await page.locator('#fd-n').fill('3');assert.match(await page.locator('#foundation-result').innerText(),/1, 3, 5/);}
+    if(resource==='linear-algebra'){await page.locator('#fd-a').fill('0');assert.match(await page.locator('#foundation-result').innerText(),/not invertible/);}
+    if(resource==='probability'){await page.locator('#fd-p').fill('100');assert.match(await page.locator('#foundation-result').innerText(),/100 \/ 100/);}
+    if(resource==='calculus-odes'){await page.locator('#fd-h').fill('0.05');assert.match(await page.locator('#foundation-result').innerText(),/2\.05/);}
+    if(resource==='mathematical-optimisation'){await page.locator('#fd-rate').fill('0.5');assert.match(await page.locator('#foundation-result').innerText(),/0\.00/);}
+    if(resource==='information-theory'){await page.locator('#fd-q').fill('50');assert.match(await page.locator('#foundation-result').innerText(),/0\.000/);}
+    if(resource==='discrete-mathematics'){await page.locator('#fd-block').selectOption('both-goal');assert.match(await page.locator('#foundation-result').innerText(),/No route/);}
+    assert.ok(await page.locator('#foundation-plot').evaluate(e=>e.children.length>0));
+    const q=page.locator('#foundation-quiz');await q.locator('button[type=submit]').click();assert.match(await page.locator('#foundation-score').innerText(),/Please answer all ten/);
+    for(const f of await q.locator('fieldset').all()){const key=await f.getAttribute('data-answer');await f.locator('input[value="'+key+'"]').check()}
+    await q.locator('button[type=submit]').click();assert.match(await page.locator('#foundation-score').innerText(),/10 \/ 10 correct/);
+    await q.locator('button[type=reset]').click();assert.equal(await q.locator('input:checked').count(),0);
+    assert.equal(await page.locator('#original-experiment').count(),1,resource);
+    assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth-window.innerWidth<=2),resource+' overflow '+width);
+    assert.deepEqual(errors,[],resource+' page errors');
+  }
+}
+console.log('Passed foundations and resource overview desktop/mobile checks.');
+
 for(const width of [1365,390]){
   errors=[];await page.setViewportSize({width,height:900});
   await page.goto(origin+'/statistics-inference.html',{waitUntil:'domcontentloaded'});
