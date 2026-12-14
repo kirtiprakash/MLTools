@@ -5,33 +5,37 @@
   .ml-about-content > p { margin: 0; max-width: 86ch; }
   .ml-contributors {
     display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 1.5rem 2rem;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 1.5rem;
   }
   .ml-contributor {
     display: grid;
     padding: 0;
     border: 0;
     border-radius: 0;
-    grid-template-columns: 5rem minmax(0, 1fr);
-    align-items: center;
+    grid-template-columns: clamp(8rem, 14vw, 10rem) minmax(0, 1fr);
+    column-gap: 1.75rem;
+    row-gap: .5rem;
+    align-items: start;
     align-content: start;
-    gap: .75rem 1.25rem;
     overflow-wrap: anywhere;
+    min-width: 0;
   }
-  .ml-contributor img {
+  .ml-contributor > img {
     display: block;
+    grid-row: 1 / 4;
+    align-self: center;
     width: 100%;
     height: auto;
+    aspect-ratio: 1;
+    object-fit: cover;
+    object-position: center;
     border-radius: 50%;
   }
-  .ml-contributor img.ml-contributor-portrait {
-    aspect-ratio: 1;
-    height: auto;
-    object-fit: cover;
-    object-position: center 33%;
-  }
+  .ml-contributor img.ml-contributor-portrait { object-position: center 33%; }
+  .ml-contributor .ml-name { align-self: end; }
   .ml-contributor h3, .ml-contributor p { margin: 0; }
+  .ml-contributor h3 { font-size: 1.5rem; }
   .ml-contributor .ml-role {
     font-size: .8rem;
     font-weight: 700;
@@ -39,9 +43,9 @@
     letter-spacing: .07em;
     text-transform: uppercase;
   }
-  .ml-bio { grid-column: 1 / -1; max-width: 74ch; }
+  .ml-bio { grid-column: 2; max-width: 74ch; }
   .ml-profile-links {
-    grid-column: 1 / -1;
+    grid-column: 2;
     display: flex;
     flex-wrap: wrap;
     gap: 0 1.4rem;
@@ -62,12 +66,10 @@
     color: var(--ml-navy);
     text-decoration: underline;
   }
-  @media (max-width: 650px) {
-    .ml-profile-links { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: .75rem; }
+  .ml-contributor + .ml-contributor {
+    border-top: 1px solid var(--ml-border);
+    padding-top: 1.5rem;
   }
-  .ml-contributor:first-child { grid-column: 1 / -1; }
-  .ml-contributor + .ml-contributor { border-top: 1px solid var(--ml-border); padding-top: 1.25rem; }
-  .ml-contributors > .ml-contributor:first-child h3 { font-size: 1.5rem; }
   .ml-about-links {
     display: grid;
     grid-template-columns: 1.35fr 1fr;
@@ -76,22 +78,22 @@
   }
   .ml-about-links h2 { margin: 0 0 .5rem; }
   .ml-about-links p { margin: 0; }
-  @media (min-width: 761px) {
-    .ml-contributor:first-child {
-      grid-template-columns: clamp(8rem, 14vw, 10rem) minmax(0, 1fr);
-      column-gap: 1.75rem;
-      row-gap: .5rem;
-      align-content: center;
-    }
-    .ml-contributor:first-child img { grid-row: 1 / 4; }
-    .ml-contributor:first-child :is(.ml-bio, .ml-profile-links) { grid-column: 2; align-self: start; }
-    .ml-contributor:first-child .ml-name { align-self: end; }
-  }
   @media (max-width: 760px) {
-    .ml-contributors, .ml-about-links { grid-template-columns: minmax(0, 1fr); }
-    .ml-contributor { grid-template-columns: clamp(3.75rem, 18vw, 5.5rem) minmax(0, 1fr); column-gap: .9rem; }
-    .ml-contributors > .ml-contributor:first-child h3 { font-size: 1.25rem; }
+    .ml-about-links { grid-template-columns: minmax(0, 1fr); }
+    .ml-contributor {
+      grid-template-columns: clamp(3.75rem, 18vw, 5.5rem) minmax(0, 1fr);
+      column-gap: .9rem;
+      row-gap: .75rem;
+      align-items: center;
+    }
+    .ml-contributor > img { grid-row: 1; }
+    .ml-contributor .ml-name { align-self: center; }
+    .ml-contributor :is(.ml-bio, .ml-profile-links) { grid-column: 1 / -1; }
+    .ml-contributor h3 { font-size: 1.25rem; }
     .ml-contributor .ml-role { font-size: .74rem; }
+  }
+  @media (max-width: 650px) {
+    .ml-profile-links { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: .75rem; }
   }
   #visitors {
     display: grid;
@@ -186,7 +188,7 @@
           <p class="ml-role">Creator of MLTools</p>
         </div>
         <p class="ml-bio">Kirti is a Senior Lecturer in AI and Applications at Anglia Ruskin University. He created MLTools to help students with little or no background in maths or programming understand machine learning through interactive experiments.</p>
-        <div class="ml-profile-links" role="group" aria-label="Profile links">
+        <div class="ml-profile-links" role="group" aria-label="Kirti Prakash profile links">
           <a href="https://www.aru.ac.uk/people/kirti-prakash">
             <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 1 1 7v2h22V7L12 1ZM4 11h3v8H4zm6.5 0h3v8h-3zm6.5 0h3v8h-3zM2 20h20v2H2z"/></svg>
             ARU profile
@@ -213,10 +215,24 @@
           <p class="ml-role">Contributor</p>
         </div>
         <p class="ml-bio">Ian van der Linde is an Associate Professor of Computing at Anglia Ruskin University. His research spans artificial intelligence, computer vision and cognitive science, with a particular interest in modelling, measurement and evaluation in AI and human cognition.</p>
+        <div class="ml-profile-links" role="group" aria-label="Ian van der Linde profile links">
+          <a href="https://www.aru.ac.uk/people/ian-van-der-linde">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 1 1 7v2h22V7L12 1ZM4 11h3v8H4zm6.5 0h3v8h-3zm6.5 0h3v8h-3zM2 20h20v2H2z"/></svg>
+            ARU profile
+          </a>
+          <a href="https://www.linkedin.com/in/ian-van-der-linde-6851a29/">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path fill-rule="evenodd" d="M3 1h18a2 2 0 0 1 2 2v18a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V3a2 2 0 0 1 2-2Zm3 3a1.8 1.8 0 1 0 0 3.6A1.8 1.8 0 0 0 6 4ZM4.5 9h3v10.5h-3zM10 9h3v1.45c.6-1 1.7-1.75 3.35-1.75 3 0 3.95 1.8 3.95 4.7v6.1h-3.2v-5.4c0-1.6-.3-2.6-1.8-2.6-1.6 0-2.1 1.1-2.1 2.6v5.4H10z"/></svg>
+            LinkedIn
+          </a>
+          <a href="https://neuroscience.cam.ac.uk/member/ianvdl/">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 1 1 7v2h22V7L12 1ZM4 11h3v8H4zm6.5 0h3v8h-3zm6.5 0h3v8h-3zM2 20h20v2H2z"/></svg>
+            Cambridge Neuroscience
+          </a>
+        </div>
       </article>
 
       <!-- Add further profiles here by copying a contributor article above.
-           Each pair shares a row on wide screens. Profiles stack on phones. -->
+           Every profile has the same full-width layout and responsive portrait size. -->
     </div>
   </section>
 
