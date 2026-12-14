@@ -40,7 +40,7 @@ const courses={
  "gaussian-processes":["Advanced", ["bayesian-learning", "linear-regression"], ["visual-laboratory", "introductory-experiment"], "Where will uncertainty shrink when you add one observation?", 2, 12],
  "clustering":["Beginner", ["knn"], ["cl-ambiguity", "cl-centroid", "cl-steps", "cl-linkage", "cl-neighbours"], "How many groups do you see, and what would make you change your mind?", 16, 21],
  "probabilistic-clustering":["Intermediate", ["clustering", "bayesian-learning"], ["visual-laboratory", "introductory-experiment"], "Which points are likely to belong partly to both groups?", 2, 12],
- "dimensionality-reduction":["Intermediate", ["linear-regression"], ["projection", "directions", "plane", "faces"], "Which viewing angle will keep the leaves furthest apart?", 10, 14],
+ "dimensionality-reduction":["Intermediate", ["linear-regression"], ["projection", "dr-measurements", "height-pca", "faces"], "Which viewing angle will keep the leaves furthest apart?", 10, 14],
  "anomaly-detection":["Intermediate", ["clustering"], ["ad-types", "ad-local", "ad-isolation", "ad-decisions"], "Could a point be unusual locally but ordinary overall?", 9, 15],
  "graph-learning":["Intermediate", ["knn"], ["visual-laboratory", "introductory-experiment"], "Which nodes will a new connection affect in one step?", 2, 12],
  "probabilistic-graphical-models":["Advanced", ["bayesian-learning", "graph-learning"], ["visual-laboratory", "introductory-experiment"], "How will observing one variable change your belief about another?", 2, 13],

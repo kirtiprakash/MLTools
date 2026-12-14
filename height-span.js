@@ -255,14 +255,14 @@
     }
     $('data').querySelectorAll('tbody tr').forEach((r,i)=>r.dataset.mark=i===first?'first':i===second?'second':'');
     for(const [key,value] of [['pc',components],['kernel',kind],['dim',dims]]) {
-      document.querySelectorAll('#dr-measurements [data-dm-'+key+']').forEach(button=>{
+      document.querySelectorAll('.dm-lab [data-dm-'+key+']').forEach(button=>{
         button.setAttribute('aria-pressed',String(button.getAttribute("data-dm-"+key)===String(value)));
       });
     }
     pcaView();kernelView();icaView();mdsView();
   }
   for(const key of ['first','second']) $(key).addEventListener('change',render);
-  document.querySelectorAll('#dr-measurements .dm-tools button[data-dm-pc], #dr-measurements button[data-dm-kernel], #dr-measurements button[data-dm-dim]').forEach(button=>{
+  document.querySelectorAll('.dm-lab .dm-tools button[data-dm-pc], .dm-lab button[data-dm-kernel], .dm-lab button[data-dm-dim]').forEach(button=>{
     button.addEventListener('click',()=>{
       if(button.dataset.dmPc) components=Number(button.dataset.dmPc);
       if(button.dataset.dmKernel) kind=button.dataset.dmKernel;
@@ -278,6 +278,13 @@
     $('first').value=9;$('second').value=8;
     $('angle').value=best.degrees;$('width').value=6;
     components=1;dims=1;kind='rbf';render();
+  });
+  // The four experiments follow the same people even across topic boundaries.
+  const head = document.querySelector('.dm-head');
+  const home = head.parentElement;
+  document.addEventListener('mltools:activity', event => {
+    const slot = event.detail.node?.querySelector('.dm-slot') || home;
+    if (slot !== head.parentElement) slot.append(head);
   });
   render();
 })();

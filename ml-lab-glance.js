@@ -617,12 +617,14 @@
   "dimensionality-reduction": {
     "tutorial": "tutorials/dimensionality-reduction.pdf",
     "examples": [
-      ["height-pca", "Height and arm span"],
+      ["dr-measurements", "Height and arm span"],
       ["face-patches", "Rebuild a portrait"],
-      ["face-maps", "Compare patch maps"],
-      ["seven-methods", "Compare seven digit maps"]
+      ["image-denoising", "Remove noise"],
+      ["height-comparison", "Compare four methods"],
+      ["seven-methods", "Digit maps"],
+      ["breast-cancer", "Breast cancer maps"]
     ],
-    "idea": "Two people are both 172 cm tall, yet their arm spans differ by 6 cm. Start with those two measurements. Then reduce 144 pixels to 16 numbers and see which details of a face survive.",
+    "idea": "What survives when we keep fewer numbers? Rotate a ruler over a scatter plot of leaves. Then follow two people of the same height, rebuild a portrait and test what a map preserves.",
     "uses": "Visualisation of high-dimensional measurements, compression, denoising and feature extraction.",
     "anatomy": [
       "High-dimensional observations and a representation objective",
@@ -632,7 +634,7 @@
     "outcomes": [
       "Explain projection and variance in PCA.",
       "Compare variance, kernel similarities, independent components and distances.",
-      "Compare downsampling with PCA and interpret pixel error.",
+      "Compare downsampling, PCA reconstruction and denoising using pixel error and structural similarity.",
       "Compare how seven methods, including t-SNE and UMAP, preserve distances and neighbours."
     ],
     "vocab": [

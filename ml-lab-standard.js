@@ -218,8 +218,10 @@ function setup(){
    const ul=E('ul','ml-six-notebook-list');
    const primary=[...notebooks.keys()].filter(file=>!companions.has(file));
    const extras=[...companions.keys()].filter(file=>notebooks.has(file));
-   for(const file of [...primary,...extras]){
-     const label=companions.get(file)||title;
+   const syllabus=new Map(qa('a[data-notebook-title]',sourcesRow).map(a=>[a.getAttribute('href'),a.dataset.notebookTitle]));
+   const order=new Set([...syllabus.keys(),...primary,...extras]);
+   for(const file of order){
+     const label=syllabus.get(file)||companions.get(file)||title;
      const li=E('li',''),name=E('span','',label);
      const links=E('span','ml-six-notebook-links');
      const a=E('a','','Open in Colab ↗');
@@ -298,7 +300,7 @@ function setup(){
  const onwardBody=E('div','ml-roadmap-extra-body');onward.append(onwardBody);
  const refs=qa('#reading,#historical-perspective,#ml-original-review,#optional-history,#ml-limitations,#limitations,.ml-history',hub);
  for(const node of refs){
-   if(!hub.contains(node)||node.closest('form[data-ml-quiz]'))continue;
+   if(!hub.contains(node)||node.closest('form[data-ml-quiz],[data-path-label]'))continue;
    // Limitations sections with live teaching controls are not merely references.
    if(node.matches('#ml-limitations,#limitations')&&node.querySelector('canvas,input[type=range],select,[data-beginner-lab],[data-applied],iframe'))continue;
    furtherBody.append(node)
@@ -426,7 +428,7 @@ function setup(){
  function register(g,root,node,label,whole=false){
    if(registered.has(node))return;
    const n=unitGroups[g].length+1,id=ensureId(node,g,n);
-   const unit={g,root,node,id,label:label||headingOf(node)||labels[g],whole,number:n};
+   const unit={g,root,node,id,theme:root.dataset.pathTheme,label:label||headingOf(node)||labels[g],whole,number:n};
    registered.add(node);unitGroups[g].push(unit);allUnits.push(unit);rootMap.set(node,unit);
  }
  // Split independent nested labs, not shared control/plot pairs. The parent introduction,
@@ -445,6 +447,11 @@ function setup(){
    }
    for(const root of roots){
      if(root.matches(helpers))continue;
+     // Explicit activities may contain supporting experiments with their own deep links.
+     if(g===1&&root.dataset.pathTheme){
+       for(const node of qa(':scope > [data-path-label]',root))register(g,root,node,node.dataset.pathLabel);
+       continue;
+     }
      // Keep a quiz form intact. A legacy SVM lesson is independently routed by its own script.
      const nested=g===1&&!root.matches('.lesson')?qa(nestedSelector,root).filter(n=>headingOf(n)):g===2&&root.matches('.dr-group')?qa(':scope > section[id],:scope > details',root).filter(n=>headingOf(n)):[];
      const independent=nested.filter(n=>!nested.some(p=>p!==n&&p.contains(n)));
@@ -469,12 +476,27 @@ function setup(){
  local.append(back,E('div','ml-path-local-kicker','CURRENT LABORATORY'),E('div','ml-path-lab-title',title));
 
  const nav=E('nav','ml-path-nav');nav.setAttribute('aria-label','Five learning sections');local.append(nav);
- const navRows=[],navItems=new Map();
+ const navRows=[],navItems=new Map(),themes=new Map();
+ function showTheme(root){
+   for(const [key,{toggle,items}] of themes){
+     toggle.setAttribute('aria-expanded',String(root===key));
+     items.hidden=root!==key;
+   }
+ }
  function button(cls,text){const b=E('button',cls,text);b.type='button';return b}
  const storage='mltools.path.v1.'+page;
  let saved={};try{saved=JSON.parse(localStorage.getItem(storage)||'{}')||{}}catch(_){}
  const validIds=new Set(allUnits.map(u=>u.id));
  const previousCompleted=Array.isArray(saved.completed)?saved.completed.filter(x=>typeof x==='string'):[];
+ // Reorganised topics can keep a former activity as a nested example.
+ if(page==='dimensionality-reduction'){
+   const replacements={'height-ica':'dr-ica','dr-mds':'height-mds','dr-statistical':'dr-ica',
+     'advanced-methods':'mlx-lda','dr-learned':'dr-neural','applied-practice':'ml-public',
+     'ml-activity-3-12':'ml-limitations'};
+   const migrate=id=>Object.hasOwn(replacements,id)?replacements[id]:id;
+   saved.last=migrate(saved.last);
+   previousCompleted.forEach((id,i)=>{previousCompleted[i]=migrate(id)});
+ }
  const completed=new Set(previousCompleted.filter(x=>validIds.has(x)));
  const firstUnitId=unitGroups[0][0].id;
  if(saved.layout!==5&&!(previousCompleted.includes(firstUnitId)&&previousCompleted.includes('ml-activity-2-1')))completed.delete(firstUnitId);
@@ -510,9 +532,16 @@ function setup(){
    top.setAttribute('aria-expanded','false');top.append(E('span','ml-path-arrow',''));
    const list=E('div','ml-path-subnav');list.hidden=true;list.id='ml-path-subnav-'+g;top.setAttribute('aria-controls',list.id);
    for(const u of units){
+     if(u.theme&&!themes.has(u.root)){
+       const toggle=button('ml-path-theme',u.theme),items=E('div','ml-path-topic-items');
+       items.id='ml-items-'+u.root.id;items.hidden=true;
+       toggle.setAttribute('aria-controls',items.id);toggle.setAttribute('aria-expanded','false');
+       toggle.onclick=()=>showTheme(items.hidden?u.root:null);
+       themes.set(u.root,{toggle,items});list.append(toggle,items);
+     }
      const b=button('ml-path-item','');b.dataset.unit=u.id;
      const check=E('span','ml-path-dot','');check.setAttribute('aria-hidden','true');
-     b.append(check,E('span','ml-path-item-label',(g+1)+'.'+u.number+' '+u.label));b.onclick=()=>select(u,{navigate:true,scroll:true});list.append(b);navItems.set(u,b);
+     b.append(check,E('span','ml-path-item-label',(g+1)+'.'+u.number+' '+u.label));b.onclick=()=>select(u,{navigate:true,scroll:true});(themes.get(u.root)?.items||list).append(b);navItems.set(u,b);
    }
    row.append(top,list);nav.append(row);navRows.push({top,list})
  }
@@ -526,7 +555,18 @@ function setup(){
  const groupLabel=E('span','ml-path-current-group'),activityLabel=E('span','ml-path-current-activity');
  where.append(groupLabel,activityLabel);
  const chooserWrap=E('div','ml-path-chooser'),label=E('label','ml-path-select-label','Go to activity'),chooser=E('select','ml-path-select');chooser.id='ml-path-select';label.htmlFor=chooser.id;
- for(let g=0;g<groups.length;g++){const units=unitGroups[g],heading=String(g+1).padStart(2,'0')+' · '+labels[g];if(units.length===1){const opt=E('option','',heading);opt.value=units[0].id;chooser.append(opt);continue;}const optgroup=document.createElement('optgroup');optgroup.label=heading;for(const u of units){const opt=E('option','',(g+1)+'.'+u.number+' '+u.label);opt.value=u.id;optgroup.append(opt)}chooser.append(optgroup)}
+ for(let g=0;g<groups.length;g++){
+   const units=unitGroups[g],heading=String(g+1).padStart(2,'0')+' · '+labels[g];
+   if(units.length===1){const opt=E('option','',heading);opt.value=units[0].id;chooser.append(opt);continue}
+   let optgroup;
+   for(const u of units){
+     const name=u.theme?String(g+1).padStart(2,'0')+' · '+u.theme:heading;
+     if(!optgroup||name!==optgroup.label){
+       optgroup=document.createElement('optgroup');optgroup.label=name;chooser.append(optgroup);
+     }
+     const opt=E('option','',(g+1)+'.'+u.number+' '+u.label);opt.value=u.id;optgroup.append(opt);
+   }
+ }
  chooserWrap.append(label,chooser);
  const readButton=button('ml-path-button ml-path-reading','Reading mode'),readHint=E('span','ml-path-reading-hint','');
  readButton.setAttribute('aria-pressed','false');
@@ -566,6 +606,7 @@ function setup(){
    if(!selected)return;
    const i=allUnits.indexOf(selected),many=unitGroups[selected.g].length>1;
    chooser.value=selected.id;groupLabel.textContent=String(selected.g+1).padStart(2,'0')+' · '+labels[selected.g];
+   if(selected.theme)groupLabel.textContent=String(selected.g+1).padStart(2,'0')+' · '+selected.theme;
    activityLabel.textContent=many?selected.label: title;
    marker.textContent=reading?'Reading mode · all five sections':labels[selected.g]+(many?' / '+selected.number+' of '+unitGroups[selected.g].length+' · '+selected.label:'')+' · '+groupsDone+'/'+groups.length+' sections complete';
    readButton.textContent=reading?'Focused mode':'Reading mode';readButton.setAttribute('aria-pressed',String(reading));
@@ -578,6 +619,10 @@ function setup(){
  function mask(){
    clearMasks();
    for(let g=0;g<folds.length;g++){folds[g].open=true;folds[g].classList.toggle('ml-path-active',g===selected?.g)}
+   if(themes.size){
+     showTheme(reading?null:selected?.root);
+     document.dispatchEvent(new CustomEvent('mltools:activity',{detail:{node:reading?null:selected?.node}}));
+   }
    if(reading||!selected)return;
    if(!selected.whole){
      for(const r of allRoots[selected.g])if(r!==selected.root)r.classList.add('ml-path-hidden');

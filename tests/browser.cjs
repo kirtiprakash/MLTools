@@ -108,6 +108,91 @@ for (const width of [1365,390]) {
   await page.route('**/*',r=>r.request().url().startsWith(origin)?r.continue():r.abort());
   page.on('pageerror',e=>errors.push(e.message));
   await page.goto(origin+'/dimensionality-reduction.html#height-pca');
+  // Seven topic groups share a single sequence, preserving all existing deep links.
+  const themes = page.locator('#ml-path-subnav-1 .ml-path-theme');
+  assert.equal(await themes.count(),7);
+  assert.deepEqual(await page.locator('.ml-path-topic-items').evaluateAll(a=>a.map(e=>e.childElementCount)),[3,5,4,4,4,5,5]);
+  assert.equal(await themes.nth(1).getAttribute('aria-expanded'),'true');
+  assert.equal(await page.locator('#ml-path-select optgroup[label^="02"]').count(),7);
+  const jump = id=>page.evaluate(id=>window.MLToolsLabPath.select(id),id);
+  const units = await page.evaluate(()=>window.MLToolsLabPath.units.filter(u=>u.group===1));
+  assert.equal(units.length,30);
+  assert.equal(units[0].id,'projection');
+  assert.equal(units.at(-1).id,'ml-limitations');
+  for(const [i,u] of units.entries()){
+    await jump(u.id);
+    const view=await page.evaluate(()=>({
+      unit:document.querySelector('#ml-path-select').value,
+      visible:[...document.querySelectorAll('[data-path-label]')].filter(n=>n.getClientRects().length).map(n=>n.id),
+      expanded:document.querySelectorAll('.ml-path-theme[aria-expanded=true]').length,
+      active:document.querySelector('#ml-path-subnav-1 [aria-current=step]').textContent,
+      overflow:document.documentElement.scrollWidth-innerWidth
+    }));
+    assert.equal(view.unit,u.id);
+    assert.deepEqual(view.visible,[u.id]);
+    assert.equal(view.expanded,1);
+    assert.ok(view.active.includes('2.'+(i+1)+' '+u.label));
+    assert.ok(view.overflow<=2,u.id+' page width at '+width);
+  }
+  await page.evaluate(()=>window.MLToolsLabPath.setReading(true));
+  assert.equal(await page.locator('[data-path-label]:visible').count(),30);
+  assert.equal(await page.locator('#dr-measurements #dm-first').count(),1);
+  await page.evaluate(()=>window.MLToolsLabPath.setReading(false));
+  if(width===1365){
+    await themes.first().click();
+    await page.locator('.ml-path-item[data-unit="plane"]').click();
+  }else{
+    await page.locator('#ml-path-select').selectOption('plane');
+  }
+  await page.locator('.ml-path-next').click();
+  assert.equal(await page.locator('#ml-path-select').inputValue(),'dr-covariance');
+  await page.locator('.ml-path-prev').click();
+  assert.equal(await page.locator('#ml-path-select').inputValue(),'plane');
+  await jump('dr-measurements');
+  await page.locator('#dp-score').selectOption('mean');
+  assert.match(await page.locator('#dp-people-note').textContent(),/differ by 3 cm/);
+  await page.locator('#dm-first').selectOption('2');
+  await jump('height-comparison');
+  assert.equal(await page.locator('#dm-first').inputValue(),'2');
+  assert.equal(await page.locator('#dp-four a').count(),4);
+  assert.equal(await page.locator('#dp-four svg').count(),4);
+  await page.locator('#dm-reset').click();
+  await jump('downsampling');
+  await page.locator('#dp-budget').selectOption('1');
+  assert.match(await page.locator('#dp-down-cap').textContent(),/17.96%/);
+  await jump('image-denoising');
+  assert.match(await page.locator('#dp-filtered-cap').textContent(),/25.04 dB · SSIM 0.587/);
+  await page.locator('#dp-sigma').selectOption('50');
+  await page.locator('#dp-rank').selectOption('144');
+  assert.equal(await page.locator('#dp-filtered-cap').textContent(),await page.locator('#dp-noisy-cap').textContent());
+  await page.evaluate(()=>document.querySelector('#dp-filtered').decode());
+  await jump('dr-tsne');
+  await page.locator('#dp-perplexity').selectOption('5');
+  assert.match(await page.locator('#dp-tsne-right-cap').textContent(),/63.50%/);
+  await jump('dr-umap');
+  await page.locator('#dp-graph').selectOption('15/0.8');
+  assert.ok(await page.locator('#dp-umap-right line').count()>100);
+  await page.locator('#dp-edges').uncheck();
+  assert.equal(await page.locator('#dp-umap-right line').count(),0);
+  await jump('breast-cancer');
+  assert.equal(await page.locator('#dp-bc-left circle').count(),569);
+  await page.locator('#dp-labels').check();
+  assert.equal(await page.locator('#dp-bc-left path').count(),212);
+  assert.equal(await page.locator('#dp-results tbody tr').count(),7);
+  await page.locator('.dp-gallery summary').click();
+  await page.locator('#dp-all-6').waitFor();
+  assert.equal(await page.locator('#dp-gallery svg').count(),7);
+  assert.equal(await page.locator('#dp-gallery path').count(),7*212);
+  await page.locator('.dp-gallery summary').click();
+  await page.locator('#dp-left').selectOption('4');
+  assert.match(await page.locator('#dp-bc-left-cap').textContent(),/19.09%/);
+  assert.match(await page.locator('#dp-bc-right-cap').textContent(),/47.10%/);
+  await jump('choose-method');
+  await page.locator('#dp-goal').selectOption('2');
+  await page.locator('#dp-answer a').click();
+  assert.equal(await page.locator('#ml-path-select').inputValue(),'dr-ica');
+  await jump('height-pca');
+
   const result = id => page.locator('#dm-'+id).textContent();
   const openMethod = id => page.locator('.dm-tabs:visible a[href="#height-'+id+'"]').click();
   assert.equal(await result('pc-score'),'+9.90 cm');
@@ -225,7 +310,7 @@ for(const p of publishedLabs){
       assert.equal(r.lists,single?0:1,p+' no redundant list '+g);
    }
    assert.equal(await page.locator('#ml-path-select > option').count(),navigation.filter(r=>r.single).length,p+' mobile direct destinations');
-   assert.equal(await page.locator('#ml-path-select > optgroup').count(),navigation.filter(r=>!r.single).length,p+' mobile grouped destinations');
+   assert.equal(await page.locator('#ml-path-select > optgroup').count(),navigation.filter(r=>!r.single).length+(p==='dimensionality-reduction'?6:0),p+' mobile grouped destinations');
 
    assert.equal(await hub.locator(':scope > details:visible').count(),1,p+' single section');
    const glance=page.locator('#ml-lab-at-a-glance');assert.equal(await glance.count(),1,p+' one overview');
@@ -278,7 +363,9 @@ for(const p of publishedLabs){
      return {label:row.firstElementChild.textContent,file:link.download||link.getAttribute('href').split('/').pop()};
    }));
    assert.ok(notebooks.length,p+' notebook list');
-   assert.equal(notebooks[0].label,(await page.locator('header h1').first().textContent()).trim(),p+' topic notebook first');
+   if(p==='dimensionality-reduction'){
+     assert.deepEqual(notebooks.slice(0,7).map(n=>n.file),['height-arm-span.ipynb','pca-svd-from-scratch.ipynb','face-patches.ipynb','Image_Denoising_Lab.ipynb','seven-digit-maps.ipynb','Breast_Cancer_Seven_Methods.ipynb','dimensionality-reduction.ipynb']);
+   }else assert.equal(notebooks[0].label,(await page.locator('header h1').first().textContent()).trim(),p+' topic notebook first');
    assert.equal(new Set(notebooks.map(n=>n.label)).size,notebooks.length,p+' distinct notebook titles');
    for(const {label,file} of notebooks){
      assert.doesNotMatch(label+' '+file,/\bweek[ _-]*\d+/i,p+' topic names for notebooks and downloads');

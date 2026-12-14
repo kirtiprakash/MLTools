@@ -1,0 +1,80 @@
+/* Topic groups are opt-in. Keep the same native buttons and progress indicators. */
+body.ml-six-layout #ml-path-subnav-1 { margin-left:7px; padding-left:4px; }
+body.ml-six-layout button.ml-path-theme {
+  display:flex; align-items:center; justify-content:space-between; gap:5px;
+  width:100%; margin:1px 0; padding:10px 7px; min-height:40px; text-align:left;
+  font:650 .8rem/1.4 system-ui,sans-serif; color:#263f59; cursor:pointer;
+  background:transparent; border:0; border-radius:5px; box-shadow:none; white-space:normal;
+}
+body.ml-six-layout button.ml-path-theme::after {
+  content:""; flex:none; margin-right:4px; width:6px; height:6px; transform:rotate(-45deg);
+  border-right:1.5px solid #8e7739; border-bottom:1.5px solid #8e7739;
+}
+body.ml-six-layout button.ml-path-theme[aria-expanded=true]::after { transform:rotate(45deg); }
+body.ml-six-layout button.ml-path-theme:hover,body.ml-six-layout button.ml-path-theme[aria-expanded=true] { background:#eeece5; }
+.ml-path-topic-items { margin:1px 0 6px 7px; }
+.ml-path-topic-items[hidden] { display:none!important; }
+.ml-path-mode .dr-group[data-path-theme] > .dr-group-title { display:none; }
+.dr-group[data-path-theme] > [data-path-label] { min-width:0; margin:12px 0 30px; }
+.dr-group .dm-slot:empty { display:none; }
+body.ml-six-layout .dr-group .dp-lesson { margin:18px 0; padding:0; border:0; background:transparent; box-shadow:none; }
+.dp-lesson, .dp-four > div, .dp-panels > figure { min-width:0; }
+.dp-lesson h2 { font:650 clamp(1.3rem,2.3vw,1.75rem)/1.23 system-ui,sans-serif; letter-spacing:-.025em; color:#10254a; }
+.dp-lesson h3 { font:650 1.05rem/1.35 system-ui,sans-serif; color:#10254a; }
+body .dp-lesson p { color:#384e63; margin:9px 0; line-height:1.58; font-size:.96rem; max-width:88ch; }
+.dp-tools,.dp-legend,.dp-links { display:flex; gap:12px 22px; align-items:end; flex-wrap:wrap; margin:16px 0; }
+.dp-tools label { display:block; min-width:0; max-width:100%; font:600 .86rem/1.45 system-ui,sans-serif; color:#253f59; }
+body .dp-tools select {
+  display:block; min-height:42px; width:100%; margin:4px 0 0; padding:7px 30px 7px 11px;
+  border:1px solid #b8c7d2; border-radius:6px; background:#fff; color:#162f4d; font:550 .91rem/1.45 system-ui,sans-serif;
+}
+.dp-tools .dp-check { display:flex; align-items:center; gap:8px; cursor:pointer; min-height:42px; }
+.dp-check input { width:18px; height:18px; margin:0; accent-color:#00736c; }
+.dp-legend { justify-content:center; font:650 .88rem/1.4 system-ui,sans-serif; color:#41536a; margin:10px 0; }
+.dp-lesson .dp-panels,.dp-four { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:14px; margin:14px 0; }
+body .dr-group .dp-lesson .dp-panels figure { display:flex; flex-direction:column; text-align:center; align-items:center; margin:0; padding:0; border:0; background:transparent; box-shadow:none; }
+.dp-panels h3 { margin:0 0 7px; text-align:center; font-size:1rem; }
+body .dr-group .dp-lesson svg { display:block; width:100%; height:auto; max-width:470px; margin:auto; background:#f8fafc; border:1px solid #d6e0e7; border-radius:6px; }
+body .dr-group .dp-lesson svg text { font:12px system-ui,sans-serif; }
+body .dp-panels figcaption { color:#435b70; font:.84rem/1.45 system-ui,sans-serif; margin:7px 0 0; text-align:center; }
+.dp-panels figure > img, .dp-frame { width:100%; max-width:272px; display:block; height:auto; aspect-ratio:1; border-radius:5px; overflow:hidden; }
+body .dp-frame img { width:700%; max-width:none; max-inline-size:none; height:auto; display:block; }
+#image-denoising .dp-panels { grid-template-columns:repeat(3,minmax(0,1fr)); }
+body .dp-lesson p.dp-note,body .dp-decision,.dp-four>div { background:#edf5f3; border-left:3px solid #087872; padding:12px 16px; max-width:none; margin:16px 0; color:#133e43; }
+body .dp-four>div { margin:0; background:#f6f6f0; border-color:#bea150; }
+body .dp-four p { font-size:.86rem; margin:5px 0; }
+.dp-four strong { font-size:1.17rem; font-variant-numeric:tabular-nums; }
+.dp-links a, .dp-lesson a { color:#165889; font-weight:600; }
+.dp-links { padding-top:10px; font-size:.9rem; border-top:1px solid #d9e1e5; }
+.dp-equivalence { display:flex; justify-content:center; align-items:center; gap:16px; margin:14px auto; }
+.dp-equivalence div { flex:1; padding:14px; background:#f1f5fa; text-align:center; }
+.dp-equivalence strong { display:block; margin-bottom:6px; color:#006b65; }
+#dp-results { margin:12px auto; }
+#dp-results table { width:100%; table-layout:fixed; border-collapse:collapse; font-size:.94rem; }
+#dp-results :is(td,th) { text-align:left; padding:7px 9px; border-bottom:1px solid #d6e1e6; font-variant-numeric:tabular-nums; overflow-wrap:anywhere; }
+#dp-results th { color:#1a3554; background:#fff; }
+#dp-results th:first-child { width:33%; }
+#dp-results .dp-highlight :is(td,th) { background:#f7f3e6; }
+#dp-results .dp-meter { display:block; padding:4px; color:#173656; background:linear-gradient(to right,#b5ded8 var(--score),transparent var(--score)); }
+#dp-results td:last-child .dp-meter { background:linear-gradient(to right,#f4cbb5 var(--score),transparent var(--score)); }
+@media(max-width:680px){
+  body.ml-six-layout button.ml-path-theme { min-height:44px; }
+  .dp-lesson .dp-panels,.dp-four { grid-template-columns:minmax(0,1fr); }
+  #image-denoising .dp-panels,#downsampling .dp-panels { grid-template-columns:repeat(2,minmax(0,1fr)); gap:10px; }
+  #image-denoising .dp-panels figure:first-child { grid-column:1/-1; width:48%; justify-self:center; }
+  .dp-legend { gap:8px 12px; }
+  .dp-tools { gap:10px; }
+  .dp-equivalence { flex-direction:column; gap:4px; }
+  .dp-equivalence div { width:100%; }
+  #dp-results table { font-size:.8rem; }
+  #dp-results :is(td,th) { padding:5px 2px; }
+  .dp-panels figcaption { font-size:.8rem; }
+}
+.dp-checklist { max-width:85ch; padding-left:1.45rem; }
+.dp-checklist li { margin:12px 0; line-height:1.55; }
+
+#dp-four svg { margin:12px auto; background:white; }
+.dp-lesson details.dp-gallery { margin:18px 0; padding:12px; border:1px solid #dae1e8; border-radius:6px; background:#fff; }
+.dp-gallery summary { color:#15375b; font-weight:650; cursor:pointer; }
+#dp-gallery { grid-template-columns:repeat(auto-fit,minmax(min(100%,215px),1fr)); }
+#dp-gallery figcaption { max-width:26ch; font-size:.8rem; }
