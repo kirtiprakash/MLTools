@@ -1,0 +1,85 @@
+/* Stories: editorial timeline, not a gallery of copied infographics. */
+body[data-ml-week] main.stories-museum{max-width:1160px!important;width:100%;min-width:0;margin:0 auto!important;padding:0 clamp(14px,3vw,30px) 36px!important;background:#fffdf9;color:#17243b}
+.stories-museum *{box-sizing:border-box}
+.stories-museum .stories-intro,.stories-museum .story-feature,.stories-museum .story-navigation,.stories-museum .story-era,.stories-museum .stories-end{background:transparent!important;border:0!important;border-radius:0!important;box-shadow:none!important;margin:0!important;padding:26px 0!important}
+.stories-museum .story-kicker{font:650 .73rem/1.4 system-ui,sans-serif;letter-spacing:.09em;color:#806124;text-transform:uppercase;margin-bottom:10px}
+.stories-museum h2{font:650 clamp(1.45rem,2.6vw,2.15rem)/1.2 system-ui,sans-serif!important;color:#10254a;letter-spacing:-.035em;margin:0 0 12px!important}
+.stories-museum p{font:400 .95rem/1.67 system-ui,sans-serif;color:#35465d;overflow-wrap:anywhere}
+.stories-museum a{color:#174a8b;text-decoration:none}
+.stories-museum a:hover{text-decoration:underline}
+.stories-museum .stories-intro{display:grid;grid-template-columns:minmax(0,1.12fr) minmax(0,.88fr);gap:clamp(14px,3vw,38px);align-items:center;border-bottom:1px solid #e1ded5!important}
+.stories-intro p{max-width:60ch;margin:0}
+.stories-museum .stories-intro figure,.stories-museum .story-feature figure{min-width:0;margin:0!important;padding:0!important;background:none!important;border:0!important;box-shadow:none!important}
+.stories-intro svg,.story-feature svg{display:block;width:100%;height:auto;max-width:620px;margin:0 auto;font-family:system-ui,sans-serif}
+.stories-museum figcaption{font:400 .76rem/1.45 system-ui,sans-serif;color:#526176;text-align:center;margin:6px 0 0}
+.story-stats{display:flex;flex-wrap:wrap;gap:20px 28px;margin-top:24px}
+.story-stats>div{display:flex;flex-direction:column;gap:3px}
+.story-stats strong{font:650 1.8rem/1.1 system-ui,sans-serif;letter-spacing:-.045em;color:#10254a}
+.story-stats span{font:500 .77rem/1.5 system-ui,sans-serif;color:#526176}
+.stories-museum .story-feature{display:grid;grid-template-columns:minmax(0,.85fr) minmax(0,1.15fr);gap:20px 30px;align-items:center;padding:22px!important;margin:20px 0!important;background:#f5f3ed!important;border:1px solid #e4dfd3!important;border-radius:8px!important}
+.stories-museum .story-feature h2{font-size:clamp(1.2rem,2vw,1.6rem)!important;line-height:1.25}
+.story-feature p{margin:8px 0}
+.story-feature a{font-size:.86rem;font-weight:600}
+.story-feature-controls{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin:12px 0}
+.story-feature-controls label{flex:1 1 110px;display:flex;justify-content:space-between;gap:8px;margin:0!important;font-size:.85rem!important;color:#10254a}
+.story-feature-controls input[type=range]{flex:1 1 110px;width:100%;max-width:none;padding:0!important;accent-color:#1769aa;border:0!important;background:transparent!important}
+.stories-museum .story-feature-controls button{background:#10254a!important;color:#fff!important;font-weight:550!important;border-color:#10254a!important;padding:8px 11px!important}
+.stories-museum button{border:1px solid #d5dbe1!important;border-radius:5px!important;background:#fffdf9!important;color:#10254a!important;padding:7px 11px!important;font:550 .83rem/1.4 system-ui,sans-serif!important;box-shadow:none!important;cursor:pointer;margin:0!important}
+.stories-museum button:hover{background:#eef4fa!important}
+.stories-museum button[aria-pressed=true]{background:#10254a!important;color:white!important;border-color:#10254a!important}
+.stories-museum .story-navigation{padding:16px 0 20px!important;border-bottom:1px solid #e1ded5!important}
+.story-search-row{display:flex;flex-wrap:wrap;align-items:center;gap:10px}
+.story-search-row label{font-weight:600!important;color:#10254a;font-size:.85rem!important;margin:0!important}
+.story-search-row input{flex:1 1 220px;min-width:0!important;max-width:none!important;font-size:.9rem!important;border:1px solid #cdd5de!important;border-radius:5px!important;padding:9px 11px!important}
+#story-count{font-size:.8rem;color:#526176;font-variant-numeric:tabular-nums;white-space:nowrap;margin-left:auto}
+.story-thread{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-top:14px}
+.story-thread>span{font-size:.78rem;color:#806124;font-weight:650}
+.story-thread>div,.story-era-links{display:flex;gap:6px;flex-wrap:wrap;align-items:center}
+.story-era-links{margin-top:16px;font-size:.8rem;gap:7px 16px}
+.story-era-links a{color:#526176;text-decoration:underline;text-underline-offset:3px}
+.stories-museum .story-era{scroll-margin-top:16px;padding:29px 0 12px!important}
+.story-era-title{border-left:3px solid #c7a64b;padding:2px 0 3px 15px;margin-bottom:17px}
+.story-era-title>span{font:650 .82rem/1.5 system-ui,sans-serif;letter-spacing:.06em;color:#806124}
+.stories-museum .story-era-title h2{font-size:clamp(1.32rem,2.2vw,1.9rem)!important;margin:4px 0 5px!important}
+.story-era-title p{font-size:.86rem;margin:0!important;color:#526176}
+.stories-museum .story-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;align-items:stretch}
+.stories-museum article.story-card{min-width:0;display:flex!important;flex-direction:column;gap:10px;position:relative;background:#fffdf9!important;border:1px solid #e0e2e5!important;border-top:2px solid #a18546!important;border-radius:7px!important;box-shadow:none!important;padding:clamp(15px,2.2vw,22px)!important;scroll-margin-top:16px}
+.stories-museum article.story-card[data-topic=chance]{border-top-color:#1769aa!important}
+.stories-museum article.story-card[data-topic=intelligence]{border-top-color:#087c69!important}
+.story-meta{display:flex;align-items:center;gap:8px;flex-wrap:wrap;color:#526176;font-size:.71rem;line-height:1.5}
+.story-meta time{font:650 1.05rem/1.2 system-ui,sans-serif;color:#806124}
+.story-meta>span:nth-child(2){color:#526176}
+.story-number{margin-left:auto;color:#8a929b;font-variant-numeric:tabular-nums;font-size:.72rem}
+.stories-museum .story-card h3{font:650 clamp(1.17rem,1.9vw,1.42rem)/1.25 system-ui,sans-serif!important;color:#10254a;letter-spacing:-.018em;margin:0!important}
+.stories-museum .story-card .story-byline{font-size:.81rem;line-height:1.45;color:#526176;font-weight:550;margin:0}
+.story-visual{display:flex;align-items:stretch;flex-wrap:wrap;gap:12px;min-width:0;padding:8px 0}
+.story-people{display:flex;gap:10px;flex:0 1 auto;align-items:flex-start;min-width:0}
+.stories-museum .story-portrait{width:86px;max-width:100%;margin:0!important;padding:0!important;border:0!important;background:transparent!important;box-shadow:none!important}
+.portrait-frame{position:relative;width:100%;aspect-ratio:4/5;background:#e9e5da;border-radius:5px;overflow:hidden;display:flex;align-items:center;justify-content:center}
+.portrait-fallback{position:absolute;font:650 1.35rem system-ui,sans-serif;letter-spacing:-.03em;color:#806124}
+.portrait-frame img{position:relative;display:block;width:100%;height:100%;object-fit:contain;background:#e9e5da;border-radius:0!important;max-width:none!important;margin:0!important}
+.story-portrait figcaption{font-size:.67rem!important;text-align:left!important;line-height:1.4}
+.story-portrait figcaption strong,.story-portrait figcaption span,.story-portrait figcaption a{display:block;overflow-wrap:anywhere}
+.story-portrait figcaption strong{font-weight:600;color:#10254a}
+.story-portrait figcaption a{font-size:.65rem;margin-top:2px}
+.stories-museum .story-idea-figure{flex:1 1 195px;min-width:0;margin:0!important;padding:5px 0 0!important;border:0!important;background:transparent!important;box-shadow:none!important;align-self:center}
+.story-idea-figure svg{display:block;width:100%;height:auto;max-width:400px;margin:auto;background:#fafbf9;border:1px solid #edf0f2;border-radius:5px;font-family:system-ui,sans-serif}
+.story-idea-figure figcaption{font-size:.72rem!important;font-weight:550;color:#526176}
+.stories-museum .story-narrative{margin:0;font-size:.91rem}
+.story-insight{border-left:3px solid #c7a64b;background:#f5f3ed;padding:10px 12px;border-radius:4px;min-width:0}
+.story-insight>strong{color:#10254a;font-size:.85rem}
+.stories-museum .story-insight p{font-size:.85rem;line-height:1.55;margin:4px 0 0}
+.stories-museum .story-more{background:transparent!important;border:0!important;border-bottom:1px solid #e1ded5!important;border-radius:0!important;padding:6px 0 10px!important;box-shadow:none!important;margin:0!important}
+.stories-museum .story-more summary,.stories-museum .story-all-credits summary{cursor:pointer;color:#10254a;font-size:.87rem;font-weight:600}
+.story-math{padding:12px;background:#f5f3ed;border-radius:4px;margin:12px 0;color:#10254a;font:500 1.06rem/1.5 "Cambria Math",Georgia,serif;overflow-wrap:anywhere;text-align:center}
+.stories-museum .story-more p,.stories-museum .story-credit p{font-size:.8rem;line-height:1.55;margin:8px 0}
+.story-credit{border-top:1px solid #e1ded5;padding-top:9px;margin-top:10px;color:#526176;font-size:.74rem}
+.stories-museum .story-lab-link{font:600 .85rem/1.45 system-ui,sans-serif;margin-top:auto;display:inline-block}
+.stories-museum .stories-end{margin-top:24px!important;border-top:1px solid #e1ded5!important}
+.stories-end h2{font-size:1.35rem!important}
+.stories-museum .story-all-credits{padding:13px 16px!important;border:1px solid #e1ded5!important;border-radius:6px!important;background:#f5f3ed!important;box-shadow:none!important}
+.stories-museum .story-all-credits p{font-size:.8rem;line-height:1.5}
+.stories-museum [hidden]{display:none!important}
+.stories-museum :focus-visible{outline:2px solid #a18546!important;outline-offset:3px}
+@media(max-width:800px){.stories-museum .stories-intro,.stories-museum .story-feature{grid-template-columns:1fr}.stories-intro figure{max-width:480px;margin:auto!important}.story-feature figure{max-width:560px;width:100%;margin:auto!important}.stories-museum .story-grid{grid-template-columns:1fr}.story-visual{flex-wrap:nowrap}.story-idea-figure{flex:1 1 auto}}
+@media(max-width:450px){.stories-museum .story-feature{padding:14px!important}.story-visual{flex-wrap:wrap}.story-people{flex:0 1 100%}.stories-museum .story-portrait{width:82px}.story-idea-figure{flex:1 1 100%!important}.story-search-row label{width:100%}.story-stats{gap:14px 22px}.story-stats strong{font-size:1.55rem}.story-meta{gap:6px}}
