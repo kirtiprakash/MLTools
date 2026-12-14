@@ -1,0 +1,52 @@
+/* Statistical question pathway: local, scoped and accessible. */
+body[data-ml-week] #stat-method-chooser{margin:22px 0!important;padding:18px 0 24px!important;border:0!important;border-bottom:1px solid #e1ded5!important;background:transparent!important;border-radius:0!important;box-shadow:none!important;min-width:0}
+#stat-method-chooser *{box-sizing:border-box}
+#stat-method-chooser .stc-kicker{display:block;color:#806124;font:650 .73rem/1.5 system-ui,sans-serif;letter-spacing:.06em;margin:0 0 7px}
+#stat-method-chooser h2{font:650 clamp(1.35rem,2.5vw,1.9rem)/1.25 system-ui,sans-serif!important;color:#10254a;letter-spacing:-.025em;margin:0 0 9px}
+#stat-method-chooser p{font:400 .94rem/1.6 system-ui,sans-serif;color:#35465d;margin:8px 0;overflow-wrap:anywhere}
+#stat-method-chooser .stc-shell{min-width:0;background:#fffdf9;border:1px solid #e0e2e5;border-radius:9px;padding:clamp(13px,2.5vw,24px);margin:18px 0}
+#stat-method-chooser .stc-toolbar{display:flex;align-items:center;flex-wrap:wrap;gap:8px 12px;border-bottom:1px solid #e1ded5;padding-bottom:12px;margin-bottom:14px}
+#stat-method-chooser #stc-status{margin-right:auto;color:#806124;font-size:.78rem;font-weight:600}
+#stat-method-chooser button{cursor:pointer;border:1px solid #d5dce3;background:#fff;color:#10254a;border-radius:6px;font:550 .86rem/1.45 system-ui,sans-serif;padding:8px 12px;white-space:normal;text-align:left;box-shadow:none}
+#stat-method-chooser button:hover{border-color:#a18546;background:#f5f3ed}
+#stat-method-chooser button:disabled{opacity:.45;cursor:default}
+#stat-method-chooser #stc-trail{display:flex;flex-wrap:wrap;align-items:center;gap:5px;margin:0 0 16px;min-width:0}
+#stat-method-chooser .stc-crumb{font-size:.75rem;color:#174a8b;padding:4px 7px;background:#f5f3ed;border:0}
+#stat-method-chooser .stc-separator{color:#a18546;font-size:.85rem}
+#stat-method-chooser .stc-question{font:650 clamp(1.2rem,2vw,1.55rem)/1.35 system-ui,sans-serif!important;color:#10254a;margin:8px 0 15px;letter-spacing:-.02em}
+#stat-method-chooser .stc-question:focus{outline:none}
+#stat-method-chooser .stc-options{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:10px}
+#stat-method-chooser button.stc-option{display:grid;grid-template-columns:75px minmax(0,1fr) 10px;gap:11px;align-items:center;padding:13px 10px!important;min-width:0;min-height:95px;background:#fff!important;border:1px solid #d8dfe6!important;border-radius:7px!important}
+#stat-method-chooser button.stc-option:hover{background:#f8f7f2!important;border-color:#a18546!important}
+#stat-method-chooser .stc-option-visual{display:block;min-width:0}
+#stat-method-chooser .stc-option-visual svg{display:block;width:100%;height:auto;max-width:none;border:0;background:none}
+#stat-method-chooser .stc-option-copy{min-width:0}
+#stat-method-chooser .stc-option-copy strong,#stat-method-chooser .stc-option-copy>span{display:block;overflow-wrap:anywhere}
+#stat-method-chooser .stc-option-copy strong{font-size:.95rem;line-height:1.35;font-weight:650;color:#10254a;margin-bottom:4px}
+#stat-method-chooser .stc-option-copy>span{font:400 .79rem/1.45 system-ui,sans-serif;color:#526176}
+#stat-method-chooser .stc-arrow{color:#a18546;font-size:1.1rem}
+#stat-method-chooser .stc-result-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:18px;align-items:center;margin:14px 0}
+#stat-method-chooser .stc-plot{margin:0!important;padding:0!important;min-width:0;background:transparent!important;border:0!important;box-shadow:none!important}
+#stat-method-chooser .stc-plot svg{display:block;width:100%;max-width:430px;height:auto;background:#fafbf9;font-family:system-ui,sans-serif;margin:auto}
+#stat-method-chooser .stc-plot figcaption{text-align:center;color:#64748b;font-size:.73rem;margin-top:6px}
+#stat-method-chooser .stc-info-row{border-bottom:1px solid #e7e8e9;padding:9px 0}
+#stat-method-chooser .stc-info-row strong{font-size:.82rem;color:#10254a}
+#stat-method-chooser .stc-info-row p{font-size:.87rem;margin:4px 0}
+#stat-method-chooser .stc-detail,#stat-method-chooser .stc-count-demo,#stat-method-chooser .stc-reference,#stat-method-chooser .stc-examples{margin:12px 0!important;padding:11px 14px!important;background:#f8f7f2!important;border:1px solid #e1ded5!important;border-radius:6px!important;box-shadow:none!important}
+#stat-method-chooser summary{cursor:pointer;font:600 .88rem/1.5 system-ui,sans-serif!important;color:#10254a!important}
+#stat-method-chooser .stc-links{display:flex;flex-wrap:wrap;gap:7px 18px;font-size:.86rem;margin:14px 0}
+#stat-method-chooser a{color:#174a8b}
+#stat-method-chooser .stc-note{font-size:.81rem;background:#f5f3ed;border-left:3px solid #c7a64b;padding:10px 12px}
+#stat-method-chooser .stc-count-fields{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px 12px;margin:12px 0}
+#stat-method-chooser .stc-count-fields label{display:flex;flex-direction:column;gap:4px;font-size:.82rem;color:#10254a}
+#stat-method-chooser input[type=number]{width:100%;min-width:0;border:1px solid #cdd5de;border-radius:5px;padding:7px;color:#10254a;background:white;font:inherit}
+#stat-method-chooser table{width:100%;border-collapse:collapse;font-size:.82rem}
+#stat-method-chooser th,#stat-method-chooser td{border-bottom:1px solid #dfe3e8;padding:8px;text-align:left}
+#stat-method-chooser .stc-low{background:#f1dfd0;color:#7b4424;font-weight:650}
+#stat-method-chooser .stc-scenarios{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,165px),1fr));gap:8px;margin:12px 0 0}
+#stat-method-chooser .stc-example strong,#stat-method-chooser .stc-example span{display:block}
+#stat-method-chooser .stc-example span{font-size:.76rem;font-weight:400;color:#526176;margin-top:3px}
+#stat-method-chooser .stc-reference-scroll{overflow-x:auto}
+#stat-method-chooser .stc-reference table{min-width:520px}
+#stat-method-chooser :focus-visible{outline:2px solid #a18546;outline-offset:3px}
+@media(max-width:600px){#stat-method-chooser .stc-result-grid{grid-template-columns:1fr}#stat-method-chooser .stc-options{grid-template-columns:1fr}#stat-method-chooser button.stc-option{grid-template-columns:65px minmax(0,1fr) 10px;min-height:80px}#stat-method-chooser .stc-toolbar{gap:6px}#stat-method-chooser .stc-shell{padding:12px}}
