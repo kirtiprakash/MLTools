@@ -25,6 +25,12 @@
     height: auto;
     border-radius: 50%;
   }
+  .ml-contributor img.ml-contributor-portrait {
+    aspect-ratio: 1;
+    height: auto;
+    object-fit: cover;
+    object-position: center 33%;
+  }
   .ml-contributor h3, .ml-contributor p { margin: 0; }
   .ml-contributor .ml-role {
     font-size: .8rem;
@@ -200,7 +206,16 @@
         </div>
       </article>
 
-      <!-- Add up to four more profiles here by copying the article above.
+      <article class="ml-contributor">
+        <img class="ml-contributor-portrait" src="images/ian-van-der-linde.webp" width="192" height="288" alt="Ian van der Linde">
+        <div class="ml-name">
+          <h3>Ian van der Linde</h3>
+          <p class="ml-role">Contributor</p>
+        </div>
+        <p class="ml-bio">Ian van der Linde is an Associate Professor of Computing at Anglia Ruskin University. His research spans artificial intelligence, computer vision and cognitive science, with a particular interest in modelling, measurement and evaluation in AI and human cognition.</p>
+      </article>
+
+      <!-- Add further profiles here by copying a contributor article above.
            Each pair shares a row on wide screens. Profiles stack on phones. -->
     </div>
   </section>
