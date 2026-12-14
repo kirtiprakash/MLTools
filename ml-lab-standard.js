@@ -68,7 +68,7 @@ function setup(){
  const companions=new Map([
    ['SVM_Colab.ipynb','SVM Geometry · Finding the Widest Road'],
    ['notebooks/model-comparison.ipynb','Model Comparison & Selection'],
-   ['notebooks/dimensionality-reduction-figures.ipynb','Illustrated tutorial · Seven methods and all 35 figures'],
+   ['notebooks/dimensionality-reduction-figures.ipynb','Illustrated tutorial · Figures 00–34'],
    ['notebooks/face-patches.ipynb','Image patches · Rebuild a portrait and compare maps'],
    ['notebooks/applied-practice.ipynb','Applied Practice · 16 Short Exercises'],
    ['notebooks/advanced-algorithm-extensions.ipynb','Advanced Algorithm Extensions']
@@ -345,7 +345,9 @@ function setup(){
    if(overview.tutorial){
      const pdf=E('a','','Illustrated tutorial (PDF)');pdf.href=overview.tutorial;examples.append(pdf)
    }
-   primary.append(examples)
+   primary.append(examples);
+   const guide=q('template#ml-tutorial-guide');
+   if(guide)primary.append(guide.content.cloneNode(true))
  }
  overviewBox.append(primary);
  const originalMotivation=E('details','ml-glance-optional');originalMotivation.id='ml-glance-motivation';

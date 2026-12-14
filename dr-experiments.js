@@ -30,6 +30,18 @@
   const sigma = Math.hypot(...fit.scores.map(row=>row[0]));
   text('lambda',fit.axes[0].value.toFixed(2)+' cm²');
   text('singular',sigma.toFixed(3)+'² / 11 ≈ '+(sigma*sigma/11).toFixed(2)+' cm²');
+  // Exclude the selected person. Keep the source row order for exact ties.
+  function nearestRows(table, ref, list) {
+    const ranked=table.map((row,i)=>({
+      i, distance:Math.hypot(...row.map((v,j)=>v-table[ref][j]))
+    })).filter(r=>r.i!==ref).sort((u,v)=>u.distance-v.distance||u.i-v.i).slice(0,3);
+    el(list).replaceChildren(...ranked.map(({i,distance})=>{
+      const item=document.createElement('li');
+      item.textContent='Person '+(i+1)+' · '+distance.toFixed(2)+' cm';
+      return item;
+    }));
+    return ranked.map(r=>r.i);
+  }
   function peopleView() {
     const a = Number(dm('first').value)-1, b = Number(dm('second').value)-1;
     const method = el('score').value;
@@ -58,6 +70,10 @@
     el('scores').innerHTML=strip;
     text('raw-cap','Person '+(a+1)+' (red circle) and person '+(b+1)+' (blue diamond).');
     text('scores-cap',method==='mean'?'Add height and span, then divide by two.':'Only '+(method==='span'?'arm span':'height')+' is used.');
+    const full=nearestRows(people,a,'original-neighbours');
+    const reduced=nearestRows(scores.map(v=>[v]),a,'new-neighbours');
+    const kept=full.filter(i=>reduced.includes(i)).length;
+    text('neighbour-change','Person '+(a+1)+' keeps '+kept+' of the same three neighbours. Ties are ordered by person number.');
     const gap=Math.abs(scores[a]-scores[b]);
     text('people-note','The two points start '+dm('m-before').textContent+' apart. Their summaries differ by '+gap+' cm. '+
       (gap===0?'They land on the same mark. Try another summary.':'The summary distinguishes these two people. Can it recover both measurements?'));

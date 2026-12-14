@@ -624,7 +624,7 @@
       ["seven-methods", "Digit maps"],
       ["breast-cancer", "Breast cancer maps"]
     ],
-    "idea": "What survives when we keep fewer numbers? Rotate a ruler over a scatter plot of leaves. Then follow two people of the same height, rebuild a portrait and test what a map preserves.",
+    "idea": "What do we want to keep? Start with height and arm span. Explore how each method works, compare maps of the same observations, then try image compression and denoising.",
     "uses": "Visualisation of high-dimensional measurements, compression, denoising and feature extraction.",
     "anatomy": [
       "High-dimensional observations and a representation objective",

@@ -117,6 +117,8 @@ for (const width of [1365,390]) {
   const jump = id=>page.evaluate(id=>window.MLToolsLabPath.select(id),id);
   const units = await page.evaluate(()=>window.MLToolsLabPath.units.filter(u=>u.group===1));
   assert.equal(units.length,30);
+  assert.equal(await page.locator('#ml-lab-at-a-glance .dp-reader > ol > li').count(),4);
+  assert.equal(await page.locator('[data-path-label] > a.dp-lesson-page').count(),30);
   assert.equal(units[0].id,'projection');
   assert.equal(units.at(-1).id,'ml-limitations');
   for(const [i,u] of units.entries()){
@@ -149,6 +151,10 @@ for (const width of [1365,390]) {
   await page.locator('.ml-path-prev').click();
   assert.equal(await page.locator('#ml-path-select').inputValue(),'plane');
   await jump('dr-measurements');
+  await page.locator('#dp-score').selectOption('span');
+  await page.locator('#dp-near summary').click();
+  assert.match(await page.locator('#dp-original-neighbours li').first().textContent(),/Person 8 · 6.00 cm/);
+  assert.match(await page.locator('#dp-new-neighbours li').first().textContent(),/Person 11 · 1.00 cm/);
   await page.locator('#dp-score').selectOption('mean');
   assert.match(await page.locator('#dp-people-note').textContent(),/differ by 3 cm/);
   await page.locator('#dm-first').selectOption('2');
@@ -364,7 +370,7 @@ for(const p of publishedLabs){
    }));
    assert.ok(notebooks.length,p+' notebook list');
    if(p==='dimensionality-reduction'){
-     assert.deepEqual(notebooks.slice(0,7).map(n=>n.file),['height-arm-span.ipynb','pca-svd-from-scratch.ipynb','face-patches.ipynb','Image_Denoising_Lab.ipynb','seven-digit-maps.ipynb','Breast_Cancer_Seven_Methods.ipynb','dimensionality-reduction.ipynb']);
+     assert.deepEqual(notebooks.slice(0,8).map(n=>n.file),['height-arm-span.ipynb','pca-svd-from-scratch.ipynb','method-lab.ipynb','dimensionality-reduction.ipynb','seven-digit-maps.ipynb','Breast_Cancer_Seven_Methods.ipynb','face-patches.ipynb','Image_Denoising_Lab.ipynb']);
    }else assert.equal(notebooks[0].label,(await page.locator('header h1').first().textContent()).trim(),p+' topic notebook first');
    assert.equal(new Set(notebooks.map(n=>n.label)).size,notebooks.length,p+' distinct notebook titles');
    for(const {label,file} of notebooks){

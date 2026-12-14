@@ -78,3 +78,14 @@ body .dp-four p { font-size:.86rem; margin:5px 0; }
 .dp-gallery summary { color:#15375b; font-weight:650; cursor:pointer; }
 #dp-gallery { grid-template-columns:repeat(auto-fit,minmax(min(100%,215px),1fr)); }
 #dp-gallery figcaption { max-width:26ch; font-size:.8rem; }
+
+/* Printed tutorial and optional calculation within the height experiment. */
+body.ml-six-layout .dp-reader { margin:14px 0; padding:10px 14px; background:#f7f9f7; border:1px solid #d8e3df; border-radius:6px; }
+body.ml-six-layout .dp-reader summary { font:650 .93rem/1.55 system-ui,sans-serif; color:#155854; cursor:pointer; }
+body.ml-six-layout .dp-reader p,body.ml-six-layout .dp-reader li { font-size:.9rem; color:#34465a; line-height:1.55; }
+body.ml-six-layout .dp-reader ol { margin:6px 0; padding-left:18px; }
+body.ml-six-layout .dp-reader > ol { list-style:none; padding:0; }
+body.ml-six-layout .dp-reader > ol > li { border-top:1px solid #d8e3df; padding:7px 0; }
+body.ml-six-layout .dp-reader li > span { display:block; }
+.dp-neighbours { display:grid; gap:12px; grid-template-columns:repeat(auto-fit,minmax(min(100%,205px),1fr)); }
+body.ml-six-layout a.dp-lesson-page { display:inline-block; margin:14px 0 4px; padding:5px 0; color:#00675d; font:600 .84rem/1.5 system-ui,sans-serif; text-underline-offset:3px; }
