@@ -26,7 +26,27 @@ for(const width of [1365,390]){
     assert.notEqual(await page.locator('#resource-chapter-guide').getAttribute('open'),null);
     await page.locator('#resource-chapter-guide > summary').click();
     if(resource==='python-foundations'){await page.locator('#fd-n').fill('3');assert.match(await page.locator('#foundation-result').innerText(),/1, 3, 5/);}
-    if(resource==='linear-algebra'){await page.locator('#fd-a').fill('0');assert.match(await page.locator('#foundation-result').innerText(),/not invertible/);}
+    if(resource==='linear-algebra'){
+      await page.locator('#fd-a').fill('0');
+      assert.match(await page.locator('#foundation-result').innerText(),/not invertible/);
+      const read = id => page.locator('#'+id).innerText();
+      assert.equal(await read('pca-score'),'+9.90 cm');
+      assert.equal(await read('pca-share'),'94.4%');
+      await page.locator('#pca-angle').fill('0');
+      assert.equal(await read('pca-total'),'1,252 cm²');
+      await page.locator('[data-angle="-45"]').click();
+      assert.equal(await read('pca-score'),'−7.07 cm');
+      assert.equal(await read('pca-share'),'5.6%');
+      await page.locator('#pca-reset').click();
+      assert.equal(await read('pca-total'),'2,364 cm²');
+      assert.equal(await read('svd-estimate'),'(177, 177)');
+      assert.equal(await read('svd-error'),'140 cm²');
+      await page.locator('#svd-two').click();
+      assert.equal(await read('svd-estimate'),await read('svd-real'));
+      assert.equal(await read('svd-error'),'0 cm²');
+      await page.locator('#svd-reset').click();
+      assert.equal(await read('svd-share'),'94.4%');
+    }
     if(resource==='probability'){await page.locator('#fd-p').fill('100');assert.match(await page.locator('#foundation-result').innerText(),/100 \/ 100/);}
     if(resource==='calculus-odes'){await page.locator('#fd-h').fill('0.05');assert.match(await page.locator('#foundation-result').innerText(),/2\.05/);}
     if(resource==='mathematical-optimisation'){await page.locator('#fd-rate').fill('0.5');assert.match(await page.locator('#foundation-result').innerText(),/0\.00/);}

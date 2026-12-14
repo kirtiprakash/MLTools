@@ -1,0 +1,116 @@
+/* Worked example in chapters 10 and 11 of Linear Algebra. */
+.la-case :is(details, .stat-experiment, #pca-compare) { scroll-margin-top: 20px; }
+.la-case .la-grid {
+  display: grid;
+  grid-template-columns: repeat(2,minmax(0,1fr));
+  align-items: center;
+  gap: 12px clamp(12px, 3vw, 32px);
+  margin-block: 14px;
+}
+.la-case .la-grid > * { min-width: 0; }
+.la-case .la-grid figure {
+  width: 100%;
+  max-width: 440px;
+  background: none;
+  padding: 0;
+  margin: 0 auto;
+  border: 0;
+  box-shadow: none;
+}
+.la-case figure + figure { margin-top: 14px; }
+.la-case figure svg { display:block; width:100%; height:auto; background:#fff; }
+.la-case figcaption {
+  font: 400 .81rem/1.5 system-ui,sans-serif;
+  text-align: center;
+  color: #52647d;
+  margin: 7px auto 0;
+  max-width: 48ch;
+}
+.la-case h4 { font: 650 1rem/1.4 system-ui,sans-serif; color:#10254a; margin:.5em 0; }
+.la-case .la-step > summary {
+  display: grid;
+  align-items: baseline;
+  grid-template-columns: auto minmax(0,1fr) auto;
+  gap: 10px;
+  list-style: none;
+  padding: 4px 0;
+}
+.la-case .la-step > summary::-webkit-details-marker { display:none; }
+.la-case .la-step > summary::after {
+  content: '+';
+  font-size: 1.2rem;
+  line-height: 1;
+  color: #174a8b;
+}
+.la-case .la-step[open] > summary::after { content: '−'; }
+.la-case .la-step[open] > summary { padding-bottom: 12px; border-bottom: 1px solid #dfddd5; }
+.la-case .la-step summary small {
+  display:block;
+  font: 400 .84rem/1.5 system-ui,sans-serif;
+  margin-top: 3px;
+  color:#465873;
+}
+.la-case .la-index { font-variant-numeric:tabular-nums; color:#806124; font-size:.82rem; }
+.la-case .la-table { overflow:auto; margin: 12px 0; max-width:100%; }
+.la-case .la-table table {
+  width:100%;
+  border-collapse:collapse;
+  font: 400 .88rem/1.45 system-ui,sans-serif;
+  font-variant-numeric:tabular-nums;
+  background: white;
+  color:#10254a;
+}
+.la-case .la-table caption { font-size:.82rem; text-align:left; padding:0 0 8px; color:#465873; }
+.la-case .la-table :is(th,td) { border:0; border-bottom:1px solid #e1e5eb; padding:6px 9px; text-align:right; }
+.la-case .la-table tr > :first-child, .la-case .la-compare :is(th,td) { text-align:left; }
+.la-case .la-table tbody tr:nth-child(even) { background:#f3f6f9; }
+.la-case .la-table thead th { background:#10254a; color:white; font-weight:600; }
+.la-case .la-table tfoot, .la-case .la-compare tbody tr:nth-last-child(-n+2) { background:#e1f0f1; font-weight:650; color:#115766; }
+.la-case .la-table tbody .la-nine { color:#9f161e; background:#fcece7; font-weight:650; }
+.la-case .la-compare th { width:26%; }
+.la-case .la-compare thead th + th { width:37%; }
+.la-case .la-compare :is(th,td) { padding:10px; vertical-align:top; overflow-wrap:anywhere; }
+.la-case .la-presets { display:flex; align-items:center; flex-wrap:wrap; gap:8px; margin:15px 0; }
+.la-case .la-presets button[aria-pressed=true] { background:#10254a; color:white; border-color:#10254a; }
+.la-case .stat-controls input[type=range] { cursor:pointer; margin:0; height:32px; }
+.la-case .stat-controls select { height:38px; }
+.la-case .stat-controls output { margin-left:6px; color:#174a8b; }
+.la-case .stat-result p { font-size:.92rem; color:#35465d; margin-bottom:0; }
+.la-case #pca-compare { margin-top:28px; }
+.la-case .stat-result strong { font-variant-numeric:tabular-nums; }
+.la-case .stat-metrics { grid-template-columns:repeat(4,minmax(0,1fr)); }
+.la-case #svd-rebuild .stat-metrics { grid-template-columns:repeat(2,minmax(0,1fr)); }
+.la-case .stat-metrics strong { font-size:clamp(1rem,1.5vw,1.18rem); }
+body[data-ml-week] main .la-case .ml-key-equation math[display="block"] { display:block math; width:max-content; }
+.la-case .la-step .ml-key-equation { padding:12px; }
+@media (max-width:800px) {
+  .la-case .la-grid { grid-template-columns:minmax(0,1fr); gap:8px; }
+  .la-case .stat-metrics { grid-template-columns:repeat(2,minmax(0,1fr)); }
+  .la-case .stat-controls label { max-width:none; }
+  .la-case .la-grid .la-table { max-width:550px; width:100%; margin:10px auto; }
+}
+@media (max-width:540px) {
+  .la-case .la-table table { font-size:.79rem; }
+  .la-case .la-table :is(th,td) { padding:6px 4px; }
+  .la-case .la-presets { display:grid; grid-template-columns:1fr 1fr; }
+  .la-case .la-presets button { height:100%; padding:8px 4px; font-size:.8rem; }
+  .la-case .la-step > summary { gap:7px; }
+  .la-case .la-step .ml-key-equation math[display=block] { font-size:1.02rem; }
+  .la-case .la-compare table { table-layout:fixed; }
+  .la-case .la-compare :is(th,td) { font-size:.78rem; padding:8px 4px; hyphens:auto; }
+  .la-case .la-compare th { width:27%; }
+  .la-case .la-compare thead th + th { width:36.5%; }
+}
+.la-case .la-step summary small { letter-spacing:normal; }
+.la-case figure + figure { padding-top:10px; }
+@media (max-width:800px) {
+  .la-case #pca-ruler { display:flex; flex-direction:column; }
+  .la-case #pca-ruler > .la-grid { order:1; }
+  .la-case #pca-ruler .stat-controls { margin-block:4px 0; }
+  .la-case #pca-ruler .la-presets { margin-block:10px; }
+  .la-case #pca-ruler .stat-result p { font-size:.85rem; }
+}
+@media (max-width:360px) {
+  body[data-ml-week] main .la-case .math-eq math[display=block] { font-size:.92rem; }
+  body[data-ml-week] main .la-case .math-eq { padding-inline:8px!important; }
+}
