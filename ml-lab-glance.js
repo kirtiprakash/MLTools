@@ -615,10 +615,12 @@
     "answer": "Its posterior component probabilities can be split between components. These responsibilities express uncertainty under the mixture, not physical fractions of an object."
   },
   "dimensionality-reduction": {
+    "tutorial": "tutorials/dimensionality-reduction.pdf",
     "examples": [
       ["height-pca", "Height and arm span"],
       ["face-patches", "Rebuild a portrait"],
-      ["face-maps", "Compare patch maps"]
+      ["face-maps", "Compare patch maps"],
+      ["seven-methods", "Compare seven digit maps"]
     ],
     "idea": "Two people are both 172 cm tall, yet their arm spans differ by 6 cm. Start with those two measurements. Then reduce 144 pixels to 16 numbers and see which details of a face survive.",
     "uses": "Visualisation of high-dimensional measurements, compression, denoising and feature extraction.",
@@ -631,7 +633,7 @@
       "Explain projection and variance in PCA.",
       "Compare variance, kernel similarities, independent components and distances.",
       "Compare downsampling with PCA and interpret pixel error.",
-      "Test how well metric MDS and t-SNE keep distances and neighbours."
+      "Compare how seven methods, including t-SNE and UMAP, preserve distances and neighbours."
     ],
     "vocab": [
       [

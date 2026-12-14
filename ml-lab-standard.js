@@ -68,6 +68,7 @@ function setup(){
  const companions=new Map([
    ['SVM_Colab.ipynb','SVM Geometry · Finding the Widest Road'],
    ['notebooks/model-comparison.ipynb','Model Comparison & Selection'],
+   ['notebooks/dimensionality-reduction-figures.ipynb','Illustrated tutorial · Seven methods and all 35 figures'],
    ['notebooks/face-patches.ipynb','Image patches · Rebuild a portrait and compare maps'],
    ['notebooks/applied-practice.ipynb','Applied Practice · 16 Short Exercises'],
    ['notebooks/advanced-algorithm-extensions.ipynb','Advanced Algorithm Extensions']
@@ -338,6 +339,9 @@ function setup(){
    const examples=E('p','ml-glance-examples');
    for(const [id,label] of overview.examples){
      const a=E('a','',label);a.href='#'+id;examples.append(a)
+   }
+   if(overview.tutorial){
+     const pdf=E('a','','Illustrated tutorial (PDF)');pdf.href=overview.tutorial;examples.append(pdf)
    }
    primary.append(examples)
  }
