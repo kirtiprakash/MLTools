@@ -5,6 +5,37 @@ const server=http.createServer((req,res)=>{let u=new URL(req.url,'http://localho
 (async()=>{await new Promise(r=>server.listen(0,'127.0.0.1',r));let origin='http://127.0.0.1:'+server.address().port;const b=await chromium.launch({headless:true});try{
 const page=await b.newPage({viewport:{width:1365,height:900}});await page.route('**/*',r=>r.request().url().startsWith(origin)?r.continue():r.abort());let errors=[];page.on('pageerror',e=>errors.push(e.message));
 
+
+for(const width of [1365,390]){
+  errors=[];await page.setViewportSize({width,height:900});
+  await page.goto(origin+'/statistics-inference.html',{waitUntil:'domcontentloaded'});
+  await page.locator('#sb-result .stat-metrics').waitFor();
+  assert.equal(await page.locator('.stat-part').count(),4);
+  assert.equal(await page.locator('#stats-quiz fieldset').count(),10);
+  assert.equal(await page.locator('.stat-guide').getAttribute('open'),null);
+  await page.locator('.stat-guide > summary').click();
+  assert.ok(await page.locator('.stat-guide').getAttribute('open')!==null);
+  await page.locator('.stat-guide > summary').click();
+  await page.locator('#sb-bias').fill('4');assert.match(await page.locator('#sb-result').innerText(),/preferential selection/);
+  await page.locator('#ol-x').fill('50');assert.match(await page.locator('#ol-result').innerText(),/11\.67/);
+  await page.locator('#clt-n').fill('100');assert.match(await page.locator('#clt-result').innerText(),/0\.100/);
+  await page.locator('#bs-stat').selectOption('median');assert.match(await page.locator('#bs-result').innerText(),/Original median/);
+  await page.locator('#pw-n').fill('1000');assert.match(await page.locator('#pw-result').innerText(),/excludes zero/);
+  await page.locator('#ir-mode').selectOption('relation');assert.match(await page.locator('#ir-result').innerText(),/Pearson r/);
+  await page.locator('#stat-method-chooser .stc-examples > summary').click();
+  await page.locator('#stc-scenarios button').first().click();assert.match(await page.locator('#stc-body h3').innerText(),/Welch/);
+  await page.locator('#stc-reset').click();assert.match(await page.locator('#stc-body h3').innerText(),/What would you like to learn/);
+  const sq=page.locator('#stats-quiz');
+  for(const q of await sq.locator('fieldset').all()){const a=await q.getAttribute('data-answer');await q.locator('input[value="'+a+'"]').check()}
+  await sq.locator('button[type=submit]').click();assert.match(await page.locator('#stats-score').innerText(),/10 \/ 10 correct/);
+  await sq.locator('button[type=reset]').click();assert.equal(await sq.locator('input:checked').count(),0);
+  assert.equal(await page.locator('#param').count(),1);
+  const overflow=await page.evaluate(()=>document.documentElement.scrollWidth-window.innerWidth);
+  assert.ok(overflow<=2,'Statistics resource horizontal overflow at '+width+': '+overflow);
+  assert.deepEqual(errors,[],'Statistics resource page errors');
+}
+console.log('Passed Statistics & Inference desktop/mobile interaction checks.');
+
 async function gotoExpanded(url,opts){const r=await page.goto(url,opts);await page.evaluate(()=>window.MLToolsLabPath?.setReading(true));return r}
 const publishedLabs=["intelligence","data-splitting","knn","linear-regression","logistic-regression","bayesian-learning","classification-evaluation","regularisation","decision-trees","ensemble-learning","svm","gaussian-processes","clustering","probabilistic-clustering","dimensionality-reduction","anomaly-detection","graph-learning","probabilistic-graphical-models","probabilistic-networks","hidden-markov-models","time-series","causal-inference","neural-networks","convolutional-learning","neural-sequences","transformers","representation-learning","knowledge-graphs","generative-models","foundation-models","knowledge-grounded-ai","optimisation","reinforcement-learning","data-ethics-privacy","model-comparison"];
 for(const p of publishedLabs){

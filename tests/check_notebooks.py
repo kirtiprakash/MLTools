@@ -5,7 +5,7 @@ import nbformat
 from nbclient import NotebookClient
 root=Path(__file__).resolve().parents[1]
 os.environ.setdefault("MPLBACKEND","Agg")
-paths=sorted((root/"notebooks").glob("*.ipynb"))+[root/"SVM_Colab.ipynb"]
+paths=sorted((root/"notebooks").glob("*.ipynb"))+[root/"SVM_Colab.ipynb", root/"statistics-inference.ipynb"]
 failed=[]
 for path in paths:
     print("Checking",path.relative_to(root),flush=True)

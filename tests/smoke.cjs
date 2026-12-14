@@ -89,3 +89,5 @@ console.log('Passed all 35 conceptual bridge and shared transition asset checks.
 assert.ok(read('ml-lab-standard.js').includes("top.classList.add('ml-path-leaf')"));console.log('Single-activity navigation uses direct destinations.');
 
 require('./stat-chooser.cjs');
+
+require('./statistics-core.cjs');
