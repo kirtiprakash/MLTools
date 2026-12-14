@@ -7,6 +7,46 @@ const page=await b.newPage({viewport:{width:1365,height:900}});await page.route(
 
 
 
+
+for (const width of [1365, 390, 320]) {
+  errors=[]; await page.setViewportSize({width,height:900});
+  await page.goto(origin+'/about.html',{waitUntil:'domcontentloaded'});
+  await page.locator('#ml-view-counts').waitFor({state:'visible',timeout:12000});
+  await page.locator('#ml-flag-message').waitFor({state:'visible'});
+  const layout = await page.evaluate(() => {
+    const bounds=e=>{const r=e.getBoundingClientRect();return {x:r.x,y:r.y,w:r.width,h:r.height}};
+    const cards=[...document.querySelectorAll('.ml-contributor')];
+    const grids=[...document.querySelectorAll('.ml-contributors,.about-grid')];
+    return {cards:cards.map(bounds),portraits:cards.map(c=>bounds(c.querySelector('img'))),
+      imagesLoaded:cards.every(c=>c.querySelector('img').naturalWidth>0),
+      links:cards.map(c=>c.querySelectorAll('.ml-profile-links a').length),
+      grids:grids.map(bounds),overflow:document.documentElement.scrollWidth-innerWidth,
+      total:Number(document.getElementById('ml-view-total').textContent.replace(/,/g,'')),
+      rowSum:[...document.querySelectorAll('#ml-lab-rows td')].reduce((s,e)=>s+(Number(e.textContent.replace(/,/g,''))||0),0)};
+  });
+  assert.equal(layout.cards.length,2);assert.deepEqual(layout.links,[4,3]);
+  assert.ok(layout.imagesLoaded,'About portrait loading');
+  assert.ok(Math.abs(layout.portraits[0].w-layout.portraits[1].w)<1);
+  assert.ok(layout.portraits.every(r=>Math.abs(r.w-r.h)<1),'Square portrait frames');
+  assert.ok(layout.grids.every(r=>Math.abs(r.x-layout.grids[0].x)<2&&Math.abs(r.w-layout.grids[0].w)<2),'Common section grid');
+  if(width===1365){
+    assert.ok(Math.abs(layout.cards[0].y-layout.cards[1].y)<2,'Side-by-side contributors');
+    assert.ok(Math.abs(layout.cards[0].w-layout.cards[1].w)<2&&Math.abs(layout.cards[0].h-layout.cards[1].h)<2,'Equal contributor cards');
+  }else{
+    assert.ok(layout.cards[1].y>=layout.cards[0].y+layout.cards[0].h,'Stacked mobile contributors');
+  }
+  assert.ok(layout.overflow<=2,'About overflow at '+width);
+  assert.equal(layout.total,layout.rowSum,'Total includes every available row, not only visible rows');
+  assert.equal(await page.locator('#ml-lab-rows tr:not([hidden])').count(),5);
+  await page.locator('#ml-show-labs').click();
+  assert.equal(await page.locator('#ml-show-labs').getAttribute('aria-expanded'),'true');
+  assert.equal(await page.locator('#ml-lab-rows tr[hidden]').count(),0);
+  await page.locator('#ml-show-labs').click();
+  assert.equal(await page.locator('#ml-lab-rows tr:not([hidden])').count(),5);
+  assert.deepEqual(errors,[],'About page errors at '+width);
+}
+console.log('Passed About page card alignment, responsive layouts and visitor counter interactions.');
+
 const resourcePages=['python-foundations','linear-algebra','probability','calculus-odes','mathematical-optimisation','information-theory','discrete-mathematics'];
 for(const width of [1365,390]){
   await page.setViewportSize({width,height:900});

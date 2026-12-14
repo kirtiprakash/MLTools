@@ -25,7 +25,7 @@ body[data-ml-week] .ml-about-content > section.about-section {
 }
 body[data-ml-week] .ml-about-content > section.about-section:last-of-type { margin-bottom: 0; }
 .ml-about-content .about-intro { position: relative; }
-body[data-ml-week] .ml-about-content > .about-intro {
+body[data-ml-week] .ml-about-content > section.about-intro {
   border-left: 3px solid var(--ml-gold);
   padding: .15rem 0 .15rem clamp(.85rem, 2vw, 1.25rem);
 }
@@ -165,7 +165,7 @@ body[data-ml-week] .ml-about-content .ml-profile-links a:is(:hover,:focus-visibl
 }
 .ml-about-content .about-explore-card { display: flex; flex-direction: column; }
 .ml-about-content .about-card > p { margin: .45rem 0 .75rem; color: var(--ml-muted); font-size: .92rem; line-height: 1.55; }
-.ml-about-content .about-route-list { margin-top: .3rem; border-top: 1px solid var(--ml-border); }
+.ml-about-content .about-route-list { margin-top: auto; border-top: 1px solid var(--ml-border); }
 body[data-ml-week] .ml-about-content a.about-route {
   display: flex;
   align-items: center;
