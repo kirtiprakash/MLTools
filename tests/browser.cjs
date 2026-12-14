@@ -58,6 +58,19 @@ for(const width of [1365,390]){
   assert.deepEqual(errors,[],'Resources overview errors');
   for(const resource of resourcePages){
     errors=[];await page.goto(origin+'/'+resource+'.html',{waitUntil:'domcontentloaded'});
+    if(resource==='linear-algebra'){
+      const tabs=page.locator('#ml-sidebar .ml-path-switch-button');
+      if(width<1100)await page.locator('.ml-sidebar-toggle').click();
+      assert.deepEqual(await tabs.allTextContents(),['This lab','All laboratories']);
+      await tabs.last().click();
+      assert.ok(await page.locator('#ml-sidebar .ml-sidebar-content').isVisible());
+      await tabs.first().click();
+      assert.equal(await page.locator('#la-local .ml-path-item').count(),12);
+      assert.equal(await page.locator('main details[open]').count(),0);
+      await page.locator('#la-local a[href="#foundation-experiment"]').click();
+      assert.ok(await page.locator('#foundation-experiment[open]').isVisible());
+      if(width<1100)assert.ok(await page.locator('#ml-sidebar').isHidden());
+    }
     await page.locator('#foundation-result .stat-metrics').waitFor();
     assert.equal(await page.locator('#ml-visual-opening svg').count(),1,resource);
     assert.equal(await page.locator('#foundation-quiz fieldset').count(),10,resource);
@@ -69,6 +82,8 @@ for(const width of [1365,390]){
     if(resource==='linear-algebra'){
       await page.locator('#fd-a').fill('0');
       assert.match(await page.locator('#foundation-result').innerText(),/not invertible/);
+      await page.locator('#foundation-part-iii > summary').click();
+      await page.locator('#lesson-10 > summary').click();
       const read = id => page.locator('#'+id).innerText();
       assert.equal(await read('pca-score'),'+9.90 cm');
       assert.equal(await read('pca-share'),'94.4%');
@@ -79,6 +94,7 @@ for(const width of [1365,390]){
       assert.equal(await read('pca-share'),'5.6%');
       await page.locator('#pca-reset').click();
       assert.equal(await read('pca-total'),'2,364 cm²');
+      await page.locator('#lesson-11 > summary').click();
       assert.equal(await read('svd-estimate'),'(177, 177)');
       assert.equal(await read('svd-error'),'140 cm²');
       await page.locator('#svd-two').click();
@@ -86,6 +102,16 @@ for(const width of [1365,390]){
       assert.equal(await read('svd-error'),'0 cm²');
       await page.locator('#svd-reset').click();
       assert.equal(await read('svd-share'),'94.4%');
+      await page.locator('.la-actions button').first().click();
+      assert.equal(await page.locator('main details:not([open])').count(),0);
+      assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth-window.innerWidth<=2),'Expanded algebra overflow');
+      await page.locator('.la-actions button').last().click();
+      assert.equal(await page.locator('main details[open]').count(),0);
+      await page.locator('#resource-chapter-guide > summary').click();
+      await page.locator('#resource-chapter-guide a[href="#lesson-11"]').click();
+      assert.ok(await page.locator('#foundation-part-iii[open] #lesson-11[open]').isVisible());
+      assert.equal(await page.locator('#la-local [aria-current="location"]').getAttribute('href'),'#lesson-11');
+      await page.locator('#ml-check > summary').click();
     }
     if(resource==='probability'){await page.locator('#fd-p').fill('100');assert.match(await page.locator('#foundation-result').innerText(),/100 \/ 100/);}
     if(resource==='calculus-odes'){await page.locator('#fd-h').fill('0.05');assert.match(await page.locator('#foundation-result').innerText(),/2\.05/);}
