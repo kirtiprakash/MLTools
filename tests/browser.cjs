@@ -99,12 +99,38 @@ for (const width of [1365,390]) {
   assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth-window.innerWidth<=2));
   await page.locator('#height-mds a[href="linear-algebra.html#la-mds"]').click();
   await page.locator('#la-mds[open]').waitFor();
+  await page.goto(origin+'/dimensionality-reduction.html#face-patches');
+  assert.equal(await page.locator('#dr-svd').isVisible(),false);
+  assert.equal(await page.locator('#fp-model-cap').textContent(),'5.21% pixel error');
+  assert.equal(await page.locator('#fp-down-cap').textContent(),'8.04% pixel error');
+  for(const method of ['pca','kernel','ica','mds','tsne']){
+    await page.locator('#fp-method').selectOption(method);
+    for(const k of [64,16,4,1]){
+      await page.locator('[data-fp-k="'+k+'"]').click();
+      await page.evaluate(()=>Promise.all(['fp-small','fp-model'].map(id=>document.getElementById(id).decode())));
+      assert.equal(await page.locator('#fp-errors .fp-current').count(),2);
+    }
+  }
+  await page.locator('#fp-reset').click();
+  await page.locator('#fp-maths').click();
+  await page.locator('#la-patches[open]').waitFor();
+  await page.locator('#la-patches a[href$="#face-comparison"]').click();
+  await page.locator('#face-comparison[open]').waitFor();
+  await page.locator('#face-patches a[href="#face-maps"]').click();
+  assert.match(await page.locator('#fp-map-result').textContent(),/Metric MDS kept 1 of 5 and t-SNE kept 4 of 5/);
+  await page.locator('#fp-spot').selectOption('55');
+  await page.locator('#fp-map-method').selectOption('ica');
+  assert.match(await page.locator('#fp-map-note').textContent(),/patch 56/);
+  assert.equal(await page.locator('#fp-left-name').textContent(),'ICA');
+  assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth-window.innerWidth<=2));
+  await page.locator('#face-maps a[href$="#la-map-errors"]').click();
+  await page.locator('#la-map-errors[open]').waitFor();
   await page.waitForLoadState('load');
   await page.waitForFunction(() => !document.activeViewTransition);
   assert.deepEqual(errors,[]);
   await page.close();
 }
-console.log('Passed the four height and arm span activities and derivation links.');
+console.log('Passed height and arm span, face reconstructions, patch maps and derivation links.');
 console.log('Passed foundations and resource overview desktop/mobile checks.');
 
 for(const width of [1365,390]){

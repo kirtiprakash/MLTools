@@ -68,6 +68,7 @@ function setup(){
  const companions=new Map([
    ['SVM_Colab.ipynb','SVM Geometry · Finding the Widest Road'],
    ['notebooks/model-comparison.ipynb','Model Comparison & Selection'],
+   ['notebooks/face-patches.ipynb','Image patches · Rebuild a portrait and compare maps'],
    ['notebooks/applied-practice.ipynb','Applied Practice · 16 Short Exercises'],
    ['notebooks/advanced-algorithm-extensions.ipynb','Advanced Algorithm Extensions']
  ]);
@@ -332,6 +333,13 @@ function setup(){
  primary.append(heading,E('p','ml-glance-idea',overview?.idea||'Explore the central idea, then test it in the visual laboratory.'));
  if(overview){
    const use=E('p','ml-glance-use');use.append(E('strong','','Where it is used: '),document.createTextNode(overview.uses));primary.append(use)
+ }
+ if(overview?.examples?.length){
+   const examples=E('p','ml-glance-examples');
+   for(const [id,label] of overview.examples){
+     const a=E('a','',label);a.href='#'+id;examples.append(a)
+   }
+   primary.append(examples)
  }
  overviewBox.append(primary);
  const originalMotivation=E('details','ml-glance-optional');originalMotivation.id='ml-glance-motivation';

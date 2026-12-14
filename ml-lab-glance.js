@@ -615,7 +615,12 @@
     "answer": "Its posterior component probabilities can be split between components. These responsibilities express uncertainty under the mixture, not physical fractions of an object."
   },
   "dimensionality-reduction": {
-    "idea": "Two people are both 172 cm tall, yet their arm spans differ by 6 cm. Follow them through PCA, kernel PCA, ICA and classical MDS to see what each method keeps.",
+    "examples": [
+      ["height-pca", "Height and arm span"],
+      ["face-patches", "Rebuild a portrait"],
+      ["face-maps", "Compare patch maps"]
+    ],
+    "idea": "Two people are both 172 cm tall, yet their arm spans differ by 6 cm. Start with those two measurements. Then reduce 144 pixels to 16 numbers and see which details of a face survive.",
     "uses": "Visualisation of high-dimensional measurements, compression, denoising and feature extraction.",
     "anatomy": [
       "High-dimensional observations and a representation objective",
@@ -625,8 +630,8 @@
     "outcomes": [
       "Explain projection and variance in PCA.",
       "Compare variance, kernel similarities, independent components and distances.",
-      "Interpret explained variance and reconstruction error.",
-      "Recognise information lost in a two-dimensional visualisation."
+      "Compare downsampling with PCA and interpret pixel error.",
+      "Test how well metric MDS and t-SNE keep distances and neighbours."
     ],
     "vocab": [
       [
