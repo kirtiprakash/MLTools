@@ -62,6 +62,49 @@ for(const width of [1365,390]){
     assert.deepEqual(errors,[],resource+' page errors');
   }
 }
+for (const width of [1365,390]) {
+  const errors=[];
+  const page=await b.newPage({viewport:{width,height:900},reducedMotion:'reduce'});
+  await page.route('**/*',r=>r.request().url().startsWith(origin)?r.continue():r.abort());
+  page.on('pageerror',e=>errors.push(e.message));
+  await page.goto(origin+'/dimensionality-reduction.html#height-pca');
+  const result = id => page.locator('#dm-'+id).textContent();
+  const openMethod = id => page.locator('.dm-tabs:visible a[href="#height-'+id+'"]').click();
+  assert.equal(await result('pc-score'),'+9.90 cm');
+  assert.equal(await result('pc-est'),'(177, 177) cm');
+  await page.locator('[data-dm-pc="2"]').click();
+  assert.equal(await result('pc-est'),'(172, 182) cm');
+  await openMethod('kernel');
+  assert.equal(await result('k-pair'),'0.607');
+  await page.locator('#dm-width').fill('12');
+  assert.equal(await result('k-pair'),'0.882');
+  await page.locator('#height-kernel [data-dm-kernel="linear"]').click();
+  assert.equal(await result('k-share'),'94.4%');
+  assert.equal(await result('k-score'),await result('pc-score'));
+  await openMethod('ica');
+  await page.locator('#dm-white').click();
+  assert.equal(await result('i-contrast'),'2.049');
+  await page.locator('#dm-search').click();
+  assert.equal(await result('angle-val'),'−19°');
+  assert.equal(await result('i-corr'),'0.000');
+  await openMethod('mds');
+  assert.equal(await result('m-after'),'4.24 cm');
+  await page.locator('[data-dm-dim="2"]').click();
+  assert.equal(await result('m-after'),'6.00 cm');
+  assert.equal(await result('m-stress'),'0.0%');
+  await page.locator('#dm-first').selectOption('2');
+  assert.equal(await result('m-before'),await result('m-after'));
+  await page.locator('#dm-reset').click();
+  assert.equal(await result('m-after'),'4.24 cm');
+  assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth-window.innerWidth<=2));
+  await page.locator('#height-mds a[href="linear-algebra.html#la-mds"]').click();
+  await page.locator('#la-mds[open]').waitFor();
+  await page.waitForLoadState('load');
+  await page.waitForFunction(() => !document.activeViewTransition);
+  assert.deepEqual(errors,[]);
+  await page.close();
+}
+console.log('Passed the four height and arm span activities and derivation links.');
 console.log('Passed foundations and resource overview desktop/mobile checks.');
 
 for(const width of [1365,390]){

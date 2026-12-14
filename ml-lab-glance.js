@@ -615,7 +615,7 @@
     "answer": "Its posterior component probabilities can be split between components. These responsibilities express uncertainty under the mixture, not physical fractions of an object."
   },
   "dimensionality-reduction": {
-    "idea": "Represent observations using fewer coordinates while preserving a chosen kind of information, such as variance, neighbourhoods or task-relevant separation.",
+    "idea": "Two people are both 172 cm tall, yet their arm spans differ by 6 cm. Follow them through PCA, kernel PCA, ICA and classical MDS to see what each method keeps.",
     "uses": "Visualisation of high-dimensional measurements, compression, denoising and feature extraction.",
     "anatomy": [
       "High-dimensional observations and a representation objective",
@@ -624,7 +624,7 @@
     ],
     "outcomes": [
       "Explain projection and variance in PCA.",
-      "Distinguish PCA from supervised or nonlinear representations.",
+      "Compare variance, kernel similarities, independent components and distances.",
       "Interpret explained variance and reconstruction error.",
       "Recognise information lost in a two-dimensional visualisation."
     ],
