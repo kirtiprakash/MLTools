@@ -3,28 +3,39 @@
   #contributors { margin: 0 0 1.25rem; }
   .ml-about-content > h2 { margin: 0 0 .45rem; }
   .ml-about-content > p { margin: 0; max-width: 86ch; }
+  /* Match the curriculum cards; use the available content width, not viewport width. */
+  .ml-about-content > section[aria-labelledby="contributors"] {
+    background: transparent;
+    border: 0;
+    box-shadow: none;
+    padding: 0;
+  }
   .ml-contributors {
     display: grid;
-    grid-template-columns: minmax(0, 1fr);
-    gap: 1.5rem;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 24rem), 1fr));
+    gap: 1.1rem;
+    align-items: stretch;
   }
-  .ml-contributor {
+  body[data-ml-week] .ml-contributors > article.ml-contributor {
     display: grid;
-    padding: 0;
-    border: 0;
-    border-radius: 0;
-    grid-template-columns: clamp(8rem, 14vw, 10rem) minmax(0, 1fr);
-    column-gap: 1.75rem;
-    row-gap: .5rem;
-    align-items: start;
-    align-content: start;
-    overflow-wrap: anywhere;
+    grid-template-columns: clamp(4.5rem, 8vw, 5.75rem) minmax(0, 1fr);
+    grid-template-rows: auto 1fr auto;
+    align-items: center;
+    gap: .9rem 1rem;
     min-width: 0;
+    margin: 0;
+    padding: clamp(1rem, 1.9vw, 1.375rem);
+    background: white;
+    border: 1px solid var(--ml-border);
+    border-top: 5px solid var(--ml-accent);
+    border-radius: 14px;
+    box-shadow: 0 6px 18px rgba(7,26,61,.055);
+    overflow-wrap: anywhere;
   }
   .ml-contributor > img {
     display: block;
-    grid-row: 1 / 4;
-    align-self: center;
+    grid-column: 1;
+    grid-row: 1;
     width: 100%;
     height: auto;
     aspect-ratio: 1;
@@ -33,42 +44,58 @@
     border-radius: 50%;
   }
   .ml-contributor img.ml-contributor-portrait { object-position: center 33%; }
-  .ml-contributor .ml-name { align-self: end; }
+  .ml-contributor .ml-name { grid-column: 2; grid-row: 1; min-width: 0; }
   .ml-contributor h3, .ml-contributor p { margin: 0; }
-  .ml-contributor h3 { font-size: 1.5rem; }
+  .ml-contributor h3 {
+    font-size: 1.19rem;
+    line-height: 1.28;
+    letter-spacing: -.015em;
+    color: var(--ml-navy);
+  }
   .ml-contributor .ml-role {
-    font-size: .8rem;
-    font-weight: 700;
+    margin-top: .35rem;
+    font-size: .72rem;
+    line-height: 1.5;
+    font-weight: 800;
     color: var(--ml-accent-dark);
-    letter-spacing: .07em;
+    letter-spacing: .075em;
     text-transform: uppercase;
   }
-  .ml-bio { grid-column: 2; max-width: 74ch; }
+  .ml-contributor .ml-bio {
+    grid-column: 1 / -1;
+    grid-row: 2;
+    align-self: start;
+    max-width: none;
+    font-size: .95rem;
+    line-height: 1.6;
+    color: var(--ml-muted);
+  }
   .ml-profile-links {
-    grid-column: 2;
-    display: flex;
-    flex-wrap: wrap;
-    gap: 0 1.4rem;
+    grid-column: 1 / -1;
+    grid-row: 3;
+    align-self: end;
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0 .65rem;
+    padding-top: .45rem;
+    border-top: 1px solid var(--ml-border);
   }
   body[data-ml-week] .ml-profile-links a[href] {
     display: inline-flex;
     align-items: center;
-    gap: .45rem;
+    gap: .4rem;
+    min-width: 0;
     min-height: 44px;
     color: #79571e;
-    font-size: .9rem;
+    font-size: .83rem;
     font-weight: 650;
     line-height: 1.35;
     text-decoration: none;
   }
-  .ml-profile-links svg { flex: none; width: 1.15rem; height: 1.15rem; fill: #946c2e; }
+  .ml-profile-links svg { flex: none; width: 1rem; height: 1rem; fill: #946c2e; }
   body[data-ml-week] .ml-profile-links a:is(:hover, :focus-visible) {
     color: var(--ml-navy);
     text-decoration: underline;
-  }
-  .ml-contributor + .ml-contributor {
-    border-top: 1px solid var(--ml-border);
-    padding-top: 1.5rem;
   }
   .ml-about-links {
     display: grid;
@@ -80,20 +107,13 @@
   .ml-about-links p { margin: 0; }
   @media (max-width: 760px) {
     .ml-about-links { grid-template-columns: minmax(0, 1fr); }
-    .ml-contributor {
-      grid-template-columns: clamp(3.75rem, 18vw, 5.5rem) minmax(0, 1fr);
-      column-gap: .9rem;
-      row-gap: .75rem;
-      align-items: center;
-    }
-    .ml-contributor > img { grid-row: 1; }
-    .ml-contributor .ml-name { align-self: center; }
-    .ml-contributor :is(.ml-bio, .ml-profile-links) { grid-column: 1 / -1; }
-    .ml-contributor h3 { font-size: 1.25rem; }
-    .ml-contributor .ml-role { font-size: .74rem; }
   }
-  @media (max-width: 650px) {
-    .ml-profile-links { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: .75rem; }
+  @media (max-width: 380px) {
+    body[data-ml-week] .ml-contributors > article.ml-contributor {
+      grid-template-columns: 4rem minmax(0, 1fr);
+      gap: .75rem;
+    }
+    .ml-profile-links { grid-template-columns: minmax(0, 1fr); }
   }
   #visitors {
     display: grid;
@@ -232,7 +252,7 @@
       </article>
 
       <!-- Add further profiles here by copying a contributor article above.
-           Every profile has the same full-width layout and responsive portrait size. -->
+           Cards share a responsive grid, with identical portrait sizes and bottom-aligned profile links. -->
     </div>
   </section>
 
