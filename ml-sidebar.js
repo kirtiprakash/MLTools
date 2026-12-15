@@ -2,8 +2,8 @@
 window.MLToolsCurriculum=groups;
 // Load the study tools only on the curriculum and published lab pages.
 if(home||groups.some(group=>group.labs.some(l=>l.url===here))){
- const styles=document.createElement('link');styles.rel='stylesheet';styles.href='ml-learning.css?v=1';
- const learning=document.createElement('script');learning.src='ml-learning.js?v=1';
+ const styles=document.createElement('link');styles.rel='stylesheet';styles.href='ml-learning.css?v=2';
+ const learning=document.createElement('script');learning.src='ml-learning.js?v=2';
  document.head.append(styles,learning);
 }
 // A single country widget per top-level MLTools page. Keep embedded exercises,

@@ -63,12 +63,12 @@ body .learn-exit{position:fixed;top:10px;right:15px;z-index:5000}
  body .learn-ui :is(button,select),body .learn-ui a.learn-primary,body .learn-ui button.learn-bookmark,body .learn-card summary{min-height:44px!important}
  body .learn-ui select{font-size:16px!important}
  body .learn-card summary{padding:10px 0!important}
- body .learn-tools>.learn-row:first-child,body #ml-start>.learn-row:first-child{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}
- body #ml-start>.learn-row:first-child>*{grid-column:1/-1}
- body .learn-tools>.learn-row:first-child>:is(button,select){width:100%!important;padding-inline:5px!important}
- body .learn-tools>.learn-row:first-child>select{grid-column:1/-1}
- body .learn-tools>.learn-row:first-child>button:last-child{grid-column:1/-1}
- body .learn-tools>.learn-row:first-child>button{font-size:.84rem!important}
+ body .learn-tools>.depth-actions,body #ml-start>.depth-actions{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}
+ body #ml-start>.depth-actions>*{grid-column:1/-1}
+ body .learn-tools>.depth-actions>:is(button,select){width:100%!important;padding-inline:5px!important}
+ body .learn-tools>.depth-actions>select{grid-column:1/-1}
+ body .learn-tools>.depth-actions>button:last-child{grid-column:1/-1}
+ body .learn-tools>.depth-actions>button{font-size:.84rem!important}
 }
 @media print{
  body:has(>.learn-paper)>:not(.learn-paper),body .learn-tools,body .learn-record,body .learn-dialog{display:none!important}
@@ -77,4 +77,47 @@ body .learn-exit{position:fixed;top:10px;right:15px;z-index:5000}
  body .learn-paper article{break-before:page;box-shadow:none;border:0}
  body .learn-paper article:first-of-type{break-before:auto}
  body .learn-paper a::after{content:" (" attr(href) ")";font-size:9pt}
+}
+
+/* Learning depth. Keep the three choices visible even on a narrow phone. */
+.depth-options{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;container-type:inline-size}
+.depth-cards{margin:0 0 16px}
+.depth-tabs{gap:5px}
+.depth-option[data-depth=quick]{--tone:#087468;--wash:#eff9f6}
+.depth-option[data-depth=guided]{--tone:#245b9c;--wash:#f1f6fc}
+.depth-option[data-depth=deep]{--tone:#704495;--wash:#f8f4fb}
+body .learn-ui .depth-options button.depth-option{
+ display:grid!important;grid-template-columns:1fr auto;grid-template-rows:auto auto 1fr auto;
+ justify-content:stretch;align-items:center;text-align:left!important;width:100%!important;
+ padding:16px!important;gap:6px;line-height:1.4!important;height:auto!important;
+ border:1px solid #d5dce5!important;border-radius:10px!important;background:#fff!important;color:#071a3d!important;
+}
+body .learn-ui .depth-options button.depth-option:is([aria-pressed=true],:hover){
+ background:var(--wash)!important;border-color:var(--tone)!important;box-shadow:inset 0 0 0 1px var(--tone)!important;
+}
+.depth-option .depth-head{grid-column:1/-1;display:flex;align-items:center;gap:7px;color:var(--tone);font-weight:750;font-size:.92rem}
+.depth-option .depth-head svg{width:21px;height:21px;flex:none}
+.depth-option[aria-pressed=true] .depth-head:after{content:'✓';margin-left:auto;font-weight:800}
+.depth-option .depth-title{font-size:1.16rem;font-weight:700}
+.depth-option .depth-time{font-size:.8rem;color:#495a71;white-space:nowrap}
+.depth-option .depth-copy,.depth-option .depth-goal{grid-column:1/-1;align-self:start;font-size:.87rem;font-weight:400;line-height:1.5;color:#465871}
+.depth-option .depth-goal{margin-top:5px;border-top:1px solid #dce2e8;padding-top:9px;font-weight:600;color:var(--tone);font-size:.8rem}
+body .learn-ui .depth-tabs button.depth-option{padding:9px 12px!important;grid-template-rows:auto auto;gap:2px 5px}
+.depth-tabs .depth-title{font-size:.83rem;font-weight:500}
+.depth-tabs .depth-head svg{width:17px;height:17px}
+@container (max-width:740px){
+ .depth-cards .depth-option .depth-time{grid-column:1/-1}
+ body .learn-ui .depth-tabs button.depth-option{padding:8px 2px!important;display:flex!important;flex-direction:column;align-items:center;justify-content:center;text-align:center!important}
+ .depth-tabs .depth-head{font-size:clamp(.69rem,3.5cqi,.87rem);gap:3px}
+ .depth-tabs .depth-head svg{display:none}
+ .depth-tabs .depth-title,.depth-tabs .depth-time{font-size:clamp(.68rem,3.2cqi,.8rem)}
+ .depth-tabs .depth-option[aria-pressed=true] .depth-head:after{display:none}
+ body .learn-ui .depth-tabs button.depth-option[aria-pressed=true]{box-shadow:inset 0 -4px var(--tone)!important}
+}
+@container (max-width:620px){
+ body .learn-ui .depth-cards button.depth-option{grid-column:1/-1;grid-template-rows:auto auto auto;padding:12px!important;gap:3px 8px}
+ .depth-cards .depth-option .depth-time{grid-column:2;grid-row:1}
+ .depth-cards .depth-head{grid-column:1}
+ .depth-cards .depth-title{font-size:1rem;grid-column:1/-1}
+ .depth-cards .depth-option .depth-goal{display:none}
 }

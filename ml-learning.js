@@ -172,18 +172,65 @@ const problems=[
  ['Generate new examples','generative-models knowledge-grounded-ai'],
  ['Compare models fairly','model-comparison regularisation']
 ];
+// The homepage and every laboratory use the same route names and time estimates.
+const depths={
+ quick:['Discover','Quick start','Predict what will happen, then try one visual experiment. No coding needed.','For curious beginners','<circle cx="10" cy="10" r="6.5"/><path d="m15 15 6 6M10 7v6M7 10h6"/>'],
+ guided:['Understand','Guided lab','Work through selected experiments, then check your understanding.','Step-by-step practice','<path d="M12 6Q7 3 2 5v14q5-2 10 1 5-3 10-1V5q-5-2-10 1v14M5 9l4 1M15 10l4-1"/>'],
+ deep:['Master','Deep dive','Explore the full lab, from experiments and theory to Python and the quiz.','Independent study','<path d="M3 3v17h18M6 16l5-6 4 3 6-9M16 4h5v5"/>']
+};
+function depthPicker(active,onChange,k){
+ const group=el('div',null,'depth-options '+(k?'depth-tabs':'depth-cards'));
+ group.setAttribute('role','group');group.setAttribute('aria-label','Choose your learning depth');
+ const buttons=[];
+ function show(key){
+  for(const b of buttons)b.setAttribute('aria-pressed',String(b.dataset.depth===key));
+ }
+ for(const [key,[verb,title,description,goal,icon]] of Object.entries(depths)){
+  const time=key==='quick'?'5–10':key==='guided'?(k?estimate(k):'25–40'):'60+';
+  const b=button('',()=>{show(key);onChange(key)},'depth-option');
+  b.dataset.depth=key;
+  const head=el('span',null,'depth-head');
+  head.innerHTML='<svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round">'+icon+'</svg>';
+  head.append(el('span',verb));
+  b.append(head,el('span',title,'depth-title'),el('span',time+' min','depth-time'));
+  if(!k)b.append(el('span',description,'depth-copy'),el('span',goal,'depth-goal'));
+  buttons.push(b);group.append(b);
+ }
+ show(active);
+ return {group,show};
+}
+let homeDepth;
 function refreshHome(){
  const start=$('#ml-start');if(!start)return;
  const k=keys.filter(k=>status(k).last).sort((a,b)=>(record(b).time||0)-(record(a).time||0))[0];
  const s=k&&status(k);
- const launch=link(k?'Continue learning':'Start your first experiment',k?resume(k,s.last):firstLab,'learn-primary');
+ const launch=link('',firstLab,'learn-primary');
  const picker=choice('Find a lab by problem',[['','Find a lab by problem'],...problems.map(([goal,labs])=>[labs,goal])]);
  const links=row();links.setAttribute('aria-live','polite');
- picker.onchange=()=>{links.replaceChildren();if(picker.value)for(const k of picker.value.split(' '))links.append(link(labs[k],k+'.html'))};
+ picker.onchange=()=>{links.replaceChildren();if(picker.value)for(const slug of picker.value.split(' '))links.append(link(labs[slug],slug+'.html'+(homeDepth?'?route='+homeDepth:'')))};
+ const info=el('p',null,'learn-muted');info.setAttribute('role','status');
+ function applyDepth(key){
+  homeDepth=key;
+  launch.href=key==='quick'?firstLab:'intelligence.html?route='+key+'#ml-activity-1-1';
+  launch.textContent=key==='quick'?'Try the first experiment →':'Start '+depths[key][1].toLowerCase()+' →';
+  info.textContent=depths[key][1]+' selected. Start in the Intelligence Laboratory or choose any lab below.';
+  for(const a of all('.ml-uniform-card.ready a.ml-card-action')){
+   const slug=a.getAttribute('href').split('.')[0];
+   if(Object.hasOwn(courses,slug))a.setAttribute('href',slug+'.html?route='+key);
+  }
+  picker.onchange();
+ }
+ const initial=homeDepth||(Object.hasOwn(depths,s?.route)?s.route:'quick');
+ const depth=depthPicker(initial,applyDepth);
  start.classList.add('learn-ui');
- start.replaceChildren(row(launch,picker,button('My learning',()=>myLearning())));
- const info=k?labs[k]+(s.label?' · '+s.label:'')+' · '+s.completed+'/'+s.total+' activities complete':'Try the automatic fan in 5 minutes. No code or maths needed.';
- start.append(el('p',info,'learn-muted'),links);
+ const tools=row(launch,picker,button('My learning',()=>myLearning()));
+ tools.classList.add('depth-actions');
+ start.replaceChildren(depth.group,tools,info,links);
+ if(k){
+  const recent=row(link('Continue learning',resume(k,s.last)),el('small',labs[k]+' · '+s.completed+'/'+s.total+' activities complete'));
+  start.prepend(recent);
+ }
+ applyDepth(initial);
  for(const a of all('.ml-uniform-card.ready a.ml-card-action')){
   const slug=a.getAttribute('href').split('.')[0],data=courses[slug];if(!data)continue;
   const card=a.closest('article');$('.learn-card',card)?.remove();
@@ -440,27 +487,36 @@ function mount({page:k,units,select,current,reading,marker,controls,next,prev,do
  const quiz=$('form[data-ml-quiz]');
  const check=units.find(u=>u.node.contains(quiz))||units.find(u=>u.g===4);
  const routes={quick:[first,practice[0]],guided:[first,...practice,check],deep:units};
- const chooser=choice('Learning route',[['quick','Quick start · 5–10 min'],['guided','Guided lab · '+estimate(k)+' min'],['deep','Deep dive · 60+ min']]);
+
  const startURL=new URL(location.href);
  const requested=startURL.searchParams.get('route')||record(k).route;
- chooser.id='learn-route';chooser.value=Object.hasOwn(routes,requested)?requested:'deep';
- if(startURL.searchParams.has('route')){
-  startURL.searchParams.delete('route');history.replaceState(history.state,'',startURL);
+ let active=Object.hasOwn(routes,requested)?requested:(current()===first?'quick':'deep');
+ const depth=depthPicker(active,key=>{
+  active=key;
+  if(!route().includes(current()))select(route()[1],{navigate:true,scroll:false});
+  else update();
+ },k);
+ depth.group.id='learn-route';
+ const explicit=startURL.searchParams.has('route');
+ if(explicit){
+  startURL.searchParams.delete('route');window.history.replaceState(window.history.state,'',startURL);
   requestAnimationFrame(()=>marker.scrollIntoView({block:'start'}));
  }
  const toolbar=el('div',null,'learn-tools learn-ui');
  const saved=bookmark(k);
- const actions=row(chooser,saved,button('My learning',()=>myLearning()),button('Share & teach',()=>share(current())));
+ const actions=row(saved,button('My learning',()=>myLearning()),button('Share & teach',()=>share(current())));
  window.addEventListener('ml-bookmarks',()=>$('.learn-bookmark',actions)?.replaceWith(bookmark(k)));
  const info=el('small',null,'learn-muted'),message=el('small');message.setAttribute('role','status');
  const panels=new Map(),slot=el('div');
- toolbar.append(actions,info,message,slot);marker.after(toolbar);
+ actions.classList.add('depth-actions');
+ info.setAttribute('role','status');
+ toolbar.append(depth.group,info,actions,message,slot);marker.after(toolbar);
  const reflect=button('Record observation',()=>{
   const panel=panels.get(current());if(!panel)return;
   panel.open=true;panel.scrollIntoView({block:'start'});all('textarea',panel)[1].focus({preventScroll:true});
  });
  const bottom=row(reflect);bottom.classList.add('learn-ui','learn-record');controls.before(bottom);
- const route=()=>routes[chooser.value];
+ const route=()=>routes[active];
  const steps=()=>route().includes(current())?route():units;
  let now;
  const resumeRoute=button('Return to route',()=>select(route()[1],{navigate:true,scroll:true}));
@@ -472,8 +528,9 @@ function mount({page:k,units,select,current,reading,marker,controls,next,prev,do
   now=u;resumeRoute.hidden=index>=0;
   toolbar.hidden=!focused;bottom.hidden=!focused||u.g!==1;
   if(!focused)return;
-  const label=chooser.value==='quick'?'Overview and one experiment':chooser.value==='guided'?'Selected experiments and knowledge check':'All activities, maths and Python';
-  info.textContent=index<0?'Extra activity · All sections are available.':label+' · '+(index+1)+' of '+route().length;
+  depth.show(active);
+  const label=active==='quick'?'One experiment · No coding needed':active==='guided'?'Selected experiments and a knowledge check':'Full lab with theory, Python and quiz';
+  info.textContent=label+' · '+(index<0?'Extra activity':(index+1)+' of '+route().length);
   for(const [unit,item] of navItems)item.classList.toggle('learn-optional',!route().includes(unit));
   const seq=steps(),i=seq.indexOf(u);
   prev.disabled=i<=0;
@@ -483,18 +540,14 @@ function mount({page:k,units,select,current,reading,marker,controls,next,prev,do
    if(!panels.has(u))panels.set(u,reflection(k,u));
    if(slot.firstChild!==panels.get(u))slot.replaceChildren(panels.get(u));
   }else slot.replaceChildren();
-  if(!amend(k,{time:Date.now(),route:chooser.value,label:u.label,total:units.length}))message.textContent='Browser storage is unavailable. Progress will last for this visit only.';
+  if(!amend(k,{time:Date.now(),route:active,label:u.label,total:units.length}))message.textContent='Browser storage is unavailable. Progress will last for this visit only.';
  }
  const go=u=>select(u,{navigate:true,scroll:true});
- chooser.onchange=()=>{
-  const list=route();
-  if(!list.includes(current()))go(list[1]);else update();
- };
  next.onclick=()=>{
   const list=steps(),i=list.indexOf(current());
   if(list[i+1])go(list[i+1]);
-  else if(list===routes.quick){chooser.value='guided';go(routes.guided[2])}
-  else if(list===routes.guided){chooser.value='deep';go(units.find(u=>u.g===2))}
+  else if(list===routes.quick){active='guided';go(routes.guided[2])}
+  else if(list===routes.guided){active='deep';go(units.find(u=>u.g===2))}
  };
  prev.onclick=()=>{const list=steps();go(list[list.indexOf(current())-1])};
  const cap=$('#research-notebook');
@@ -502,6 +555,7 @@ function mount({page:k,units,select,current,reading,marker,controls,next,prev,do
   const access=row(button('Open my lab notebook',()=>myLearning('Notebook')),el('small','Review saved experiments from every lab.'));
   access.classList.add('learn-ui');$('h2,h3',cap)?.after(access);
  }
+ if(startURL.hash===''&&explicit&&!route().includes(current()))select(first,{navigate:false});
  revision(k,units,quiz);
  sync();
  const url=new URL(location.href),payload=url.searchParams.get('setup');
@@ -509,7 +563,7 @@ function mount({page:k,units,select,current,reading,marker,controls,next,prev,do
   let ok=false;
   try{if(payload.length<16000)ok=restoreSetup(current(),JSON.parse(atob(payload)))}catch{}
   message.textContent=ok?'Shared settings loaded.':'Some shared settings could not be restored. Check the controls before running.';
-  url.searchParams.delete('setup');history.replaceState(history.state,'',url);
+  url.searchParams.delete('setup');window.history.replaceState(window.history.state,'',url);
  }
  return sync;
 }
