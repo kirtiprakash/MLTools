@@ -3,7 +3,7 @@ window.MLToolsCurriculum=groups;
 // Load the study tools only on the curriculum and published lab pages.
 if(home||groups.some(group=>group.labs.some(l=>l.url===here))){
  const styles=document.createElement('link');styles.rel='stylesheet';styles.href='ml-learning.css?v=4';
- const learning=document.createElement('script');learning.src='ml-learning.js?v=4';
+ const learning=document.createElement('script');learning.src='ml-learning.js?v=5';
  document.head.append(styles,learning);
 }
 // A single country widget per top-level MLTools page. Keep embedded exercises,
@@ -184,6 +184,10 @@ function render(){
   .sort((a,b)=>b.score-a.score).map(m=>m.item);
  if(terms.some(t=>['colab','python','notebook','notebooks','jupyter'].includes(t))){
   matches=matches.map(x=>Object.hasOwn(topics,x.url.slice(0,-5))?{...x,url:x.url+'#ml-colab-fold',group:'Python & Colab · '+x.group}:x);
+ }
+ if(body.classList.contains('ml-home-course')){
+  const guided=new Set([...document.querySelectorAll('#ml-sidebar .ml-sidebar-labs a[href$="?route=guided"]')].map(a=>a.getAttribute('href').split('?')[0]));
+  matches=matches.map(x=>guided.has(x.url)?{...x,url:x.url+'?route=guided'}:x);
  }
  active=0;results.replaceChildren();
  matches.forEach((x,i)=>{const a=anchor('',x.url,'ml-search-result');a.append(create('strong','',x.title),create('small','',(x.planned?'Planned · ':'')+x.group));a.dataset.index=i;results.append(a)});

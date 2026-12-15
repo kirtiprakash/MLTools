@@ -202,9 +202,12 @@ function depthPicker(active,onChange,k){
  show(active);
  return {group,show};
 }
-// A bare lab URL respects the destination's own position and mode.
-// Only tasters and explicitly shared links should override that choice.
+// Keep saved choices local to each lab, including when a learner switches topics.
 const storedDepth=state=>Object.hasOwn(depths,state?.route)?state.route:'guided';
+function curriculumURL(slug){
+ // Make the default explicit for first visits, including cached versions of the labs.
+ return slug+'.html'+(Object.hasOwn(depths,record(slug).route)?'':'?route=guided');
+}
 function refreshHome(){
  const start=$('#ml-start');if(!start)return;
  const launch=$('a.learn-primary',start),intro=$('#ml-current-activity',start);
@@ -235,12 +238,16 @@ function refreshHome(){
   library.innerHTML='<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" aria-hidden="true"><path d="M6 3h14v18H6zM3 7h5M3 12h5M3 17h5M11 8h6M11 12h6"/></svg><span>My learning</span>';
   ($('#ml-workspace-tools')||$('.ml-topline')).prepend(library);
  }
+ for(const a of all('#ml-sidebar .ml-sidebar-labs a,footer a')){
+  const slug=a.pathname.split('/').pop().split('.')[0];
+  if(!a.hash&&Object.hasOwn(courses,slug))a.setAttribute('href',curriculumURL(slug));
+ }
  const finder=$('#ml-problem'),links=$('#ml-problem-links');
  const picker=choice('Find a lab by problem',[['','Find a lab by problem'],...problems.map(([goal,labs])=>[labs,goal])]);
  picker.value=$('select',finder)?.value||'';
  picker.onchange=()=>{
   links.replaceChildren();
-  if(picker.value)for(const slug of picker.value.split(' '))links.append(link(labs[slug],slug+'.html'));
+  if(picker.value)for(const slug of picker.value.split(' '))links.append(link(labs[slug],curriculumURL(slug)));
  };
  finder.replaceChildren(picker);
  picker.onchange();
@@ -253,13 +260,14 @@ function refreshHome(){
   const req=el('details');req.open=!!wasOpen;
   req.append(el('summary','Lab details'),el('small',experiments+' experiment'+(experiments===1?'':'s')+' in the full lab'));
   req.append(el('small',prior.length?'Suggested background':'No prior knowledge required'));
-  for(const item of prior)req.append(link(labs[item],item+'.html'));
+  for(const item of prior)req.append(link(labs[item],curriculumURL(item)));
   const save=bookmark(slug);save.title='Bookmark this lab';
   a.before(meta);meta.append(time,save,row(req,a));
   const complete=p.last&&quickDone(slug);
   const key=storedDepth(p),duration=key==='quick'?'5–10':key==='guided'?estimate(slug):'60+';
   time.textContent=level+' · '+depths[key][1]+' · '+duration+' min';
   const label=p.finished||key==='quick'&&complete?'Revisit':p.last?'Continue':'Explore';
+  a.setAttribute('href',curriculumURL(slug));
   a.firstChild.textContent=label+' ';a.setAttribute('aria-label',label+' '+labs[slug]);
  }
 }
@@ -517,7 +525,7 @@ function mount({page:k,units,select,current,reading,marker,controls,next,prev,do
   // Hash links are scrolled by the activity router. Do not race its scroll with a second one.
   if(!startURL.hash){
    if(!route().includes(current()))select(first,{navigate:false});
-   requestAnimationFrame(()=>marker.scrollIntoView({block:'start',behavior:'instant'}));
+   if(current()!==first)requestAnimationFrame(()=>marker.scrollIntoView({block:'start',behavior:'instant'}));
   }
  }
 
