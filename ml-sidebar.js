@@ -2,8 +2,8 @@
 window.MLToolsCurriculum=groups;
 // Load the study tools only on the curriculum and published lab pages.
 if(home||groups.some(group=>group.labs.some(l=>l.url===here))){
- const styles=document.createElement('link');styles.rel='stylesheet';styles.href='ml-learning.css?v=3';
- const learning=document.createElement('script');learning.src='ml-learning.js?v=3';
+ const styles=document.createElement('link');styles.rel='stylesheet';styles.href='ml-learning.css?v=4';
+ const learning=document.createElement('script');learning.src='ml-learning.js?v=4';
  document.head.append(styles,learning);
 }
 // A single country widget per top-level MLTools page. Keep embedded exercises,
@@ -184,13 +184,6 @@ function render(){
   .sort((a,b)=>b.score-a.score).map(m=>m.item);
  if(terms.some(t=>['colab','python','notebook','notebooks','jupyter'].includes(t))){
   matches=matches.map(x=>Object.hasOwn(topics,x.url.slice(0,-5))?{...x,url:x.url+'#ml-colab-fold',group:'Python & Colab · '+x.group}:x);
- }
- const depth=body.dataset.learningDepth;
- if(depth){
-  const destinations=new Map([...document.querySelectorAll('#ml-sidebar .ml-sidebar-labs a[href*="?route="]')].map(a=>{
-   const href=a.getAttribute('href');return [href.split('?')[0],href];
-  }));
-  matches=matches.map(x=>destinations.has(x.url)?{...x,url:destinations.get(x.url)}:x);
  }
  active=0;results.replaceChildren();
  matches.forEach((x,i)=>{const a=anchor('',x.url,'ml-search-result');a.append(create('strong','',x.title),create('small','',(x.planned?'Planned · ':'')+x.group));a.dataset.index=i;results.append(a)});

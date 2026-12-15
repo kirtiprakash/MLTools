@@ -72,7 +72,6 @@ body .learn-exit{position:fixed;top:10px;right:15px;z-index:5000}
 
 /* Learning depth. Keep the three choices visible even on a narrow phone. */
 .depth-options{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;container-type:inline-size}
-.depth-cards{margin:0 0 16px}
 .depth-tabs{gap:5px}
 .depth-option[data-depth=quick]{--tone:#087468;--wash:#eff9f6}
 .depth-option[data-depth=guided]{--tone:#245b9c;--wash:#f1f6fc}
@@ -83,7 +82,7 @@ body .learn-ui .depth-options button.depth-option{
  padding:16px!important;gap:6px;line-height:1.4!important;height:auto!important;
  border:1px solid #d5dce5!important;border-radius:10px!important;background:#fff!important;color:#071a3d!important;
 }
-body .learn-ui .depth-options button.depth-option:is([aria-pressed=true],:hover){
+body .learn-ui .depth-options button.depth-option[aria-pressed=true]{
  background:var(--wash)!important;border-color:var(--tone)!important;box-shadow:inset 0 0 0 1px var(--tone)!important;
 }
 .depth-option .depth-head{grid-column:1/-1;display:flex;align-items:center;gap:7px;color:var(--tone);font-weight:750;font-size:.92rem}
@@ -91,26 +90,16 @@ body .learn-ui .depth-options button.depth-option:is([aria-pressed=true],:hover)
 .depth-option[aria-pressed=true] .depth-head:after{content:'✓';margin-left:auto;font-weight:800}
 .depth-option .depth-title{font-size:1.16rem;font-weight:700}
 .depth-option .depth-time{font-size:.8rem;color:#495a71;white-space:nowrap}
-.depth-option .depth-copy,.depth-option .depth-goal{grid-column:1/-1;align-self:start;font-size:.87rem;font-weight:400;line-height:1.5;color:#465871}
-.depth-option .depth-goal{margin-top:5px;border-top:1px solid #dce2e8;padding-top:9px;font-weight:600;color:var(--tone);font-size:.8rem}
 body .learn-ui .depth-tabs button.depth-option{padding:9px 12px!important;grid-template-rows:auto auto;gap:2px 5px}
 .depth-tabs .depth-title{font-size:.83rem;font-weight:500}
 .depth-tabs .depth-head svg{width:17px;height:17px}
 @container (max-width:740px){
- .depth-cards .depth-option .depth-time{grid-column:1/-1}
  body .learn-ui .depth-tabs button.depth-option{padding:8px 2px!important;display:flex!important;flex-direction:column;align-items:center;justify-content:center;text-align:center!important}
  .depth-tabs .depth-head{font-size:clamp(.69rem,3.5cqi,.87rem);gap:3px}
  .depth-tabs .depth-head svg{display:none}
  .depth-tabs .depth-title,.depth-tabs .depth-time{font-size:clamp(.68rem,3.2cqi,.8rem)}
  .depth-tabs .depth-option[aria-pressed=true] .depth-head:after{display:none}
  body .learn-ui .depth-tabs button.depth-option[aria-pressed=true]{box-shadow:inset 0 -4px var(--tone)!important}
-}
-@container (max-width:620px){
- body .learn-ui .depth-cards button.depth-option{grid-column:1/-1;grid-template-rows:auto auto auto;padding:12px!important;gap:3px 8px}
- .depth-cards .depth-option .depth-time{grid-column:2;grid-row:1}
- .depth-cards .depth-head{grid-column:1}
- .depth-cards .depth-title{font-size:1rem;grid-column:1/-1}
- .depth-cards .depth-option .depth-goal{display:none}
 }
 
 /* One route indicator in the activity bar. Keep the old scroll target in flow. */
@@ -161,12 +150,6 @@ body.learn-ready .learn-finish p{font:400 .94rem/1.5 system-ui;color:#334762;mar
 body.learn-ready .learn-finish .learn-row{column-gap:18px}
 body.learn-ready .learn-finish a{display:inline-flex;align-items:center;min-height:44px}
 body.learn-ready .learn-finish button.learn-continue{min-height:44px}
-@media(min-width:900px){
- body.learn-ready .learn-bar.learn-compare .learn-depth-panel[hidden]{display:block!important;position:static;width:auto;padding:0;border:0;border-radius:0;box-shadow:none;overflow:visible;flex:1}
- body.learn-ready .learn-bar.learn-compare{display:flex;align-items:center;gap:12px}
- body.learn-ready .learn-bar.learn-compare .learn-depth-panel{order:-1}
- body.learn-ready .learn-bar.learn-compare .learn-level{display:none!important}
-}
 @media(max-width:700px){
  body.learn-ready .learn-bar .ml-path-strip-row{gap:4px}
  body.learn-ready .learn-bar button.learn-level{flex-direction:column;align-items:flex-start;gap:0;padding:3px 8px!important;min-height:46px!important;font-size:.83rem!important}
@@ -213,3 +196,17 @@ body.learn-ready .learn-finished button.ml-path-complete{background:#fff!importa
  body.learn-ready #fan-lab .intel-controls label{display:block}
  body.learn-ready #fan-lab .intel-controls input{display:block;width:100%;margin:0;min-height:44px}
 }
+
+/* Only the active mode gets a coloured background and a check. */
+@media(hover:hover){
+ body .learn-ui .depth-options button.depth-option[aria-pressed=false]:hover{background:#fff!important;border-color:#bcc6d2!important;box-shadow:0 2px 5px #10254a1c!important}
+}
+body.learn-ready .learn-overview-step{margin-right:auto;font-size:.84rem;color:#44546c}
+body.learn-ready .learn-overview-modes{margin:4px 0 16px;scroll-margin-top:var(--ml-sticky-offset,70px)}
+body.learn-ready .learn-depth-note{font:400 .87rem/1.45 system-ui,sans-serif;color:#465871;padding:7px 2px 0}
+body.learn-ready .learn-overview-modes .depth-tabs .depth-head{font-size:.9rem}
+@container (max-width:740px){
+ body.learn-ready .learn-overview-modes .depth-tabs .depth-head{font-size:clamp(.7rem,3.35cqi,.86rem)}
+ body.learn-ready .learn-overview-modes .depth-tabs button.depth-option{min-height:72px;padding:7px 1px!important}
+}
+@media print{body.learn-ready .learn-overview-modes{display:none!important}}
