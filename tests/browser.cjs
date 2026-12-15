@@ -47,30 +47,76 @@ for (const width of [1365, 390, 320]) {
 }
 console.log('Passed About page card alignment, responsive layouts and visitor counter interactions.');
 
-const resourcePages=['python-foundations','linear-algebra','probability','calculus-odes','mathematical-optimisation','information-theory','discrete-mathematics'];
+async function checkResourceNavigation(page,width){
+  const tabs=page.locator('#ml-sidebar .ml-path-switch-button');
+  if(width<1100)await page.locator('.ml-sidebar-toggle').click();
+  assert.deepEqual(await tabs.allTextContents(),['This lab','All laboratories']);
+  await tabs.last().click();
+  assert.ok(await page.locator('#ml-sidebar .ml-sidebar-content').isVisible());
+  await tabs.first().click();
+  assert.ok(await page.locator('#mr-local .ml-path-nav').isVisible());
+  assert.equal(await page.locator('main details[open]').count(),0);
+  if(width<1100)await page.locator('#ml-sidebar .ml-sidebar-close').click();
+}
+async function checkResourceFolds(page,slug){
+  await page.locator('.mr-actions button:first-child,#ml-ref-expand').click();
+  assert.equal(await page.locator('main details:not([open])').count(),0,slug);
+  assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth-window.innerWidth<=2),slug+' expanded width');
+  await page.locator('.mr-actions button:last-child,#ml-ref-collapse').click();
+  assert.equal(await page.locator('main details[open]').count(),0,slug);
+}
+const resourceChapters={'python-foundations':9,'linear-algebra':12,probability:12,'calculus-odes':9,
+  'mathematical-optimisation':8,'information-theory':8,'discrete-mathematics':8};
+const resourcePages=Object.keys(resourceChapters);
 for(const width of [1365,390]){
   await page.setViewportSize({width,height:900});
   errors=[];await page.goto(origin+'/resources.html',{waitUntil:'domcontentloaded'});
+  await checkResourceNavigation(page,width);
   assert.equal(await page.locator('.resource-hub .foundation-card').count(),12);
   assert.equal(await page.locator('.foundation-card-visual svg').count(),8);
   assert.equal(await page.locator('.foundation-card-primary').count(),8);
-  assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth-window.innerWidth<=2),'Resources overflow '+width);
+  assert.deepEqual(await page.locator('#mr-local .ml-path-item').evaluateAll(a=>a.map(x=>x.href)),
+    await page.locator('.foundation-card').evaluateAll(a=>a.map(x=>x.querySelector('a').href)));
+  await checkResourceFolds(page,'resources');
   assert.deepEqual(errors,[],'Resources overview errors');
+  for(const resource of ['datasets','notation','handbook','references']){
+    errors=[];await page.goto(origin+'/'+resource+'.html');
+    await checkResourceNavigation(page,width);
+    await checkResourceFolds(page,resource);
+    if(resource==='datasets'){
+      await page.locator('#dataset-explorer > summary').click();
+      await page.locator('.ml-dataset').selectOption('breast_cancer');
+      assert.match(await page.locator('.ml-public-status').innerText(),/569 records/);
+      await page.locator('#dataset-explorer > summary').click();
+      await page.locator('#dataset-explorer > summary').click();
+      assert.equal(await page.locator('.ml-dataset').inputValue(),'breast_cancer');
+    }else if(resource==='references'){
+      const input=page.locator('#ml-ref-search');
+      await input.fill('Cortes');
+      const matches=await page.locator('.ml-ref-group:not([hidden])').count();
+      assert.ok(matches>0 && matches<9);
+      assert.equal(await page.locator('#mr-local .ml-path-leaf:not([hidden])').count(),matches+1);
+      await input.fill('');
+      assert.equal(await page.locator('.ml-ref-group[open]').count(),0);
+    }else if(resource==='handbook'){
+      await page.locator('#resource-chapter-guide > summary').click();
+      await page.locator('.toc a[href="#svm"]').click();
+      assert.ok(await page.locator('#svm[open]').isVisible());
+    }else{
+      await page.locator('#common-symbols > summary').click();
+      assert.ok(await page.locator('.ml-glossary').isVisible());
+    }
+    assert.deepEqual(errors,[],resource+' errors');
+  }
   for(const resource of resourcePages){
     errors=[];await page.goto(origin+'/'+resource+'.html',{waitUntil:'domcontentloaded'});
-    if(resource==='linear-algebra'){
-      const tabs=page.locator('#ml-sidebar .ml-path-switch-button');
-      if(width<1100)await page.locator('.ml-sidebar-toggle').click();
-      assert.deepEqual(await tabs.allTextContents(),['This lab','All laboratories']);
-      await tabs.last().click();
-      assert.ok(await page.locator('#ml-sidebar .ml-sidebar-content').isVisible());
-      await tabs.first().click();
-      assert.equal(await page.locator('#la-local .ml-path-item').count(),12);
-      assert.equal(await page.locator('main details[open]').count(),0);
-      await page.locator('#la-local a[href="#foundation-experiment"]').click();
-      assert.ok(await page.locator('#foundation-experiment[open]').isVisible());
-      if(width<1100)assert.ok(await page.locator('#ml-sidebar').isHidden());
-    }
+    await checkResourceNavigation(page,width);
+    assert.equal(await page.locator('#mr-local .ml-path-item').count(),resourceChapters[resource]);
+    await checkResourceFolds(page,resource);
+    if(width<1100)await page.locator('.ml-sidebar-toggle').click();
+    await page.locator('#mr-local a[href="#foundation-experiment"]').click();
+    assert.ok(await page.locator('#foundation-experiment[open]').isVisible());
+    if(width<1100)assert.ok(await page.locator('#ml-sidebar').isHidden());
     await page.locator('#foundation-result .stat-metrics').waitFor();
     assert.equal(await page.locator('#ml-visual-opening svg').count(),1,resource);
     assert.equal(await page.locator('#foundation-quiz fieldset').count(),10,resource);
@@ -102,16 +148,11 @@ for(const width of [1365,390]){
       assert.equal(await read('svd-error'),'0 cm²');
       await page.locator('#svd-reset').click();
       assert.equal(await read('svd-share'),'94.4%');
-      await page.locator('.la-actions button').first().click();
-      assert.equal(await page.locator('main details:not([open])').count(),0);
-      assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth-window.innerWidth<=2),'Expanded algebra overflow');
-      await page.locator('.la-actions button').last().click();
-      assert.equal(await page.locator('main details[open]').count(),0);
+      await page.locator('.mr-actions button:last-child').click();
       await page.locator('#resource-chapter-guide > summary').click();
       await page.locator('#resource-chapter-guide a[href="#lesson-11"]').click();
       assert.ok(await page.locator('#foundation-part-iii[open] #lesson-11[open]').isVisible());
-      assert.equal(await page.locator('#la-local [aria-current="location"]').getAttribute('href'),'#lesson-11');
-      await page.locator('#ml-check > summary').click();
+      assert.equal(await page.locator('#mr-local [aria-current="location"]').getAttribute('href'),'#lesson-11');
     }
     if(resource==='probability'){await page.locator('#fd-p').fill('100');assert.match(await page.locator('#foundation-result').innerText(),/100 \/ 100/);}
     if(resource==='calculus-odes'){await page.locator('#fd-h').fill('0.05');assert.match(await page.locator('#foundation-result').innerText(),/2\.05/);}
@@ -119,6 +160,7 @@ for(const width of [1365,390]){
     if(resource==='information-theory'){await page.locator('#fd-q').fill('50');assert.match(await page.locator('#foundation-result').innerText(),/0\.000/);}
     if(resource==='discrete-mathematics'){await page.locator('#fd-block').selectOption('both-goal');assert.match(await page.locator('#foundation-result').innerText(),/No route/);}
     assert.ok(await page.locator('#foundation-plot').evaluate(e=>e.children.length>0));
+    await page.locator('#ml-check > summary').click();
     const q=page.locator('#foundation-quiz');await q.locator('button[type=submit]').click();assert.match(await page.locator('#foundation-score').innerText(),/Please answer all ten/);
     for(const f of await q.locator('fieldset').all()){const key=await f.getAttribute('data-answer');await f.locator('input[value="'+key+'"]').check()}
     await q.locator('button[type=submit]').click();assert.match(await page.locator('#foundation-score').innerText(),/10 \/ 10 correct/);
@@ -293,8 +335,13 @@ console.log('Passed foundations and resource overview desktop/mobile checks.');
 for(const width of [1365,390]){
   errors=[];await page.setViewportSize({width,height:900});
   await page.goto(origin+'/statistics-inference.html',{waitUntil:'domcontentloaded'});
+  await checkResourceNavigation(page,width);
+  await checkResourceFolds(page,'statistics-inference');
+  assert.equal(await page.locator('.mr-part').count(),4);
+  assert.equal(await page.locator('.mr-chapter').count(),11);
+  await page.locator('.mr-actions button:first-child').click();
   await page.locator('#sb-result .stat-metrics').waitFor();
-  assert.equal(await page.locator('.stat-part').count(),4);
+  await page.locator('.stat-guide > summary').click();
   assert.equal(await page.locator('#stats-quiz fieldset').count(),10);
   assert.equal(await page.locator('.stat-guide').getAttribute('open'),null);
   await page.locator('.stat-guide > summary').click();
@@ -306,7 +353,7 @@ for(const width of [1365,390]){
   await page.locator('#bs-stat').selectOption('median');assert.match(await page.locator('#bs-result').innerText(),/Original median/);
   await page.locator('#pw-n').fill('1000');assert.match(await page.locator('#pw-result').innerText(),/excludes zero/);
   await page.locator('#ir-mode').selectOption('relation');assert.match(await page.locator('#ir-result').innerText(),/Pearson r/);
-  await page.locator('#stat-method-chooser .stc-examples > summary').click();
+  assert.ok(await page.locator('#stat-method-chooser .stc-examples[open]').isVisible());
   await page.locator('#stc-scenarios button').first().click();assert.match(await page.locator('#stc-body h3').innerText(),/Welch/);
   await page.locator('#stc-reset').click();assert.match(await page.locator('#stc-body h3').innerText(),/What would you like to learn/);
   const sq=page.locator('#stats-quiz');
