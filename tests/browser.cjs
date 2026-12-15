@@ -47,10 +47,73 @@ for (const width of [1365, 390, 320]) {
 }
 console.log('Passed About page card alignment, responsive layouts and visitor counter interactions.');
 
+// Enter via the actual top links, including when the last view was the course.
+for (const width of [1365, 390]) {
+  errors=[];
+  await page.setViewportSize({width,height:844});
+  await page.goto(origin+'/index.html');
+  const drawer=page.locator('#ml-sidebar'), local=drawer.locator('#mr-local');
+  const open=async()=>{if(!await drawer.isVisible()) await page.locator('.ml-sidebar-toggle').click()};
+  const close=async()=>{if(width<1100 && await drawer.isVisible()) await drawer.locator('.ml-sidebar-close').click()};
+  const selectTab=async name=>{
+    const tab=page.getByRole('navigation',{name:'Main navigation'}).getByRole('link',{name,exact:true});
+    await tab.click();
+    await page.locator('header [data-header-tabs] [aria-current=page]').filter({hasText:name}).waitFor();
+    await open();
+    assert.equal(await drawer.locator('.ml-sidebar-heading:visible').textContent(),name);
+    if(name!=='Curriculum'){
+      assert.ok(await local.isVisible());
+      assert.ok(await drawer.locator('.ml-sidebar-content').isHidden());
+      assert.ok(await local.locator('a[href^="#"]').evaluateAll(links=>links.every(a=>document.getElementById(a.hash.slice(1)))),name+' section targets');
+    }
+  };
+  const jump=async hash=>{
+    await open();
+    const link=local.locator('a[href="'+hash+'"]');
+    await link.click();
+    await page.waitForURL(url=>url.hash===hash);
+    await local.locator('[aria-current][href="'+hash+'"]').waitFor({state:'attached'});
+    if(width<1100)assert.ok(await drawer.isHidden());
+  };
+  await selectTab('Learning Atlas');
+  await jump('#atlas-knowledge');
+  assert.equal(await page.locator('#atlas-knowledge').getAttribute('aria-pressed'),'true');
+  await page.locator('.atlas-select').selectOption('4');
+  await page.locator('#atlas-metro').click();
+  assert.equal(await local.locator('[aria-current]').getAttribute('href'),'#atlas-metro');
+  assert.equal(await page.locator('.atlas-select').inputValue(),'4');
+  await jump('#atlas-detail');
+  await open();
+  await drawer.getByRole('button',{name:'All laboratories'}).click();
+  assert.ok(await drawer.locator('.ml-sidebar-content').isVisible());
+  await close();
+  await selectTab('Resources');
+  await close();
+  await selectTab('Stories');
+  assert.equal(await local.locator('a[href^="#story-"].ml-path-item').count(),await page.locator('.story-card').count());
+  await local.locator('[aria-controls="nav-era-modern"]').click();
+  await jump('#story-28');
+  await page.locator('#story-search').fill('Bernoulli');
+  assert.deepEqual(await local.locator('a[href^="#story-"].ml-path-item:not([hidden])').evaluateAll(a=>a.map(e=>e.hash)),
+    await page.locator('.story-card:not([hidden])').evaluateAll(a=>a.map(e=>'#'+e.id)));
+  await page.locator('#story-clear').click();
+  await selectTab('About');
+  await jump('#contributors');
+  await jump('#visitors');
+  await page.goBack();
+  await local.locator('a[href="#contributors"][aria-current]').waitFor({state:'attached'});
+  await selectTab('Curriculum');
+  assert.equal(await drawer.locator('.ml-sidebar-part').count(),9);
+  await close();
+  assert.deepEqual(errors,[],'Main navigation errors at '+width);
+}
+console.log('Passed header and sidebar navigation, Atlas modes, story filters and About section links.');
+
 async function checkResourceNavigation(page,width){
   const tabs=page.locator('#ml-sidebar .ml-path-switch-button');
   if(width<1100)await page.locator('.ml-sidebar-toggle').click();
-  assert.deepEqual(await tabs.allTextContents(),['This lab','All laboratories']);
+  const hub=await page.locator('main[data-resource=resources]').count();
+  assert.deepEqual(await tabs.allTextContents(),[hub?'This page':'This lab','All laboratories']);
   await tabs.last().click();
   assert.ok(await page.locator('#ml-sidebar .ml-sidebar-content').isVisible());
   await tabs.first().click();

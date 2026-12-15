@@ -1,10 +1,14 @@
-// Resource pages use the existing course drawer and the original lesson nodes.
-// Without this enhancement the resource still works as a continuous document.
+// The top-level sections and the resource reader share one course drawer.
+// Original controls and lesson nodes still work without the drawer.
 (() => {
   'use strict';
-  const main = document.querySelector('main[data-foundation], main[data-resource]');
+  const main = document.querySelector('body > main');
+  const tab = document.querySelector('header [data-header-tabs] a[aria-current="page"]');
+  const tabPage = tab?.getAttribute('href');
+  const siteSection = ['atlas.html', 'ml-stories.html', 'about.html'].includes(tabPage);
   const byId = id => document.getElementById(id);
-  if (!main || main.classList.contains('mr-reader')) return;
+  if (!main || (!siteSection && !main.matches('[data-foundation], [data-resource]')) ||
+      main.classList.contains('mr-reader') || byId('mr-local')) return;
   const make = (tag, cls, text) => {
     const el = document.createElement(tag);
     el.className = cls;
@@ -31,6 +35,13 @@
     resources:'Learning resources', datasets:'Dataset Library', notation:'Mathematical Notation',
     handbook:'Revision Handbook', references:'Recommended Reading'
   })[key] || document.querySelector('h1').textContent;
+  const sidebar = byId('ml-sidebar');
+  const course = sidebar?.querySelector('.ml-sidebar-content');
+  const menu = sidebar?.querySelector('.ml-sidebar-menu');
+  if (siteSection) {
+    if (course && menu) sectionLinks(mountNavigation());
+    return;
+  }
   const labels = {
     'ml-visual-opening': 'Lab at a glance',
     'foundation-experiment': 'Interactive laboratory',
@@ -222,10 +233,6 @@
     else group.fold.querySelector('.mr-name').append(make('small','mr-description',range));
   }
 
-
-  const sidebar = byId('ml-sidebar');
-  const course = sidebar?.querySelector('.ml-sidebar-content');
-  const menu = sidebar?.querySelector('.ml-sidebar-menu');
   let current;
   function mark(entry) {
     if (!entry || !entry.link) return;
@@ -306,11 +313,12 @@
   expand.onclick = () => setAll(true);
   collapse.onclick = () => setAll(false);
 
-  if (course && menu) {
+  function mountNavigation() {
+    const overview = hub || siteSection;
     const mode = make('div', 'ml-path-switch');
     mode.setAttribute('role', 'group');
     mode.setAttribute('aria-label', 'Navigation view');
-    const labTab = button('ml-path-switch-button', 'This lab');
+    const labTab = button('ml-path-switch-button', overview ? 'This page' : 'This lab');
     const allTab = button('ml-path-switch-button', 'All laboratories');
     mode.append(labTab, allTab);
     const local = make('div', 'ml-path-local');
@@ -318,12 +326,18 @@
     if (!course.id) course.id = 'mr-course';
     labTab.setAttribute('aria-controls', local.id);
     allTab.setAttribute('aria-controls', course.id);
-    const back = make('a', 'ml-path-back', hub ? '← Curriculum overview' : '← Learning resources');
-    back.href = hub ? 'index.html' : 'resources.html';
     const nav = make('nav', 'ml-path-nav');
-    nav.setAttribute('aria-label', title + ' sections and chapters');
-    local.append(back, make('div', 'ml-path-local-kicker', main.dataset.foundation ? 'CURRENT LABORATORY' : 'RESOURCES'),
-      make('div', 'ml-path-lab-title', title), nav);
+    if (overview) {
+      const name = tab.textContent.trim();
+      nav.setAttribute('aria-label', name + ' sections');
+      local.append(make('div', 'ml-sidebar-heading', name), nav);
+    } else {
+      const back = make('a', 'ml-path-back', '← Learning resources');
+      back.href = 'resources.html';
+      nav.setAttribute('aria-label', title + ' sections and chapters');
+      local.append(back, make('div', 'ml-path-local-kicker', main.dataset.foundation ? 'CURRENT LABORATORY' : 'RESOURCES'),
+        make('div', 'ml-path-lab-title', title), nav);
+    }
     course.before(mode);
     course.after(local);
     // The original Contents popover repeats the same lesson list.
@@ -339,7 +353,7 @@
       document.body.classList.toggle('ml-path-course-mode', !lab);
       labTab.setAttribute('aria-pressed', String(lab));
       allTab.setAttribute('aria-pressed', String(!lab));
-      const label = lab ? 'Laboratory navigation' : 'Course navigation';
+      const label = lab && !overview ? 'Laboratory navigation' : 'Course navigation';
       menu.querySelector(':scope > summary').textContent = label;
       sidebar.setAttribute('aria-label', label);
       if (remember) continuity?.setMode(which);
@@ -348,6 +362,134 @@
     }
     labTab.onclick = () => switchView('lab', true);
     allTab.onclick = () => switchView('course', true);
+    // Enter the selected section even after browsing the full curriculum.
+    // Preserve its expanded parts and scroll position for a deliberate switch.
+    switchView('lab', false);
+    return nav;
+  }
+
+  // A tab's menu follows the actual targets in the page. Keep the curriculum
+  // mounted for search, lab counts and the optional All laboratories view.
+  function sectionLinks(nav) {
+    const links = new Map();
+    let count = 0;
+    function row(label, group = false) {
+      const el = group ? button('ml-path-group') : make('a', 'ml-path-group ml-path-leaf');
+      el.append(make('span', 'ml-path-num', pad(++count)), make('span', 'ml-path-group-label', label));
+      nav.append(el);
+      return el;
+    }
+    function item(id, label, list) {
+      const a = list ? make('a', 'ml-path-item', label) : row(label);
+      a.href = '#' + id;
+      if (list) list.append(a);
+      links.set(id, a);
+      return a;
+    }
+    function markLink(link) {
+      for (const el of nav.querySelectorAll('.is-current')) {
+        el.classList.remove('is-current');
+        el.removeAttribute('aria-current');
+      }
+      if (!link) return;
+      link.classList.add('is-current');
+      link.setAttribute('aria-current', link.hash ? 'location' : 'page');
+      const list = link.closest('.ml-path-subnav');
+      if (list) {
+        list.hidden = false;
+        const group = list.previousElementSibling;
+        group.setAttribute('aria-expanded', 'true');
+        group.classList.add('is-current');
+      }
+    }
+
+    let defaultLink;
+    if (tabPage === 'atlas.html') {
+      // Use the Atlas controls themselves so switching maps keeps the selected
+      // topic and filters, whether the change starts here or on the map.
+      for (const control of main.querySelectorAll('[data-atlas-mode]')) {
+        const link = item(control.id, control.textContent);
+        if (control.getAttribute('aria-pressed') === 'true') defaultLink = link;
+        control.addEventListener('click', () => {
+          defaultLink = link;
+          markLink(link);
+          if (location.hash && location.hash !== link.hash) history.replaceState(null, '', link.hash);
+        });
+      }
+      item('atlas-search', 'Find a topic');
+      const detail = byId('atlas-detail');
+      const connections = item(detail.id, 'Topic connections');
+      const update = () => {
+        connections.hidden = !detail.querySelector('h3');
+        if (connections.hidden && connections.hasAttribute('aria-current')) {
+          markLink(defaultLink);
+        }
+      };
+      new MutationObserver(update).observe(detail, {childList:true});
+      update();
+    } else if (tabPage === 'ml-stories.html') {
+      defaultLink = item('story-experiment', 'Coin toss experiment');
+      const search = item('story-search', 'Find a story');
+      const filtered = new Map();
+      for (const era of main.querySelectorAll('.story-era')) {
+        const heading = era.querySelector('.story-era-title');
+        const group = row(heading.querySelector('h2').textContent, true);
+        group.lastChild.append(make('small', 'ml-path-years', heading.querySelector('span').textContent));
+        group.append(make('span', 'ml-path-arrow'));
+        const list = make('div', 'ml-path-subnav');
+        list.id = 'nav-' + era.id;
+        list.hidden = true;
+        group.setAttribute('aria-controls', list.id);
+        group.setAttribute('aria-expanded', 'false');
+        group.onclick = () => {
+          list.hidden = !list.hidden;
+          group.setAttribute('aria-expanded', String(!list.hidden));
+        };
+        nav.append(list);
+        item(era.id, 'Era overview', list);
+        filtered.set(era, group);
+        for (const card of era.querySelectorAll('.story-card')) {
+          filtered.set(card, item(card.id, card.querySelector('h3').textContent, list));
+        }
+      }
+      // Follow the existing story search and topic filters, including Clear.
+      function syncStories() {
+        for (const [source, dest] of filtered) {
+          dest.hidden = source.hidden;
+          if (dest.hidden && dest.classList.contains('is-current')) markLink(search);
+        }
+      }
+      new MutationObserver(syncStories).observe(main, {subtree:true, attributes:true, attributeFilter:['hidden']});
+      syncStories();
+    } else {
+      const onAbout = main.classList.contains('ml-about-content');
+      for (const [id, label] of [['about-purpose','Our purpose'], ['contributors','Contributors'],
+        ['about-explore','Explore & contribute'], ['visitors','Community reach']]) {
+        if (onAbout) item(id, label);
+        else row(label).href = 'about.html#' + id;
+      }
+      const feedback = row('Feedback');
+      feedback.href = onAbout ? 'feedback.html' : '#feedback';
+      defaultLink = onAbout ? links.get('about-purpose') : feedback;
+    }
+
+    function followHash() {
+      const target = targetFor(location.hash);
+      const link = links.get(target?.id);
+      if (target?.matches('[data-atlas-mode][aria-pressed=false]')) target.click();
+      markLink(link && !link.hidden ? link : defaultLink);
+    }
+    // A second click on the same fragment does not fire hashchange.
+    nav.addEventListener('click', event => {
+      const a = event.target.closest('a[href^="#"]');
+      if (a && a.hash === location.hash) followHash();
+    });
+    window.addEventListener('hashchange', followHash);
+    followHash();
+  }
+
+  if (course && menu) {
+    const nav = mountNavigation();
     for (const entry of parts) {
       const group = entry.children.length > 0;
       const link = group ? button('ml-path-group') : make('a', 'ml-path-group ml-path-leaf');
@@ -394,7 +536,6 @@
     }
     nav.addEventListener('click', follow);
     mark(parts[0]);
-    switchView(continuity?.mode || 'lab', false);
   }
 
   sync();

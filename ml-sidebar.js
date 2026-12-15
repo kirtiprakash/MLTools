@@ -90,6 +90,21 @@ window.visualViewport?.addEventListener('resize',syncViewport,{passive:true});me
 (()=>{"use strict";
 const body=document.body,header=body.querySelector(':scope > header'),main=body.querySelector(':scope > main'),top=header?.querySelector('.ml-topline');if(document.documentElement.classList.contains('ml-embedded')||!header||!main||!top||document.getElementById('ml-workspace-tools'))return;
 body.classList.add('ml-learning-workspace');
+// The tab strip scrolls horizontally on narrow screens. Leave deep links and
+// the document scroll position alone when revealing the selected tab.
+const tabs = header.querySelector('[data-header-tabs]');
+const selectedTab = tabs?.querySelector('a[aria-current="page"]');
+if (selectedTab) {
+  function revealTab() {
+    if (tabs.scrollWidth <= tabs.clientWidth) return;
+    const item = selectedTab.getBoundingClientRect(), strip = tabs.getBoundingClientRect();
+    if (item.left < strip.left) tabs.scrollLeft += item.left - strip.left;
+    else if (item.right > strip.right) tabs.scrollLeft += item.right - strip.right;
+  }
+  revealTab();
+  window.addEventListener('pageshow', revealTab);
+  window.addEventListener('resize', revealTab, {passive:true});
+}
 const path=location.pathname.split('/').pop()||'index.html';
 const create=(tag,cls,text)=>{const e=document.createElement(tag);if(cls)e.className=cls;if(text)e.textContent=text;return e};
 const anchor=(text,href,cls)=>{const a=create('a',cls,text);a.href=href;return a};

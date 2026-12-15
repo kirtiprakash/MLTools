@@ -182,3 +182,11 @@ body[data-ml-week] .mr-reader details#stat-method-chooser .mr-title {margin:0!im
 @media print {
   .mr-reader[data-resource=handbook] .actions {display:none}
 }
+
+/* Use the same tab heading and numbered rows on every overview page. */
+#mr-local .ml-sidebar-heading {padding:4px 6px 12px}
+#mr-local .ml-path-years {display:block;margin-top:3px;color:#74613a;font:500 .74rem/1.4 system-ui}
+#mr-local .ml-path-group[hidden] + .ml-path-subnav {display:none}
+#mr-local .ml-path-subnav .ml-path-item[aria-current=location] {box-shadow:inset 2px 0 #ad8a3e}
+#ml-atlas :is([data-atlas-mode],#atlas-search,#atlas-detail),
+.stories-museum :is(.story-card,#story-experiment,#story-search) {scroll-margin-top:1rem}

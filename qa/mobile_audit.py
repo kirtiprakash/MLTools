@@ -58,6 +58,20 @@ def run():
                         page.wait_for_url("**/intelligence.html?experiment=gallery#experiments",wait_until="load")
                     check(response is not None and response.ok,"Page response")
                     check(page.locator("h1").count()==1,"One page title")
+                    if name in {"index", "atlas", "resources", "ml-stories", "about", "feedback"}:
+                        active=page.locator("header [data-header-tabs] a[aria-current=page]")
+                        check(active.evaluate("""a=>{
+                            const r=a.getBoundingClientRect(), bar=a.parentElement.getBoundingClientRect();
+                            return r.left>=bar.left-1 && r.right<=bar.right+1 && r.height>=44;
+                        }"""),"Current tab visible and touch sized")
+                        drawer=page.locator("#ml-sidebar")
+                        check(drawer.is_hidden(),"Section drawer initially closed")
+                        page.locator(".ml-sidebar-toggle").tap()
+                        heading=drawer.locator(".ml-sidebar-heading:visible")
+                        check(heading.text_content()==active.text_content(),"Sidebar matches active tab")
+                        check(drawer.evaluate("el=>el.scrollWidth<=el.clientWidth+1"),"Sidebar fits screen")
+                        drawer.locator(".ml-sidebar-close").tap()
+                        check(drawer.is_hidden(),"Section drawer closes")
                     if name in LABS:
                         page.wait_for_function("Boolean(window.MLToolsLabPath?.units?.length)")
                         units=page.evaluate("window.MLToolsLabPath.units")
