@@ -8,11 +8,12 @@ const page=await b.newPage({viewport:{width:1365,height:900}});await page.route(
 
 
 
-for (const width of [1365, 390, 320]) {
+for (const width of [1365, 768, 390, 320]) {
   errors=[]; await page.setViewportSize({width,height:900});
   await page.goto(origin+'/about.html',{waitUntil:'domcontentloaded'});
   await page.locator('#ml-view-counts').waitFor({state:'visible',timeout:12000});
   await page.locator('#ml-flag-message').waitFor({state:'visible'});
+  await page.locator('.ml-contributor img').evaluateAll(images=>Promise.all(images.map(img=>img.decode())));
   const layout = await page.evaluate(() => {
     const bounds=e=>{const r=e.getBoundingClientRect();return {x:r.x,y:r.y,w:r.width,h:r.height}};
     const cards=[...document.querySelectorAll('.ml-contributor')];
@@ -24,16 +25,26 @@ for (const width of [1365, 390, 320]) {
       total:Number(document.getElementById('ml-view-total').textContent.replace(/,/g,'')),
       rowSum:[...document.querySelectorAll('#ml-lab-rows td')].reduce((s,e)=>s+(Number(e.textContent.replace(/,/g,''))||0),0)};
   });
-  assert.equal(layout.cards.length,2);assert.deepEqual(layout.links,[4,3]);
+  assert.equal(layout.cards.length,3);assert.deepEqual(layout.links,[4,3,3]);
+  const raj=page.locator('.ml-contributor').filter({hasText:'Dr Raj Mani Shukla'});
+  assert.deepEqual(await raj.locator('.ml-profile-links a').evaluateAll(links=>links.map(a=>a.href)),[
+    'https://www.aru.ac.uk/people/raj-shukla',
+    'https://www.linkedin.com/in/raj-mani-shukla-9819a972/',
+    'https://rajmanishukla.pages.dev/'
+  ]);
   assert.ok(layout.imagesLoaded,'About portrait loading');
-  assert.ok(Math.abs(layout.portraits[0].w-layout.portraits[1].w)<1);
+  assert.ok(layout.portraits.every(r=>Math.abs(r.w-layout.portraits[0].w)<1),'Equal portrait sizes');
   assert.ok(layout.portraits.every(r=>Math.abs(r.w-r.h)<1),'Square portrait frames');
   assert.ok(layout.grids.every(r=>Math.abs(r.x-layout.grids[0].x)<2&&Math.abs(r.w-layout.grids[0].w)<2),'Common section grid');
+  const [first,second,third]=layout.cards;
+  assert.ok(layout.cards.every(r=>Math.abs(r.w-first.w)<2),'Equal contributor widths');
   if(width===1365){
-    assert.ok(Math.abs(layout.cards[0].y-layout.cards[1].y)<2,'Side-by-side contributors');
-    assert.ok(Math.abs(layout.cards[0].w-layout.cards[1].w)<2&&Math.abs(layout.cards[0].h-layout.cards[1].h)<2,'Equal contributor cards');
+    assert.ok(layout.cards.every(r=>Math.abs(r.y-first.y)<2&&Math.abs(r.h-first.h)<2),'Aligned desktop contributors');
+  }else if(width===768){
+    assert.ok(Math.abs(first.y-second.y)<2&&third.y>=first.y+first.h,'Two contributors above the third');
+    assert.ok(Math.abs(third.x+third.w/2-(first.x+second.x+second.w)/2)<2,'Centred third contributor');
   }else{
-    assert.ok(layout.cards[1].y>=layout.cards[0].y+layout.cards[0].h,'Stacked mobile contributors');
+    assert.ok(layout.cards.slice(1).every((r,i)=>r.y>=layout.cards[i].y+layout.cards[i].h),'Stacked mobile contributors');
   }
   assert.ok(layout.overflow<=2,'About overflow at '+width);
   assert.equal(layout.total,layout.rowSum,'Total includes every available row, not only visible rows');
