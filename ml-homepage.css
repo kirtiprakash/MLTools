@@ -1,1 +1,99 @@
 /* Homepage orientation and directory. */body.ml-main-page .ml-course-start,body.ml-main-page .ml-course-directory{margin:0 0 28px;padding:0;background:transparent;border:0;box-shadow:none}.ml-overline{font-size:.71rem;font-weight:750;letter-spacing:.13em;color:#8c6a29;margin-bottom:7px}.ml-course-start h2,.ml-course-directory h2{font-size:clamp(1.45rem,2.5vw,1.95rem)!important;letter-spacing:-.025em;margin:0 0 8px!important;line-height:1.25}.ml-course-start .ml-intro,.ml-course-directory .ml-intro{font-size:.94rem;line-height:1.55;color:#526176;margin:0 0 16px}.ml-course-start .ml-track-grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:0 0 14px}.ml-course-start .ml-track{display:flex;flex-direction:column;align-items:flex-start;gap:8px;padding:18px;border:1px solid #d9dfe7;border-radius:10px;background:#fff;box-shadow:0 3px 9px #071a3d06;min-width:0}.ml-course-start .ml-track:hover,.ml-course-start .ml-track[aria-pressed=true]{border-color:#c7a64b;background:#fffdf8;box-shadow:inset 0 0 0 1px #c7a64b}.ml-course-start .ml-track strong{font-size:1rem;line-height:1.35;color:#071a3d}.ml-course-start .ml-track span{margin:0}.ml-course-start .ml-route-number{font-size:.72rem;letter-spacing:.08em;color:#8c6a29;font-weight:750}.ml-course-start .ml-route-desc{line-height:1.45;font-size:.85rem;flex:1}.ml-course-start .ml-route-meta{font-size:.73rem;color:#526176}.ml-course-start .ml-route-action{font-size:.8rem;color:#174a8b;font-weight:700;padding-top:8px;border-top:1px solid #e8ebef;width:100%;display:flex;justify-content:space-between}.ml-course-start .ml-route-action span{color:inherit}.ml-explore-links{display:grid;grid-template-columns:1fr 1fr;gap:12px}.ml-explore-links a{display:flex;gap:12px;align-items:center;padding:12px 15px;background:#fff;border:1px solid #d9dfe7;border-radius:9px;color:#071a3d!important;text-decoration:none!important}.ml-explore-links a:hover,.ml-directory-grid a:hover{background:#fffdf8;border-color:#c7a64b}.ml-explore-links svg{width:30px;height:30px;flex-shrink:0}.ml-explore-links a>span:nth-child(2){flex:1;min-width:0}.ml-explore-links strong,.ml-explore-links small{display:block}.ml-explore-links strong{font-size:.9rem}.ml-explore-links small{font-size:.77rem;font-weight:400;color:#526176}.ml-course-directory{border-top:1px solid #d9dfe7!important;padding-top:24px!important}.ml-course-stats{display:flex;flex-wrap:wrap;gap:6px 20px;margin:12px 0;font-size:.82rem;color:#526176}.ml-course-stats strong{color:#071a3d;font-size:1.15rem;margin-right:3px}.ml-directory-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}.ml-directory-grid a{display:flex;align-items:center;gap:10px;padding:12px;background:#fff;border:1px solid #d9dfe7;border-radius:8px;text-decoration:none!important;color:#071a3d!important;min-width:0}.ml-part-num{flex-shrink:0;background:#f3eee2;border-radius:5px;color:#806124;display:grid;place-items:center;width:30px;height:32px;font-size:.74rem;font-weight:750}.ml-directory-label{flex:1;min-width:0}.ml-directory-label strong,.ml-directory-label small{display:block}.ml-directory-label strong{font-size:.82rem;line-height:1.35}.ml-directory-label small{font-size:.71rem;color:#526176;font-weight:400;margin-top:3px}.ml-directory-arrow{color:#718198;font-size:.86rem}.ml-directory-grid a.is-route{border-color:#c7a64b;background:#fffdf8}.ml-course-directory .ml-curriculum-actions{align-items:center;margin:14px 0 0;gap:7px}.ml-controls-label{font-size:.78rem;font-weight:650;color:#526176;margin-right:6px}.ml-course-directory .ml-curriculum-actions button{border-radius:6px;padding:6px 10px;color:#071a3d;background:#fff;font-size:.78rem}.ml-course-directory #route-status{flex-basis:100%;font-size:.8rem;color:#526176}.ml-course-directory #route-status:empty{display:none}.ml-course-start :focus-visible,.ml-course-directory :focus-visible{outline:2px solid #a87924;outline-offset:3px}@media(max-width:850px){.ml-directory-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}@media(max-width:620px){.ml-course-start .ml-track-grid,.ml-directory-grid,.ml-explore-links{grid-template-columns:1fr}.ml-course-start .ml-track{padding:14px}.ml-course-start .ml-route-desc{flex:auto}.ml-course-directory{padding-top:18px!important}}
+/* Keep the next action above the depth and curriculum controls. */
+body.ml-home-course #ml-start{margin:0}
+#ml-start #ml-current-activity{margin:0 0 16px;max-width:none}
+#ml-current-activity span{display:inline-block;margin-inline-start:10px;color:#c1d3ed;font-size:.89rem}
+#ml-start .ml-launch-actions{display:flex;align-items:center;flex-wrap:wrap;gap:6px 22px}
+#ml-start .ml-launch-actions a{display:inline-flex;align-items:center;justify-content:center;min-height:44px;font:650 .93rem/1.4 system-ui,sans-serif;text-decoration:none!important}
+#ml-start .ml-launch-actions .learn-primary{background:white;color:#10254a!important;padding:10px 18px;border-radius:7px}
+#ml-start .ml-launch-actions .learn-primary:hover{background:#f8e9bf}
+#ml-start .ml-launch-actions .ml-browse{color:#fff!important}
+#ml-start .ml-launch-actions .ml-browse:hover{text-decoration:underline!important;text-underline-offset:4px}
+#ml-start a:focus-visible{outline:3px solid #f8d98b;outline-offset:4px}
+body.ml-home-course .ml-course-start[hidden]{display:none!important}
+#pathway-title{font-size:1.47rem!important;font-weight:650!important;letter-spacing:-.015em;margin:0 0 12px!important}
+#ml-depth .depth-cards{margin:0}
+#ml-depth .depth-cards .depth-option{grid-template-rows:auto auto 1fr;padding:13px 16px!important;gap:4px 12px}
+#ml-depth .depth-cards .depth-goal{display:none}
+#ml-depth .depth-cards .depth-copy{font-size:.84rem}
+#ml-depth .depth-cards .depth-title{font-size:1.05rem}
+#ml-depth .depth-cards .depth-head{font-size:.86rem}
+#ml-depth .depth-cards .depth-head svg{width:18px;height:18px}
+#curriculum{scroll-margin-top:16px;margin-bottom:12px}
+.ml-curriculum-tools{display:flex;align-items:center;flex-wrap:wrap;gap:8px 12px;margin:0 0 8px}
+.ml-curriculum-tools .ml-curriculum-actions,.ml-curriculum-tools .ml-route-tabs{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin:0}
+.ml-curriculum-tools .ml-curriculum-actions{margin-left:auto}
+.ml-curriculum-tools button{font:580 .84rem/1.35 system-ui,sans-serif;padding:7px 10px;border:1px solid #d8dce2;border-radius:6px;color:#253a55;background:#fff;min-height:40px;cursor:pointer}
+.ml-curriculum-tools button[aria-pressed=true]{color:#fff;background:#10254a;border-color:#10254a}
+.ml-curriculum-tools button:hover{border-color:#10254a}
+.ml-curriculum-tools button:focus-visible,.ml-curriculum-tools a:focus-visible{outline:3px solid #ae872b;outline-offset:2px}
+.ml-curriculum-tools #route-status,.ml-curriculum-tools #ml-problem-links{flex-basis:100%;margin:0;color:#526176;font-size:.85rem}
+.ml-curriculum-tools #route-status:empty,.ml-curriculum-tools #ml-problem-links:empty,.ml-curriculum-tools #ml-problem:empty{display:none}
+#ml-problem-links{display:flex;flex-wrap:wrap;gap:4px 16px}
+#ml-problem-links a{display:flex;align-items:center;min-height:40px}
+body.ml-home-course .ml-part .grid{grid-auto-rows:auto}
+body.ml-home-course .ml-part .grid>article.ml-uniform-card{min-height:0;padding:16px 18px;box-shadow:none;border-radius:10px;border-top-width:3px}
+body.ml-home-course .ml-uniform-card .ml-card-meta{min-height:0;margin-bottom:6px;padding-right:35px}
+body.ml-home-course .ml-part .grid>article.ml-uniform-card h3{min-height:0;margin:0 0 6px}
+body.ml-home-course .ml-part .grid>article.ml-uniform-card p{margin:0 0 9px}
+body.ml-home-course .ml-uniform-card .ml-card-concepts{min-height:0;padding:0 0 10px;border:0;border-bottom:1px solid #e1e6ec;margin:0 0 4px}
+body.ml-home-course .learn-card .learn-row{margin-top:2px;align-items:flex-start}
+body.ml-home-course .learn-card summary{padding:6px 0!important}
+body.ml-home-course .learn-card details{min-width:0}
+body.ml-home-course .learn-card details a{overflow-wrap:anywhere}
+body.ml-home-course .ml-uniform-card .learn-card{margin:0 0 6px}
+body.ml-home-course .ml-course-start{border-radius:0!important}
+body.ml-home-course .ml-uniform-card.ready{position:relative}
+body.ml-home-course .ml-uniform-card .learn-card small{color:#4c5f75}
+body.ml-home-course .ml-uniform-card .learn-card .ml-card-action{align-self:center;margin-left:auto;flex:none;color:var(--ml-accent-dark,#ae1520);text-decoration:none}
+body.ml-home-course .ml-uniform-card .learn-card .ml-card-action:hover{text-decoration:underline}
+body.ml-home-course .ml-uniform-card .learn-card .learn-row{gap:4px 16px}
+body.ml-home-course .learn-card button.learn-bookmark{position:absolute;right:9px;top:5px;font-size:0!important;border:0!important;background:transparent!important;color:#465871!important;width:40px!important;min-height:38px!important;padding:0!important}
+body.ml-home-course .learn-card button.learn-bookmark:before{content:'☆';font:24px/1 system-ui}
+body.ml-home-course .learn-card button.learn-bookmark[aria-pressed=true]:before{content:'★';color:#8c6a29}
+.ml-mobile-pathway{display:none}
+@container (min-width:601px) and (max-width:740px){
+ #ml-depth .depth-cards .depth-option{grid-template-rows:auto auto auto 1fr}
+}
+@media(max-width:1100px){
+ body.ml-home-course .learn-card button.learn-bookmark{width:44px!important;min-height:44px!important;top:2px}
+ .ml-curriculum-tools .ml-curriculum-actions{margin-left:0}
+ .ml-curriculum-tools button,.ml-curriculum-tools select,.ml-home-course .ml-card-action{min-height:44px}
+}
+@media(max-width:650px){
+ #ml-start #ml-current-activity{margin:0 0 12px!important}
+ #ml-current-activity span{display:block;margin:2px 0 0}
+ #ml-start .ml-launch-actions{gap:0 12px}
+ #ml-start .ml-launch-actions a{font-size:.89rem}
+ #ml-start .ml-launch-actions .learn-primary{padding:10px 14px}
+ body.ml-home-course.ml-learning-workspace>header{padding-bottom:8px!important}
+ body.ml-home-course.ml-learning-workspace>main{padding-top:15px!important}
+ #pathway-title{font-size:1.22rem!important}
+}
+@media(max-width:720px){
+ #ml-depth .depth-cards{gap:5px}
+ #ml-depth .depth-cards .depth-option{grid-column:auto;display:flex!important;align-items:center;flex-direction:column;gap:2px;padding:9px 2px!important}
+ #ml-depth .depth-option .depth-head{font-size:clamp(.71rem,3.35vw,.84rem)}
+ #ml-depth .depth-option .depth-head svg,#ml-depth .depth-option .depth-head:after,#ml-depth .depth-cards .depth-copy{display:none}
+ #ml-depth .depth-option .depth-title{font-size:clamp(.75rem,3.4vw,.92rem)}
+ #ml-depth .depth-option .depth-time{font-size:clamp(.7rem,3.2vw,.82rem)}
+ #ml-depth .depth-option[aria-pressed=true]{box-shadow:inset 0 -4px var(--tone)!important}
+ .ml-curriculum-tools{display:grid;grid-template-columns:1fr auto;gap:7px}
+ .ml-curriculum-tools .ml-route-tabs{display:none}
+ .ml-curriculum-tools .ml-curriculum-actions{display:contents}
+ #ml-problem,.ml-curriculum-tools #ml-problem-links,.ml-curriculum-tools #route-status{grid-column:1/-1}
+ .ml-curriculum-tools #ml-problem{grid-row:1}
+ #ml-problem select{width:100%!important}
+ .ml-mobile-pathway{display:block;width:100%;background:#fff;border:1px solid #ccd2dd;color:#10254a;font-weight:600;padding:8px 12px;border-radius:7px}
+ .ml-curriculum-tools button{padding-inline:12px}
+}
+@media(min-width:375px) and (max-width:1099px){
+ body.ml-home-course #ml-my-learning{width:auto!important;flex-basis:auto!important}
+ body.ml-home-course #ml-my-learning span{display:inline!important;white-space:nowrap}
+}
+@media(min-width:375px) and (max-width:430px){
+ #ml-my-learning svg{display:none}
+}
+@media(max-width:420px){
+ #ml-start .ml-launch-actions a{width:100%;box-sizing:border-box}
+}

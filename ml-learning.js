@@ -64,7 +64,7 @@ const courses={
 };
 const labs=Object.fromEntries(window.MLToolsCurriculum.flatMap(g=>g.labs).filter(l=>l.url.endsWith('.html')).map(l=>[l.url.slice(0,-5),l.title]));
 const keys=Object.keys(labs);
-const firstLab='intelligence.html?route=quick#automation';
+const firstLab=courseURL('intelligence','quick');
 const prefix='mltools.study.v1.', pathKey=k=>'mltools.path.v1.'+k, notesKey=prefix+'notebook';
 function get(key,fallback={}){
  try{return JSON.parse(localStorage.getItem(key))??fallback}catch{return fallback}
@@ -83,7 +83,11 @@ function status(k){
 const notes=()=>get(notesKey,[]);
 const resume=(k,u)=>k+'.html'+(u?'#'+encodeURIComponent(u):'');
 const estimate=k=>courses[k][2].length>=4?'35–40':'25–30';
-const minutes=k=>estimate(k)+' min guided';
+// A taster opens directly at the experiment. Its overview remains one tap away.
+function courseURL(slug,key){
+ const fragment=key==='quick'?'#'+encodeURIComponent(courses[slug][2][0]):'';
+ return slug+'.html?route='+key+fragment;
+}
 function bookmark(k){
  const b=button('',()=>{
   const on=!record(k).bookmark;
@@ -199,53 +203,96 @@ function depthPicker(active,onChange,k){
  show(active);
  return {group,show};
 }
-let homeDepth;
+let homeDepth,lastHomeVisit=0;
 function refreshHome(){
- const start=$('#ml-start');if(!start)return;
+ const start=$('#ml-start'),depthBox=$('#ml-depth');
+ if(!start||!depthBox)return;
+ const launch=$('a.learn-primary',start),intro=$('#ml-current-activity',start);
  const k=keys.filter(k=>status(k).last).sort((a,b)=>(record(b).time||0)-(record(a).time||0))[0];
- const s=k&&status(k);
- const launch=link('',firstLab,'learn-primary');
+ const saved=k&&status(k);
+ const previous=Object.hasOwn(depths,saved?.route)?saved.route:'quick';
+ const initial=saved?.time>lastHomeVisit?previous:homeDepth||previous;
+ lastHomeVisit=saved?.time||0;
+ const quickDone=slug=>get(pathKey(slug)).completed?.includes(courses[slug][2][0]);
+ // Keep the first visit and returning visit mutually exclusive. Switching depth
+ // still targets the same topic, without erasing the learner's saved position.
+ function showLaunch(key){
+  const slug=k||'intelligence',practice=courses[slug][2];
+  const label=depths[key][1];
+  const time=key==='quick'?'5–10':key==='guided'?estimate(slug):'60+';
+  let title=labs[slug],detail=label+' · '+time+' min';
+  let action=key==='quick'?'Try one experiment':'Start '+label.toLowerCase();
+  let url=slug+'.html?route='+key+'#'+(key==='quick'?encodeURIComponent(practice[0]):'ml-activity-1-1');
+  if(!k&&key==='quick'){
+   title='Is an automatic fan intelligent?';
+   detail=time+' min · No coding needed';
+   action='Try your first experiment';
+   url=firstLab;
+  }else if(k&&key===previous){
+   if(saved.finished){
+    detail='Lab complete ✓';action='Revisit lab';
+   }else if(key==='quick'&&quickDone(k)){
+    detail='Quick start complete ✓';action='Continue to Guided lab';
+    url=slug+'.html?route=guided#'+encodeURIComponent(practice[1]||practice[0]);
+   }else{
+    detail=label+(saved.label?' · '+saved.label:'');
+    action='Continue learning';
+    url=slug+'.html?route='+key+'#'+encodeURIComponent(saved.last);
+   }
+  }
+  intro.replaceChildren(title,' ',el('span',detail));
+  launch.textContent=action+' →';
+  launch.setAttribute('href',url);
+ }
+ if(!$('#ml-my-learning')){
+  const library=button('',()=>myLearning(),'ml-workspace-button');
+  library.id='ml-my-learning';library.title='My learning';
+  library.setAttribute('aria-label','My learning');library.setAttribute('aria-haspopup','dialog');
+  library.innerHTML='<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" aria-hidden="true"><path d="M6 3h14v18H6zM3 7h5M3 12h5M3 17h5M11 8h6M11 12h6"/></svg><span>My learning</span>';
+  ($('#ml-workspace-tools')||$('.ml-topline')).prepend(library);
+ }
+ const finder=$('#ml-problem'),links=$('#ml-problem-links');
  const picker=choice('Find a lab by problem',[['','Find a lab by problem'],...problems.map(([goal,labs])=>[labs,goal])]);
- const links=row();links.setAttribute('aria-live','polite');
- picker.onchange=()=>{links.replaceChildren();if(picker.value)for(const slug of picker.value.split(' '))links.append(link(labs[slug],slug+'.html'+(homeDepth?'?route='+homeDepth:'')))};
- const info=el('p',null,'learn-muted');info.setAttribute('role','status');
+ picker.value=$('select',finder)?.value||'';
+ picker.onchange=()=>{
+  links.replaceChildren();
+  if(picker.value)for(const slug of picker.value.split(' '))links.append(link(labs[slug],courseURL(slug,homeDepth)));
+ };
+ finder.replaceChildren(picker);
+ const cards=[];
+ for(const a of all('.ml-uniform-card.ready a.ml-card-action')){
+  const slug=a.pathname.split('/').pop().split('.')[0],data=courses[slug];if(!data)continue;
+  const card=a.closest('article'),old=$('.learn-card',card),wasOpen=$('details',old||card)?.open;
+  if(old)old.replaceWith(a);
+  const [level,prior,,,experiments]=data,p=status(slug);
+  const meta=el('div',null,'learn-card learn-ui'),time=el('small');
+  const req=el('details');req.open=!!wasOpen;
+  req.append(el('summary','Lab details'),el('small',experiments+' experiment'+(experiments===1?'':'s')+' in the full lab'));
+  req.append(el('small',prior.length?'Suggested background':'No prior knowledge required'));
+  for(const item of prior)req.append(link(labs[item],item+'.html'));
+  const save=bookmark(slug);save.title='Bookmark this lab';
+  a.before(meta);meta.append(time,save,row(req,a));
+  const complete=p.last&&quickDone(slug);
+  cards.push(key=>{
+   const duration=key==='quick'?'5–10':key==='guided'?estimate(slug):'60+';
+   time.textContent=level+' · '+depths[key][1]+' · '+duration+' min';
+   const label=p.finished||key==='quick'&&complete?'Revisit':p.last&&p.route===key?'Continue':'Explore';
+   a.firstChild.textContent=label+' ';a.setAttribute('aria-label',label+' '+labs[slug]);
+   a.setAttribute('href',courseURL(slug,key));
+   for(const link of all('a',req))link.setAttribute('href',courseURL(link.pathname.split('/').pop().slice(0,-5),key));
+  });
+ }
  function applyDepth(key){
   homeDepth=key;
-  launch.href=key==='quick'?firstLab:'intelligence.html?route='+key+'#ml-activity-1-1';
-  launch.textContent=key==='quick'?'Try the first experiment →':'Start '+depths[key][1].toLowerCase()+' →';
-  info.textContent=depths[key][1]+' selected. Start in the Intelligence Laboratory or choose any lab below.';
-  for(const a of all('.ml-uniform-card.ready a.ml-card-action')){
-   const slug=a.getAttribute('href').split('.')[0];
-   if(Object.hasOwn(courses,slug))a.setAttribute('href',slug+'.html?route='+key);
-  }
+  window.dispatchEvent(new CustomEvent('ml-learning-depth',{detail:key}));
+  showLaunch(key);
+  for(const updateCard of cards)updateCard(key);
   picker.onchange();
  }
- const initial=homeDepth||(Object.hasOwn(depths,s?.route)?s.route:'quick');
  const depth=depthPicker(initial,applyDepth);
- start.classList.add('learn-ui');
- const tools=row(launch,picker,button('My learning',()=>myLearning()));
- tools.classList.add('depth-actions');
- start.replaceChildren(depth.group,tools,info,links);
- if(k){
-  const recent=row(link('Continue learning',resume(k,s.last)),el('small',labs[k]+' · '+s.completed+'/'+s.total+' activities complete'));
-  start.prepend(recent);
- }
+ depthBox.replaceChildren(depth.group);
+ depthBox.closest('section').hidden=false;
  applyDepth(initial);
- for(const a of all('.ml-uniform-card.ready a.ml-card-action')){
-  const slug=a.getAttribute('href').split('.')[0],data=courses[slug];if(!data)continue;
-  const card=a.closest('article');$('.learn-card',card)?.remove();
-  const [level,prior,,,experiments]=data,p=status(slug);
-  const meta=el('div',null,'learn-card learn-ui');
-  meta.append(el('small',level+' · '+minutes(slug)+' · '+experiments+' experiment'+(experiments===1?'':'s')));
-  if(prior.length){
-   const req=el('details');req.append(el('summary','Suggested background'));
-   for(const item of prior)req.append(link(labs[item],item+'.html'));
-   meta.append(req);
-  }else meta.append(el('small','No prior knowledge required'));
-  const progress=el('span',p.finished?'Complete':p.last?p.completed+'/'+p.total+' activities complete':'Not started');
-  meta.append(row(progress,bookmark(slug)));a.before(meta);
-  if(p.last){a.firstChild.textContent=p.finished?'Revisit ':'Continue ';a.setAttribute('aria-label',a.firstChild.textContent+labs[slug])}
- }
 }
 // Only numeric and choice controls are shareable. Text, uploads, quiz
 // answers and personal records are never included in a classroom link.
@@ -481,72 +528,181 @@ function revision(k,units,quiz){
  });
  quiz.addEventListener('reset',()=>report.replaceChildren());
 }
+// Keep course links consistent with the current choice without rewriting bookmarks,
+// shared activity links, planned pages or links to specific subject material.
+function routeLinks(key){
+ if(!Object.hasOwn(depths,key))return;
+ document.body.dataset.learningDepth=key;
+ for(const a of all('#ml-sidebar .ml-sidebar-labs a,footer a,.ml-bridge-links a')){
+  const href=a.getAttribute('href')||'';
+  const slug=href.split('.html')[0];
+  if(Object.hasOwn(courses,slug)&&(!href.includes('#')||href.includes('?route=')))a.setAttribute('href',courseURL(slug,key));
+ }
+}
+window.addEventListener('ml-learning-depth',e=>routeLinks(e.detail));
+
 function mount({page:k,units,select,current,reading,marker,controls,next,prev,done,navItems,update}){
  const data=courses[k];if(!data)return;
  const first=units[0],practice=data[2].map(id=>units.find(u=>u.id===id)).filter(Boolean);
  const quiz=$('form[data-ml-quiz]');
  const check=units.find(u=>u.node.contains(quiz))||units.find(u=>u.g===4);
+ if(!practice.length||!check)return;
  const routes={quick:[first,practice[0]],guided:[first,...practice,check],deep:units};
-
  const startURL=new URL(location.href);
- const requested=startURL.searchParams.get('route')||record(k).route;
+ const explicit=Object.hasOwn(routes,startURL.searchParams.get('route'));
+ const requested=explicit?startURL.searchParams.get('route'):record(k).route;
  let active=Object.hasOwn(routes,requested)?requested:(current()===first?'quick':'deep');
- const depth=depthPicker(active,key=>{
-  active=key;
-  if(!route().includes(current()))select(route()[1],{navigate:true,scroll:false});
-  else update();
- },k);
- depth.group.id='learn-route';
- const explicit=startURL.searchParams.has('route');
- if(explicit){
-  startURL.searchParams.delete('route');window.history.replaceState(window.history.state,'',startURL);
-  requestAnimationFrame(()=>marker.scrollIntoView({block:'start'}));
- }
- const toolbar=el('div',null,'learn-tools learn-ui');
- const saved=bookmark(k);
- const actions=row(saved,button('My learning',()=>myLearning()),button('Share & teach',()=>share(current())));
- window.addEventListener('ml-bookmarks',()=>$('.learn-bookmark',actions)?.replaceWith(bookmark(k)));
- const info=el('small',null,'learn-muted'),message=el('small');message.setAttribute('role','status');
- const panels=new Map(),slot=el('div');
- actions.classList.add('depth-actions');
- info.setAttribute('role','status');
- toolbar.append(depth.group,info,actions,message,slot);marker.after(toolbar);
- const reflect=button('Record observation',()=>{
-  const panel=panels.get(current());if(!panel)return;
-  panel.open=true;panel.scrollIntoView({block:'start'});all('textarea',panel)[1].focus({preventScroll:true});
- });
- const bottom=row(reflect);bottom.classList.add('learn-ui','learn-record');controls.before(bottom);
+ let compare=!requested&&current()===first;
  const route=()=>routes[active];
  const steps=()=>route().includes(current())?route():units;
+ const go=u=>select(u,{navigate:true,scroll:true});
+ if(explicit){
+  startURL.searchParams.delete('route');window.history.replaceState(window.history.state,'',startURL);
+  // Hash links are scrolled by the activity router. Do not race its scroll with a second one.
+  if(!startURL.hash){
+   if(!route().includes(current()))select(first,{navigate:false});
+   requestAnimationFrame(()=>marker.scrollIntoView({block:'start',behavior:'instant'}));
+  }
+ }
+
+ // Reuse the native activity list and the existing reading/focus controllers.
+ const strip=$('#ml-path-strip'),bar=$('.ml-path-strip-row',strip);
+ const activities=$('.ml-path-chooser',bar),read=$('.ml-path-reading',bar);
+ const focus=$('#ml-focus-toggle');
+ const level=button('',null,'learn-level'),mode=el('span',null,'learn-mode');
+ const position=el('span',null,'learn-position');position.setAttribute('role','status');
+ level.append(mode,position);
+ const more=button('',null,'learn-more');more.id='learn-more';
+ more.setAttribute('aria-label','Laboratory tools');more.title='Laboratory tools';
+ more.innerHTML='<svg aria-hidden="true" viewBox="0 0 24 24" width="22" height="22" fill="currentColor"><circle cy="12" cx="5" r="2"/><circle cy="12" cx="12" r="2"/><circle cy="12" cx="19" r="2"/></svg>';
+ const menu=el('div',null,'learn-menu');menu.id='learn-tools-menu';
+ const chooser=el('div',null,'learn-depth-panel');chooser.id='learn-depth-panel';
+ const exitReading=button('Exit reading',()=>read.click(),'learn-read-exit');
+ const triggerPairs=[[level,chooser],[more,menu]];
+ function closePanels(restore=false){
+  for(const [b,panel] of triggerPairs){
+   if(restore&&!panel.hidden)b.focus({preventScroll:true});
+   b.setAttribute('aria-expanded','false');panel.hidden=true;
+  }
+ }
+ for(const [b,panel] of triggerPairs){
+  b.setAttribute('aria-controls',panel.id);
+  b.onclick=()=>{
+   const open=panel.hidden;closePanels();
+   if(open){
+    panel.hidden=false;b.setAttribute('aria-expanded','true');
+    ($('button[aria-pressed=true]',panel)||$('button:not([hidden])',panel))?.focus({preventScroll:true});
+   }
+  };
+ }
+ closePanels();
+ document.addEventListener('pointerdown',e=>{
+  if(!triggerPairs.some(([b,p])=>b.contains(e.target)||p.contains(e.target)))closePanels();
+ });
+ strip.addEventListener('focusout',e=>{
+  if(e.relatedTarget&&!triggerPairs.some(([b,p])=>b.contains(e.relatedTarget)||p.contains(e.relatedTarget)))closePanels();
+ });
+ strip.addEventListener('keydown',e=>{
+  if(e.key==='Escape'&&triggerPairs.some(([,p])=>!p.hidden)){
+   e.preventDefault();e.stopPropagation();closePanels(true);
+  }
+ });
+ const depth=depthPicker(active,key=>{
+  active=key;compare=false;closePanels();
+  if(!route().includes(current()))go(route()[1]);else update();
+  level.focus({preventScroll:true});
+ },k);
+ depth.group.id='learn-route';
+ chooser.append(depth.group);
+ const panels=new Map(),notesSlot=el('div',null,'learn-tools learn-ui');
+ controls.before(notesSlot);
+ const reflect=button('Predict and reflect',()=>{
+  const panel=panels.get(current());if(!panel)return;
+  panel.open=true;panel.scrollIntoView({block:'start'});$('textarea',panel).focus({preventScroll:true});
+ });
+ menu.append(read);
+ if(focus)menu.append(button('Focus mode',()=>focus.click(),'learn-focus'));
+ menu.append(reflect,button('My learning',()=>myLearning()),button('Share & teach',()=>share(current())),
+  link('Report an error','feedback.html'));
+ menu.addEventListener('click',e=>{if(e.target.closest('button,a'))closePanels(true)},true);
+ const saved=bookmark(k);saved.title='Bookmark this lab';
+ window.addEventListener('ml-bookmarks',()=>$('.learn-bookmark',bar)?.replaceWith(bookmark(k)));
+ $('.ml-path-select-label',activities).textContent='Activities';
+ bar.replaceChildren(level,exitReading,activities,saved,more);
+ strip.classList.add('learn-bar','learn-ui');
+ strip.append(chooser,menu);
+ document.body.classList.add('learn-ready');
+ marker.setAttribute('aria-hidden','true');
+ const message=el('div',null,'learn-message');message.setAttribute('role','status');
+ const resumeRoute=button('Return to route',()=>go(route()[1]));
+ const notice=row(message,resumeRoute);notice.classList.add('learn-ui','learn-notice');marker.after(notice);
+ // Defer the background paragraph on the first taster. Reuse the original
+ // node and return it to its place for reading and longer routes.
+ const context=k==='intelligence'&&$('#automation > p');
+ const background=el('details',null,'learn-background');
+ background.append(el('summary','Background'));
+ function showContextAsDisclosure(compact){
+  if(!context)return;
+  if(compact&&!background.isConnected){context.before(background);background.append(context)}
+  else if(!compact&&background.isConnected)background.replaceWith(context);
+ }
+
+ // Completing a taster is independent of completing the entire laboratory.
+ const finish=el('div',null,'learn-ui learn-finish');finish.hidden=true;
+ const congrats=el('strong','✓ Quick start complete');congrats.tabIndex=-1;
+ const continueGuided=()=>{active='guided';go(routes.guided[2])};
+ const another=keys[(keys.indexOf(k)+1)%keys.length];
+ const tryNext=link('Try another experiment',courseURL(another,'quick'));
+ tryNext.title=labs[another];
+ finish.append(congrats,el('p',labs[k]+' · '+practice[0].label),
+  row(button('Continue to Guided lab →',continueGuided,'learn-primary learn-continue'),tryNext,link('Return to curriculum','index.html#curriculum')));
+ controls.after(finish);
+ done.addEventListener('click',()=>{
+  if(!finish.hidden){
+   congrats.focus({preventScroll:true});finish.scrollIntoView({block:'nearest'});
+  }
+ });
  let now;
- const resumeRoute=button('Return to route',()=>select(route()[1],{navigate:true,scroll:true}));
- toolbar.insertBefore(resumeRoute,message);
  function sync(){
   const u=current();if(!u)return;
-  const index=route().indexOf(u),focused=!reading();
-  if(now!==u)message.textContent='';
-  now=u;resumeRoute.hidden=index>=0;
-  toolbar.hidden=!focused;bottom.hidden=!focused||u.g!==1;
-  if(!focused)return;
+  const index=route().indexOf(u),focused=!reading(),quick=active==='quick',trial=quick&&u===practice[0];
+  const complete=done.getAttribute('aria-pressed')==='true';
+  if(now!==u){message.textContent='';closePanels()}
+  if(u!==first)compare=false;
+  now=u;
+  if(document.body.dataset.learningDepth!==active)routeLinks(active);
+  showContextAsDisclosure(focused&&trial);
+  reflect.hidden=!focused||u.g!==1;
+  notesSlot.hidden=reflect.hidden;
+  finish.hidden=!focused||!trial||!complete;
+  resumeRoute.hidden=!focused||index>=0;
+  level.hidden=!focused;exitReading.hidden=focused;
+  strip.classList.toggle('learn-compare',compare&&focused);
+  strip.dataset.depth=active;
+  if(!focused){closePanels();return}
   depth.show(active);
-  const label=active==='quick'?'One experiment · No coding needed':active==='guided'?'Selected experiments and a knowledge check':'Full lab with theory, Python and quiz';
-  info.textContent=label+' · '+(index<0?'Extra activity':(index+1)+' of '+route().length);
+  mode.replaceChildren(el('span',depths[active][0]+' · ','learn-verb'),document.createTextNode(depths[active][1]));
+  position.textContent=index<0?'Extra activity':quick?(u===first?'Overview':'Experiment 1 of 1'):'Activity '+(index+1)+' of '+route().length;
   for(const [unit,item] of navItems)item.classList.toggle('learn-optional',!route().includes(unit));
   const seq=steps(),i=seq.indexOf(u);
   prev.disabled=i<=0;
+  prev.textContent=trial?'← Overview':'← Previous';
   next.disabled=i===seq.length-1&&seq===units;
-  next.textContent=i<seq.length-1?'Next →':seq===routes.quick?'Continue guided lab':seq===routes.guided?'Explore maths & Python':'Next →';
-  if(u.g===1){
+  next.hidden=!finish.hidden;
+  controls.classList.toggle('learn-trial',trial);
+  controls.classList.toggle('learn-finished',!finish.hidden);
+  next.textContent=u===first?'Begin experimenting →':i<seq.length-1?'Next →':seq===routes.quick?'Continue guided lab':seq===routes.guided?'Explore maths & Python':'Next →';
+  if(trial)done.textContent=complete?'Undo completion':'Finish Quick start';
+  if(!reflect.hidden){
    if(!panels.has(u))panels.set(u,reflection(k,u));
-   if(slot.firstChild!==panels.get(u))slot.replaceChildren(panels.get(u));
-  }else slot.replaceChildren();
+   if(notesSlot.firstChild!==panels.get(u))notesSlot.replaceChildren(panels.get(u));
+  }else notesSlot.replaceChildren();
   if(!amend(k,{time:Date.now(),route:active,label:u.label,total:units.length}))message.textContent='Browser storage is unavailable. Progress will last for this visit only.';
  }
- const go=u=>select(u,{navigate:true,scroll:true});
  next.onclick=()=>{
   const list=steps(),i=list.indexOf(current());
   if(list[i+1])go(list[i+1]);
-  else if(list===routes.quick){active='guided';go(routes.guided[2])}
+  else if(list===routes.quick)continueGuided();
   else if(list===routes.guided){active='deep';go(units.find(u=>u.g===2))}
  };
  prev.onclick=()=>{const list=steps();go(list[list.indexOf(current())-1])};
@@ -555,7 +711,6 @@ function mount({page:k,units,select,current,reading,marker,controls,next,prev,do
   const access=row(button('Open my lab notebook',()=>myLearning('Notebook')),el('small','Review saved experiments from every lab.'));
   access.classList.add('learn-ui');$('h2,h3',cap)?.after(access);
  }
- if(startURL.hash===''&&explicit&&!route().includes(current()))select(first,{navigate:false});
  revision(k,units,quiz);
  sync();
  const url=new URL(location.href),payload=url.searchParams.get('setup');
