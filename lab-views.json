@@ -1,9 +1,9 @@
 {
-  "updated": "2026-12-15T12:37:44+00:00",
+  "updated": "2026-12-16T02:59:59+00:00",
   "views": {
-    "intelligence": 135,
+    "intelligence": 138,
     "data-splitting": 78,
-    "knn": 221,
+    "knn": 223,
     "linear-regression": 92,
     "logistic-regression": 78,
     "bayesian-learning": 67,
@@ -11,7 +11,7 @@
     "regularisation": 64,
     "decision-trees": 65,
     "ensemble-learning": 58,
-    "svm": 81,
+    "svm": 82,
     "gaussian-processes": 0,
     "clustering": 81,
     "probabilistic-clustering": 0,
