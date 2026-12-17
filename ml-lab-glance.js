@@ -453,7 +453,14 @@
     "answer": "Their outputs and errors are identical. Averaging reduces variance when errors are not perfectly correlated, not merely when there are more models."
   },
   "svm": {
-    "idea": "Choose a decision boundary that balances a wide margin with violations on training examples. A kernel lets the model represent nonlinear boundaries using similarities.",
+    "examples": [
+      ["road","Plan a road"],
+      ["margin","Find three supports"],
+      ["lift","Lift the homes"],
+      ["challenge","Test two perfect scores"]
+    ],
+    "tutorial": "tutorials/svm.pdf",
+    "idea": "Several roads can divide the same two neighbourhoods. Which one leaves the most room? Move a house to find out which neighbours determine the gap, then explore how a kernel lets the boundary bend.",
     "uses": "Small to medium classification datasets, nonlinear decision boundaries and support vector regression.",
     "anatomy": [
       "Feature vectors and labels",

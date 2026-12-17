@@ -98,7 +98,7 @@
         const pts=Array.from({length:10},(_,k)=>{const a=k*Math.PI/5-half,r=k%2?7:15;return[px+Math.cos(a)*r,py+Math.sin(a)*r];});
         if(sv.includes(i))circle(g,px,py,19,"#ffffffc9",ink,2);
         poly(g,pts,"#fb914c","#993c16",2);
-      }else if(id==="margin-view"){if(sv.includes(i))circle(g,px,py,14,"#ffffffc9","#10254a",1.8);circle(g,px,py,9.2,t>0?"#1769aa":"#bd7442");}else if(homes)house(g,px,py,t,tiny?13:11,sv.includes(i));
+      }else if(homes)house(g,px,py,t,tiny?13:11,sv.includes(i));
       else mark(g,px,py,t,tiny?11:9.2,sv.includes(i));
       if(wrong.includes(i)||(i===star && conflict && wrong.includes(3))){
         circle(g,px+14,py-14,9,"#a1213a","#fff",1.5);
@@ -116,7 +116,7 @@
     g.restore();
     line(g,left,top,left,bottom,"#93a9a6");line(g,left,bottom,right,bottom,"#93a9a6");
     if(tiny)return;
-    if(id==="margin-view"){label(g,"Feature 1",383,435,size,grey);g.save();g.translate(28,211);g.rotate(-half);label(g,"Feature 2",0,0,size,grey);g.restore();return;}
+
     label(g,homes?"West":"Lighter",left,435,size,grey,"left");
     label(g,homes?"Across town →":"Weight →",383,435,size+1,ink,"center",true);
     label(g,homes?"East":"Heavier",right,435,size,grey,"right");
@@ -149,6 +149,8 @@
     $("margin-math").textContent="For this dataset, the widest clear road is 2 ÷ "+norm(optimal).toFixed(3)+" ≈ "+best.toFixed(2)+" map units.";
     pressed("[data-move]","move",automatic?movement:"");
     fruitPlot("margin-view",rows,m,b,gap/2,automatic?optimal.sv:[],!automatic,-1,wrong);
+    const labelRows=$("sv-support-rows");
+    if(labelRows)labelRows.textContent=automatic?"Support rows in Chapter 6 · "+optimal.sv.map(i=>i+1).sort((a,b)=>a-b).join(", "):"Load the Chapter 6 fruit to find the support rows.";
   }
   function moveFruit(which,fit=true) {
     movement=which;automatic=fit;
@@ -197,14 +199,15 @@
   function changeScene(useHomes){
     town=useHomes;
     pressed("[data-scene]","scene",town?"town":"fruit");
-    for(const c of list(".posName")){c.textContent=town?"Teal homes":"Apples";c.previousElementSibling.className=town?"house teal":"apple"}
-    for(const c of list(".negName")){c.textContent=town?"Orange homes":"Oranges";c.previousElementSibling.className=town?"house amber":"orange"}
+    for(const c of list(".posName")){if(c.closest("#road"))continue;c.textContent=town?"Teal homes":"Apples";c.previousElementSibling.className=town?"house teal":"apple"}
+    for(const c of list(".negName")){if(c.closest("#road"))continue;c.textContent=town?"Orange homes":"Oranges";c.previousElementSibling.className=town?"house amber":"orange"}
     document.querySelector(".things").textContent=town?"homes":"fruit";
     document.querySelector('[data-move="far"]').textContent=town?"Move a distant home":"Move a distant apple";
     document.querySelector('[data-case="odd"]').textContent=town?"One unusual home":"One unusual orange";
     $("soft").querySelector("h2").textContent=town?"Should one unusual home move the road?":"Should one unusual orange move the line?";
   }
   for(const b of list("[data-scene]"))b.onclick=()=>{changeScene(b.dataset.scene==="town");draws[current]()};
+  if($("chapter-fruit"))$("chapter-fruit").onclick=()=>{changeScene(false);moveFruit("base");};
   function arrow(g,x,y,u,v,color,width=3){
     const a=Math.atan2(v-y,u-x);line(g,x,y,u,v,color,width);
     poly(g,[[u,v],[u-13*Math.cos(a-.49),v-13*Math.sin(a-.49)],[u-13*Math.cos(a+.49),v-13*Math.sin(a+.49)]],color);
