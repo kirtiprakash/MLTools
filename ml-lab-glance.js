@@ -177,7 +177,14 @@
     "answer": "The fitted association can reflect confounding, selection or other structure. A causal interpretation requires additional assumptions or a suitable design."
   },
   "logistic-regression": {
-    "idea": "Combine features into a score and transform it into a probability. Learn coefficients by fitting observed class labels, then choose a decision threshold separately.",
+    "examples": [
+      ["linear", "Will I pass?"],
+      ["threshold", "Count the mistakes"],
+      ["fruit", "Is this an apple?"],
+      ["har", "Recognise movement"]
+    ],
+    "tutorial": "tutorials/logistic-regression.pdf",
+    "idea": "A student studies for four hours. The model gives a 73% chance of passing. Would you take the same decision at a threshold of 50% and 80%? Try changing one number at a time.",
     "uses": "Spam detection, risk prediction and interpretable classification baselines.",
     "anatomy": [
       "Features and class labels",
