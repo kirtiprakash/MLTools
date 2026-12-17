@@ -417,7 +417,14 @@
     "answer": "It may have memorised training examples with many specific splits. Validation and depth or pruning constraints help assess whether the splits generalise."
   },
   "ensemble-learning": {
-    "idea": "Combine multiple predictors so their errors can partly offset one another. Bagging builds diverse models in parallel, while boosting builds models sequentially to improve a combined predictor.",
+    "examples": [
+      ["el-voting","Inspect a parcel"],
+      ["el-statistics","Draw twelve tickets"],
+      ["el-gradient","Fit a correction"],
+      ["experiments","Compare models"]
+    ],
+    "tutorial": "tutorials/ensemble-learning.pdf",
+    "idea": "Three models put the chance of needing an inspection at 51%, 51% and 5%. Should the parcel go through? Count the votes, then average the estimates. Explore when combining models improves a prediction.",
     "uses": "Strong tabular-data baselines, classification and regression.",
     "anatomy": [
       "Training observations and a collection of base learners",
