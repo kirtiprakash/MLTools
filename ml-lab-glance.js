@@ -367,7 +367,14 @@
     "answer": "The penalty can prevent fitting accidental variation, reducing error on new examples. Excessive regularisation can instead cause underfitting."
   },
   "decision-trees": {
-    "idea": "Learn a sequence of feature-based questions that divides observations into groups with more consistent targets. A leaf gives the prediction.",
+    "examples": [
+      ["game","Identify a flower"],
+      ["gain","Split twelve counters"],
+      ["lab","Build a tree"],
+      ["prune","Remove a branch"]
+    ],
+    "tutorial": "tutorials/decision-trees.pdf",
+    "idea": "Can two questions identify a flower? Follow a single path, discover how a tree learns each cut and test whether a smaller tree predicts more accurately.",
     "uses": "Interpretable classification, numerical prediction and tree-based ensembles.",
     "anatomy": [
       "Features and target labels or values",
