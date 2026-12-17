@@ -133,7 +133,7 @@ function render(){
   ctx.setLineDash([]);
  }
  for(const p of points){
-  ctx.beginPath();ctx.arc(g.X(p.x),g.Y(p.y),5.4,0,Math.PI*2);
+  ctx.beginPath();if(p.label===0)ctx.rect(g.X(p.x)-4.9,g.Y(p.y)-4.9,9.8,9.8);else ctx.arc(g.X(p.x),g.Y(p.y),5.4,0,Math.PI*2);
   ctx.fillStyle=PALETTE[p.label];ctx.fill();
   ctx.strokeStyle='#ffffff';ctx.lineWidth=1.2;ctx.stroke();
  }
@@ -164,7 +164,7 @@ function updateReadout(full,active,stats){
  $('shown-count').textContent=reveal>0?'Revealed '+reveal+' of '+state.k:'All '+state.k+' selected';
  $('next-neighbour').textContent=reveal>=state.k?'Start vote again':'Reveal next neighbour';
  $('nearest-rows').replaceChildren(...full.neighbors.slice(0,Math.min(8,state.k)).map((item,i)=>{
-  const tr=document.createElement('tr');const cells=[i+1,c.classes[item.p.label],fmt(item.p.x),fmt(item.p.y),fmt(item.d,3)];
+  const tr=document.createElement('tr');const cells=[i+1,item.p.id+1,c.classes[item.p.label],fmt(item.p.x),fmt(item.p.y),fmt(item.d,3)];
   for(const val of cells){const td=document.createElement('td');td.textContent=val;tr.appendChild(td);}
   return tr;
  }));
@@ -242,7 +242,9 @@ function renderValidation(){
  $('best-k').textContent=data.best;
  $('best-score').textContent=fmt(s[data.best-1]*100,1)+'%';
  $('current-score').textContent=state.k<=maxK?fmt(s[state.k-1]*100,1)+'%':'Choose K ≤ '+maxK+' to compare';
- $('cv-reading').textContent='With K = 1, training accuracy is '+fmt(train[0]*100,0)+'% while leave-one-out accuracy is '+fmt(s[0]*100,0)+'%. The highest observed leave-one-out accuracy is '+fmt(s[data.best-1]*100,0)+'% at K = '+data.best+'. A high training score alone does not establish generalization.';
+ const joint=s.flatMap((score,i)=>Math.abs(score-s[data.best-1])<1e-10?[i+1]:[]);
+ const summary=joint.length>1?'The best score is shared by K = '+joint.join(', ')+'. The lab selects the smallest of these values.':'The best score occurs at K = '+data.best+'.';
+ $('cv-reading').textContent='With K = 1, training accuracy is '+fmt(train[0]*100,0)+'% and leave-one-out accuracy is '+fmt(s[0]*100,0)+'%. '+summary+' At the selected best K, '+Math.round(s[data.best-1]*points.length)+' of '+points.length+' hidden examples were correct ('+fmt(s[data.best-1]*100,1)+'%).';
  $('noise-output').textContent=state.labelNoise+'%';
 }
 // Chart interaction: choose K by clicking the validation curve.
@@ -304,7 +306,7 @@ function exportCSV(){
 function update(full=true){
  if(full){boundaryCache=null;looCache=null;reveal=0;}
  render();renderValidation();updateCode();
- $('sample-count').textContent=points.length;
+ $('sample-count').textContent=points.length; $('noise-output').textContent=state.labelNoise+'%';
 }
 function reset(which=type){
  type=which;points=dataset(type);serial=points.length;version++;
@@ -333,6 +335,14 @@ $('weights').addEventListener('change',e=>{state.weights=e.target.value;update()
 $('show-boundary').addEventListener('change',e=>{state.boundary=e.target.checked;render();});
 $('show-neighbours').addEventListener('change',e=>{state.rings=e.target.checked;render();});
 $('mouse-mode').addEventListener('change',e=>{state.mode=e.target.value;render();});
+$('chapter-flower')?.addEventListener('click',()=>{
+ Object.assign(state,{metric:'euclidean',weights:'uniform',scaling:'standard',labelNoise:8,boundary:true,rings:true});
+ for(const name of ['metric','weights','scaling'])$(name).value=state[name];
+ $('show-boundary').checked=$('show-neighbours').checked=true;
+ reset('flowers');
+ query=[5.20,1.65];state.k=3;$('k').value=3;redrawCurrent();
+ $('kn-preset-note').textContent='Chapter flower loaded at 5.20 and 1.65 cm. Reveal three votes, then move K to five. Reloading clears any added points.';
+});
 $('reset-data').addEventListener('click',()=>reset());
 $('next-neighbour').addEventListener('click',()=>{reveal=reveal>=state.k?1:reveal+1;render();});
 $('best-apply').addEventListener('click',()=>{state.k=looScores().best;$('k').value=state.k;redrawCurrent();document.getElementById('lab').scrollIntoView({behavior:'smooth'});});

@@ -89,7 +89,14 @@
     "answer": "It may memorise sample-specific patterns rather than a relationship that generalises. Independent evaluation and a suitable split are needed to measure this."
   },
   "knn": {
-    "idea": "To predict an unfamiliar example, find similar stored training examples and combine their labels or numerical targets. No global weight vector needs to be fitted.",
+    "examples": [
+      ["lab","Try the flower vote"],
+      ["choose-k","Choose K"],
+      ["applied-practice","Predict a length"],
+      ["ml-public","Test a model"]
+    ],
+    "tutorial": "tutorials/knn.pdf",
+    "idea": "Three nearby flowers give one answer. Ask two more and the result can change. Find out who gets a vote, how to measure similarity and how to check a prediction.",
     "uses": "Similarity-based classification, regression and simple local baselines.",
     "anatomy": [
       "Training examples, their labels and a new query",
