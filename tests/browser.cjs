@@ -229,7 +229,28 @@ for(const width of [1365,390]){
       assert.equal(await page.locator('#mr-local [aria-current="location"]').getAttribute('href'),'#lesson-11');
     }
     if(resource==='probability'){await page.locator('#fd-p').fill('100');assert.match(await page.locator('#foundation-result').innerText(),/100 \/ 100/);}
-    if(resource==='calculus-odes'){await page.locator('#fd-h').fill('0.05');assert.match(await page.locator('#foundation-result').innerText(),/2\.05/);}
+    if(resource==='calculus-odes'){
+      await page.locator('#fd-h').fill('0.05');
+      assert.match(await page.locator('#foundation-result').innerText(),/2\.05/);
+      await page.locator('#foundation-part-iii > summary').click();
+      await page.locator('#chapter-8 > summary').click();
+      const guide=page.locator('#chapter-8 #ode-classification');
+      assert.equal(await guide.locator('.ode-branch').count(),4);
+      assert.ok(await guide.locator('input[value="cooling"]').isChecked());
+      for(const [value,answer] of [
+        ['oscillation',/Second order · Linear · Autonomous · Boundary value/],
+        ['input',/First order · Linear · Nonautonomous · Initial value/],
+        ['growth',/First order · Nonlinear · Autonomous · Initial value/],
+        ['cooling',/First order · Linear · Autonomous · Initial value/]
+      ]){
+        await guide.locator('input[value="'+value+'"]').check();
+        assert.match(await guide.locator('.ode-answers p:visible strong').innerText(),answer);
+      }
+      await page.locator('#param').fill('100');
+      assert.equal(await page.locator('#value').innerText(),'1.00');
+      await page.locator('#reset').click();
+      assert.equal(await page.locator('#value').innerText(),'0.20');
+    }
     if(resource==='mathematical-optimisation'){await page.locator('#fd-rate').fill('0.5');assert.match(await page.locator('#foundation-result').innerText(),/0\.00/);}
     if(resource==='information-theory'){await page.locator('#fd-q').fill('50');assert.match(await page.locator('#foundation-result').innerText(),/0\.000/);}
     if(resource==='discrete-mathematics'){await page.locator('#fd-block').selectOption('both-goal');assert.match(await page.locator('#foundation-result').innerText(),/No route/);}
