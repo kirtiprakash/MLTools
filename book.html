@@ -1,0 +1,116 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<!-- Set the transition before the first paint, even when the shared CSS loads later. -->
+<style>@media(prefers-reduced-motion:no-preference){@view-transition{navigation:auto}}</style>
+<title>Book chapter guide | MLTools</title>
+<meta name="description" content="Read the 15 MLTools chapters, try each interactive experiment and check your reasoning with a worked example and a Colab notebook.">
+<link rel="stylesheet" href="style.css"><link rel="stylesheet" href="mltools-unified.css?v=11"><link rel="stylesheet" href="mltools-applied.css?v=1"><link rel="stylesheet" href="ml-header-tabs.css?v=5"><link rel="stylesheet" href="ml-sidebar.css?v=9.1">
+<style>
+#reading{width:min(1030px,calc(100% - 44px));margin:26px auto 52px;display:block;color:#142844;background:none;border:0;box-shadow:none;padding:0}
+#reading *{box-sizing:border-box}
+#reading .picker{display:flex;gap:12px 28px;align-items:center;justify-content:space-between;margin:0 auto 24px;flex-wrap:wrap}
+#reading .picker p{flex:1 1 330px;line-height:1.55;font-size:16px;color:#455265;margin:0}
+#reading select{width:100%;max-width:100%;font:inherit;margin-top:5px;background:white;border:1px solid #a6b4b6;color:#163651;border-radius:7px;padding:9px 8px}
+#reading label{flex:0 1 340px;font-size:15px;font-weight:650;min-width:0}
+#reading article{position:relative;display:grid;grid-template-columns:56px minmax(0,1fr);gap:12px;background:white;border:1px solid #d9ded9;margin:0 0 17px;padding:22px 25px;border-radius:12px;scroll-margin-top:22px}
+#reading article:target{border-color:#197665;box-shadow:inset 4px 0 #197665}
+#reading .no{font:italic 36px/1 Georgia,serif;color:#95452e;text-decoration:none;border:none}
+#reading h2{display:block;margin:0 0 5px;padding:0;border:0;background:none;font-size:clamp(19px,2.4vw,24px);line-height:1.3;color:#112949}
+#reading p{font-size:16px;line-height:1.52;margin:0 0 15px}
+#reading .links{display:flex;gap:8px;flex-wrap:wrap}
+#reading .links a{padding:8px 13px;display:flex;align-items:center;border:1px solid #cbd8d9;border-radius:7px;background:white;color:#155b55;text-decoration:none;font-size:14px;font-weight:650;line-height:1.4}
+#reading .links a:first-child{background:#086759;color:white;border-color:#086759}
+#reading .links a:hover,#reading .links a:focus-visible{background:#133753;color:white;border-color:#133753}
+#reading .links small{font-size:12px;color:inherit;margin-left:7px;font-weight:450}
+#reading details{background:none;padding:0;border:0;border-radius:0;border-top:1px solid #e0e6e4;box-shadow:none;margin:17px 0 0}
+#reading details summary{display:list-item;font-size:15px;line-height:1.5;cursor:pointer;color:#17374b;background:none;border:none;padding:12px 0 0;font-weight:500}
+#reading details p{color:#115b50;padding:9px 0 0;margin:0;font-size:15px}
+#reading summary strong{color:#714428}
+#reading .end{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;padding:8px 0}
+@media(max-width:650px){#reading{width:calc(100% - 24px);margin:16px auto}#reading article{display:block;padding:17px 15px;scroll-margin-top:65px}#reading .no{float:left;margin-right:10px;line-height:1.18;font-size:23px}#reading p{font-size:15px}#reading .picker{margin:0 auto 15px}#reading .picker label{flex-basis:100%}#reading .links a{font-size:13px;padding:8px 10px;min-height:40px}#reading h2{font-size:20px}#reading .links{gap:6px}}
+</style></head><body class="ml-main-page" data-ml-week="00"><header><div class="ml-topline"><a href="index.html" aria-label="MLTools home"><span class="ml-mark" aria-hidden="true">◈</span> MLTools</a><span class="ml-week">OPEN TEACHING LABORATORY</span></div><div class="ml-site-tabs" data-header-tabs role="navigation" aria-label="Main navigation"><a href="index.html">Curriculum</a><a href="atlas.html">Learning Atlas</a><a href="resources.html" aria-current="page">Resources</a><a href="ml-stories.html">Stories</a><a href="about.html">About</a></div><h1>Machine Learning through Visual Experiments</h1><p>Kirti Prakash &nbsp; · &nbsp; A guide to the 15 book chapters</p></header>
+<main id="reading">
+<div class="picker"><p>Start with the question in the PDF. Try the experiment, predict what will change and open the answer below. Use Colab to explore the topic in Python.</p>
+<label>Jump to a chapter<select id="pick"><option value="">Choose a chapter</option><option value="chapter-01">01 · Introduction to machine learning</option><option value="chapter-02">02 · Dimensionality reduction</option><option value="chapter-03">03 · Linear regression</option><option value="chapter-04">04 · Logistic regression</option><option value="chapter-05">05 · Nearest neighbours</option><option value="chapter-06">06 · Support vector machines</option><option value="chapter-07">07 · Decision trees</option><option value="chapter-08">08 · Ensemble learning</option><option value="chapter-09">09 · Unsupervised learning</option><option value="chapter-10">10 · Bayesian learning</option><option value="chapter-11">11 · Neural networks</option><option value="chapter-12">12 · Reinforcement learning</option><option value="chapter-13">13 · Optimisation</option><option value="chapter-14">14 · Model comparison</option><option value="chapter-15">15 · Trustworthy and responsible AI</option></select></label></div>
+<article id="chapter-01" aria-labelledby="topic-01">
+<a class="no" aria-label="Link to chapter 01" href="#chapter-01">01</a>
+<div><h2 id="topic-01">Introduction to machine learning</h2><p>Can a fan learn a preference?</p>
+<div class="links"><a href="intelligence.html#automation">Train a fan</a><a href="intelligence.html#reasoning">Test a shortcut</a><a href="intelligence.html#ml-public">Iris data</a><a href="tutorials/book/chapter-01.pdf" aria-label="Read chapter 01 as a PDF">Chapter PDF <small>10 pp.</small></a><a href="https://colab.research.google.com/github/kirtiprakash/MLTools/blob/main/notebooks/week-01.ipynb" aria-label="Chapter 01 in Google Colab">Colab ↗</a></div>
+<details><summary><strong>Quick check</strong> &nbsp; Record ON at 24 °C, then train. Which threshold changes?</summary><p>The learned threshold moves from 25 to 23 °C. The fixed threshold remains at 25 °C.</p></details></div></article>
+<article id="chapter-02" aria-labelledby="topic-02">
+<a class="no" aria-label="Link to chapter 02" href="#chapter-02">02</a>
+<div><h2 id="topic-02">Dimensionality reduction</h2><p>Vectors, projections and one useful score</p>
+<div class="links"><a href="dimensionality-reduction.html#height-pca">Project a person</a><a href="linear-algebra.html#lesson-4">Dot products</a><a href="linear-algebra.html#lesson-10">PCA maths</a><a href="tutorials/dimensionality-reduction.pdf">Full tutorial</a><a href="tutorials/book/chapter-02.pdf" aria-label="Read chapter 02 as a PDF">Chapter PDF <small>6 pp.</small></a><a href="https://colab.research.google.com/github/kirtiprakash/MLTools/blob/main/notebooks/height-arm-span.ipynb" aria-label="Chapter 02 in Google Colab">Colab ↗</a></div>
+<details><summary><strong>Quick check</strong> &nbsp; Rebuild person 9 using one score. Which difference disappears?</summary><p>The pair (172, 182) becomes (177, 177) cm. Overall size survives, but the 10 cm gap disappears.</p></details></div></article>
+<article id="chapter-03" aria-labelledby="topic-03">
+<a class="no" aria-label="Link to chapter 03" href="#chapter-03">03</a>
+<div><h2 id="topic-03">Linear regression</h2><p>The house that the line missed</p>
+<div class="links"><a href="linear-regression.html#lr-held">Hide a sale</a><a href="linear-regression.html#housing">Fit five houses</a><a href="tutorials/linear-regression.pdf">Full tutorial</a><a href="tutorials/book/chapter-03.pdf" aria-label="Read chapter 03 as a PDF">Chapter PDF <small>4 pp.</small></a><a href="https://colab.research.google.com/github/kirtiprakash/MLTools/blob/main/notebooks/lr-diagnostics.ipynb" aria-label="Chapter 03 in Google Colab">Colab ↗</a></div>
+<details><summary><strong>Quick check</strong> &nbsp; Hide the sale of C. Does the estimate stay at £250,000?</summary><p>It falls to £240,000. The earlier estimate used C in its own fit.</p></details></div></article>
+<article id="chapter-04" aria-labelledby="topic-04">
+<a class="no" aria-label="Link to chapter 04" href="#chapter-04">04</a>
+<div><h2 id="topic-04">Logistic regression</h2><p>A probability and a decision</p>
+<div class="links"><a href="logistic-regression.html#threshold">Move a threshold</a><a href="logistic-regression.html#odds">Explore the odds</a><a href="tutorials/book/chapter-04.pdf" aria-label="Read chapter 04 as a PDF">Chapter PDF <small>4 pp.</small></a><a href="https://colab.research.google.com/github/kirtiprakash/MLTools/blob/main/notebooks/week-05.ipynb" aria-label="Chapter 04 in Google Colab">Colab ↗</a></div>
+<details><summary><strong>Quick check</strong> &nbsp; A message scores 0.60. Change the threshold from 0.50 to 0.80.</summary><p>The message goes from blocked to allowed. Its score stays at 0.60.</p></details></div></article>
+<article id="chapter-05" aria-labelledby="topic-05">
+<a class="no" aria-label="Link to chapter 05" href="#chapter-05">05</a>
+<div><h2 id="topic-05">Nearest neighbours</h2><p>A vote among nearby observations</p>
+<div class="links"><a href="knn.html#lab">Move a point</a><a href="knn.html#choose-k">Change the vote</a><a href="tutorials/book/chapter-05.pdf" aria-label="Read chapter 05 as a PDF">Chapter PDF <small>4 pp.</small></a><a href="https://colab.research.google.com/github/kirtiprakash/MLTools/blob/main/notebooks/week-03.ipynb" aria-label="Chapter 05 in Google Colab">Colab ↗</a></div>
+<details><summary><strong>Quick check</strong> &nbsp; Can two more neighbours overturn a majority of two to one?</summary><p>Yes. Two additional votes for the minority turn a 2–1 lead into a 2–3 loss.</p></details></div></article>
+<article id="chapter-06" aria-labelledby="topic-06">
+<a class="no" aria-label="Link to chapter 06" href="#chapter-06">06</a>
+<div><h2 id="topic-06">Support vector machines</h2><p>Boundaries, margins and kernels</p>
+<div class="links"><a href="svm.html#margin">Inspect the margin</a><a href="svm.html#soft">Allow exceptions</a><a href="tutorials/book/chapter-06.pdf" aria-label="Read chapter 06 as a PDF">Chapter PDF <small>4 pp.</small></a><a href="https://colab.research.google.com/github/kirtiprakash/MLTools/blob/main/notebooks/week-09.ipynb" aria-label="Chapter 06 in Google Colab">Colab ↗</a></div>
+<details><summary><strong>Quick check</strong> &nbsp; For a vertical boundary between 2 and 6, where is the largest clearance?</summary><p>At 4. Each side has two units of clearance. The full gap is four.</p></details></div></article>
+<article id="chapter-07" aria-labelledby="topic-07">
+<a class="no" aria-label="Link to chapter 07" href="#chapter-07">07</a>
+<div><h2 id="topic-07">Decision trees</h2><p>A sequence of questions</p>
+<div class="links"><a href="decision-trees.html#game">Follow a path</a><a href="decision-trees.html#prune">Try pruning</a><a href="tutorials/book/chapter-07.pdf" aria-label="Read chapter 07 as a PDF">Chapter PDF <small>4 pp.</small></a><a href="https://colab.research.google.com/github/kirtiprakash/MLTools/blob/main/notebooks/week-08.ipynb" aria-label="Chapter 07 in Google Colab">Colab ↗</a></div>
+<details><summary><strong>Quick check</strong> &nbsp; A split asks whether width is strictly below 4. Which branch takes 4?</summary><p>The no branch. Equality belongs on the other side of a strict less-than test.</p></details></div></article>
+<article id="chapter-08" aria-labelledby="topic-08">
+<a class="no" aria-label="Link to chapter 08" href="#chapter-08">08</a>
+<div><h2 id="topic-08">Ensemble learning</h2><p>When several models disagree</p>
+<div class="links"><a href="ensemble-learning.html#el-voting">Compare votes</a><a href="ensemble-learning.html#el-trees">Explore forests</a><a href="tutorials/book/chapter-08.pdf" aria-label="Read chapter 08 as a PDF">Chapter PDF <small>4 pp.</small></a><a href="https://colab.research.google.com/github/kirtiprakash/MLTools/blob/main/notebooks/ensemble-learning.ipynb" aria-label="Chapter 08 in Google Colab">Colab ↗</a></div>
+<details><summary><strong>Quick check</strong> &nbsp; Can a vote by class disagree with a vote by average probability?</summary><p>Yes. Scores of 0.51, 0.51 and 0.05 give two positive votes but a mean below 0.50.</p></details></div></article>
+<article id="chapter-09" aria-labelledby="topic-09">
+<a class="no" aria-label="Link to chapter 09" href="#chapter-09">09</a>
+<div><h2 id="topic-09">Unsupervised learning</h2><p>Clusters, ambiguous cases and unusual points</p>
+<div class="links"><a href="clustering.html#cl-steps">Update centres</a><a href="clustering.html#cl-silhouette">Measure separation</a><a href="probabilistic-clustering.html#introductory-experiment">Soft assignments</a><a href="anomaly-detection.html#ad-local">Anomalies</a><a href="tutorials/book/chapter-09.pdf" aria-label="Read chapter 09 as a PDF">Chapter PDF <small>6 pp.</small></a><a href="https://colab.research.google.com/github/kirtiprakash/MLTools/blob/main/notebooks/week-10.ipynb" aria-label="Chapter 09 in Google Colab">Colab ↗</a></div>
+<details><summary><strong>Quick check</strong> &nbsp; Move two centres to the means of shops at (1, 2) and (8, 10).</summary><p>The centres move to 1.5 and 9. Whether two groups are useful depends on the question.</p></details></div></article>
+<article id="chapter-10" aria-labelledby="topic-10">
+<a class="no" aria-label="Link to chapter 10" href="#chapter-10">10</a>
+<div><h2 id="topic-10">Bayesian learning</h2><p>Updating a belief with evidence</p>
+<div class="links"><a href="bayesian-learning.html#bayes-theorem">Update a belief</a><a href="bayesian-learning.html#conditional">Count outcomes</a><a href="tutorials/book/chapter-10.pdf" aria-label="Read chapter 10 as a PDF">Chapter PDF <small>4 pp.</small></a><a href="https://colab.research.google.com/github/kirtiprakash/MLTools/blob/main/notebooks/bayesian-learning.ipynb" aria-label="Chapter 10 in Google Colab">Colab ↗</a></div>
+<details><summary><strong>Quick check</strong> &nbsp; Of 250 emails containing a word, 170 are spam. What is the updated probability?</summary><p>170 divided by 250 is 68%. The denominator includes every message containing the word.</p></details></div></article>
+<article id="chapter-11" aria-labelledby="topic-11">
+<a class="no" aria-label="Link to chapter 11" href="#chapter-11">11</a>
+<div><h2 id="topic-11">Neural networks</h2><p>Why an activation introduces a bend</p>
+<div class="links"><a href="neural-networks.html#visual-laboratory">Try a network</a><a href="neural-networks.html#chapter-2">Study activations</a><a href="tutorials/book/chapter-11.pdf" aria-label="Read chapter 11 as a PDF">Chapter PDF <small>4 pp.</small></a><a href="https://colab.research.google.com/github/kirtiprakash/MLTools/blob/main/notebooks/neural-networks.ipynb" aria-label="Chapter 11 in Google Colab">Colab ↗</a></div>
+<details><summary><strong>Quick check</strong> &nbsp; What does a rectified linear unit return for −2, 0 and 3?</summary><p>It returns 0, 0 and 3. The slope changes at zero.</p></details></div></article>
+<article id="chapter-12" aria-labelledby="topic-12">
+<a class="no" aria-label="Link to chapter 12" href="#chapter-12">12</a>
+<div><h2 id="topic-12">Reinforcement learning</h2><p>When a reward is worth waiting for</p>
+<div class="links"><a href="reinforcement-learning.html#experiments">Explore or exploit</a><a href="reinforcement-learning.html#mlx-gridworld">Learn a route</a><a href="tutorials/book/chapter-12.pdf" aria-label="Read chapter 12 as a PDF">Chapter PDF <small>4 pp.</small></a><a href="https://colab.research.google.com/github/kirtiprakash/MLTools/blob/main/notebooks/reinforcement-learning.ipynb" aria-label="Chapter 12 in Google Colab">Colab ↗</a></div>
+<details><summary><strong>Quick check</strong> &nbsp; Compare four points now with six points one step later at a discount of 0.5.</summary><p>The later reward is worth three now, so four wins. The preference reverses above a discount of two thirds.</p></details></div></article>
+<article id="chapter-13" aria-labelledby="topic-13">
+<a class="no" aria-label="Link to chapter 13" href="#chapter-13">13</a>
+<div><h2 id="topic-13">Optimisation</h2><p>From a single step to intelligent search</p>
+<div class="links"><a href="optimisation.html#landscape">Search a landscape</a><a href="optimisation.html#compare">Match the budgets</a><a href="tutorials/book/chapter-13.pdf" aria-label="Read chapter 13 as a PDF">Chapter PDF <small>6 pp.</small></a><a href="https://colab.research.google.com/github/kirtiprakash/MLTools/blob/main/notebooks/week-12.ipynb" aria-label="Chapter 13 in Google Colab">Colab ↗</a></div>
+<details><summary><strong>Quick check</strong> &nbsp; Can a larger step take you further away from the best point?</summary><p>Yes. A steep slope and a large learning rate can send the next point past the minimum and increase the loss.</p></details></div></article>
+<article id="chapter-14" aria-labelledby="topic-14">
+<a class="no" aria-label="Link to chapter 14" href="#chapter-14">14</a>
+<div><h2 id="topic-14">Model comparison</h2><p>Choose the measure before the winner</p>
+<div class="links"><a href="model-comparison.html#comparison">Run a comparison</a><a href="model-comparison.html#research-sweeps">Check stability</a><a href="tutorials/book/chapter-14.pdf" aria-label="Read chapter 14 as a PDF">Chapter PDF <small>4 pp.</small></a><a href="https://colab.research.google.com/github/kirtiprakash/MLTools/blob/main/notebooks/research-laboratory.ipynb" aria-label="Chapter 14 in Google Colab">Colab ↗</a></div>
+<details><summary><strong>Quick check</strong> &nbsp; Can the same four observations give two winners?</summary><p>Yes. The chapter example favours A by mean absolute error and B by root mean squared error. Decide which losses matter before choosing.</p></details></div></article>
+<article id="chapter-15" aria-labelledby="topic-15">
+<a class="no" aria-label="Link to chapter 15" href="#chapter-15">15</a>
+<div><h2 id="topic-15">Trustworthy and responsible AI</h2><p>Fairness, privacy and accountable decisions</p>
+<div class="links"><a href="data-ethics-privacy.html#eth-fairness">Audit group errors</a><a href="data-ethics-privacy.html#eth-oversight">Allocate reviews</a><a href="data-ethics-privacy.html#eth-privacy">Privacy</a><a href="tutorials/book/chapter-15.pdf" aria-label="Read chapter 15 as a PDF">Chapter PDF <small>6 pp.</small></a><a href="https://colab.research.google.com/github/kirtiprakash/MLTools/blob/main/notebooks/data-ethics-privacy.ipynb" aria-label="Chapter 15 in Google Colab">Colab ↗</a></div>
+<details><summary><strong>Quick check</strong> &nbsp; Two groups both have 80% accuracy. Do they miss the same number of positive cases?</summary><p>At redistribution 15, the groups miss 5 and 35 of 100 positives respectively. Equal overall accuracy can hide different harms.</p></details></div></article>
+<div class="end"><a href="resources.html">← Learning resources</a><a href="#reading">Back to chapter list ↑</a></div></main>
+<script src="ml-sidebar.js?v=8.2"></script>
+<script>
+document.getElementById('pick').addEventListener('change', function(){
+ const el=document.getElementById(this.value);
+ if(el){location.hash=el.id; el.querySelector('.no').focus({preventScroll:true});el.scrollIntoView({block:'start'});this.selectedIndex=0;}
+});
+</script></body></html>
