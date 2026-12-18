@@ -1,6 +1,8 @@
 /* Original topic-specific MLTools orientation material. No model training or user data. */
 (function(root){'use strict';const data={
   "intelligence": {
+    "examples": [["automation", "Train a fan"], ["representation", "Encode a letter"], ["ml-public", "Predict a flower"], ["historical-perspective", "Explore AI history"]],
+    "tutorial": "tutorials/intelligence.pdf",
     "idea": "Intelligence is more than producing a correct answer. A system observes, represents, learns, reasons, acts and adapts; each capability needs evidence, not merely an impressive demonstration.",
     "uses": "Automation, scientific decision-making, perception and adaptive agents.",
     "anatomy": [
@@ -1552,6 +1554,8 @@
     "answer": "No. The reward may be an imperfect proxy; the agent can exploit it or fail under distribution shift. Evaluate actual outcomes and constraints."
   },
   "data-ethics-privacy": {
+    "examples": [["eth-fairness", "Compare mistakes"], ["eth-interpret", "Explain a score"], ["eth-stress", "Test a delay"], ["eth-audit", "Allocate reviews"]],
+    "tutorial": "tutorials/responsible-ai.pdf",
     "idea": "A useful prediction is not the whole decision. Assess who benefits or is harmed, how data are protected and what oversight is needed as well as predictive performance.",
     "uses": "Responsible deployment, fairness audits, privacy-conscious data analysis and human oversight.",
     "anatomy": [
