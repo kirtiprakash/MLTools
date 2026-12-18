@@ -1,0 +1,18 @@
+/* Architecture reference plates share the Part VI palette. */
+.ml-arch-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));gap:16px;margin:18px 0}
+.ml-arch-card{box-sizing:border-box;min-width:0;border:1px solid var(--ml-border,#d9dde4);border-top:3px solid #a87924;border-radius:10px;background:#fff;padding:18px;color:#10254a;display:flex;flex-direction:column;gap:8px;scroll-margin-top:100px}
+.ml-arch-card h3{font-size:1.17rem;color:#10254a;margin:0}.ml-arch-card p{margin:0;line-height:1.5;color:#526176;font-size:.94rem}
+.ml-arch-card ol{padding-left:1.5rem;margin:3px 0;font-size:.95rem;line-height:1.55}.ml-arch-card li{margin:5px 0}
+.ml-arch-card .ml-arch-use{border-top:1px solid #e2e7eb;padding-top:8px;margin-top:auto}
+.ml-arch-card .ml-arch-figure{margin:2px 0!important;min-width:0;padding:10px 0;background:#fff}
+.ml-arch-svg{width:100%;height:auto;display:block;max-height:240px}
+.ml-arch-figure figcaption{font-size:.8rem;color:#526176;line-height:1.4;text-align:left;padding-top:6px}
+.ml-arch-card .ml-arch-eq{font-size:1.04rem;overflow-wrap:anywhere;margin:0!important;line-height:1.45}
+.ml-arch-links{display:flex;flex-wrap:wrap;gap:12px;font-size:.92rem;font-weight:600}
+.ml-arch-derive{margin:16px 0 12px;scroll-margin-top:100px}.ml-arch-derive summary{cursor:pointer;color:#174a8b;font-weight:650}
+.ml-arch-derive h4{color:#10254a;margin:15px 0 4px;font-size:1.025rem}.ml-arch-derive p{line-height:1.65;overflow-wrap:anywhere;margin:4px 0 10px}
+.ml-arch-overview{max-width:1180px;margin:0 auto;padding:20px;box-sizing:border-box}.ml-arch-overview h2{color:#10254a}
+.ml-arch-overview .ml-arch-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.ml-arch-overview .ml-arch-grid .ml-arch-card{padding:18px}
+.ml-arch-route{margin:12px 0 18px;padding:13px 16px;border:1px solid #d9dde4;border-left:3px solid #a87924;border-radius:7px;background:#fff;color:#10254a;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px 16px}.ml-arch-route a{font-weight:650}
+.ml-arch-matrix{overflow-x:auto}.ml-arch-matrix table{border-collapse:collapse;width:100%;font-size:.9rem}.ml-arch-matrix th,.ml-arch-matrix td{text-align:left;padding:9px;border-bottom:1px solid #d9dde4}.ml-arch-matrix th{background:#edf3fa;color:#10254a}
+@media(max-width:700px){.ml-arch-overview .ml-arch-grid{grid-template-columns:minmax(0,1fr)}.ml-arch-overview{padding:12px}.ml-arch-card{padding:13px}.ml-arch-svg{max-height:none}}
