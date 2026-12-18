@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-18T14:03:28+00:00",
+  "updated": "2026-12-18T19:02:19+00:00",
   "views": {
     "intelligence": 150,
     "data-splitting": 83,
@@ -23,7 +23,7 @@
     "hidden-markov-models": 0,
     "time-series": 0,
     "causal-inference": 0,
-    "neural-networks": 4,
+    "neural-networks": 5,
     "convolutional-learning": 1,
     "neural-sequences": 0,
     "transformers": 0,
