@@ -279,6 +279,8 @@
     "answer": "Yes. The base rate and false-positive rate also determine the posterior probability; sensitivity alone is insufficient."
   },
   "classification-evaluation": {
+    "examples": [["ev-framework", "Sort six emails"], ["inbox", "Price mistakes"], ["curves", "Audit 300 scores"], ["ml-public", "Compare six rules"]],
+    "tutorial": "tutorials/model-comparison.pdf",
     "idea": "A classifier's scores are not its decisions. Evaluate ranking, thresholds, calibration and errors in the context of the task, prevalence and costs.",
     "uses": "Screening, fraud alerts, spam filtering and fair comparison of classifiers.",
     "anatomy": [
@@ -1592,6 +1594,8 @@
     "answer": "No. Accuracy does not measure subgroup harms, data disclosure, suitability or accountability. These require separate evidence and safeguards."
   },
   "model-comparison": {
+    "examples": [["comparison", "Compare models"], ["research-sweeps", "Check stability"]],
+    "tutorial": "tutorials/model-comparison.pdf",
     "idea": "Scientific machine learning is an experimental discipline. Form a hypothesis, compare methods under controlled conditions, examine errors and uncertainty, and defend a conclusion using reproducible evidence.",
     "uses": "Model selection, robustness and representation studies, unsupervised investigations, optimisation and reproducible scientific reports.",
     "anatomy": [
