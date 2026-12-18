@@ -1448,6 +1448,13 @@
     "answer": "No. The second relationship is missing. A system should report that the available evidence does not establish the city rather than invent it."
   },
   "optimisation": {
+    "examples": [
+      ["landscape","Move down a slope"],
+      ["evolution-lab","Match 24 switches"],
+      ["routes","Plan a round trip"],
+      ["tuning","Choose K"]
+    ],
+    "tutorial": "tutorials/optimisation.pdf",
     "idea": "Search for a candidate that improves an objective. Use local gradients, stochastic exploration, population-based search or a surrogate model depending on the problem.",
     "uses": "Fitting models, planning routes, engineering design and hyperparameter selection.",
     "anatomy": [
