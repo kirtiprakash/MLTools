@@ -1,0 +1,31 @@
+/* Shared neural learning references and extension laboratories */
+.ml-extra-nav{display:flex;flex-wrap:wrap;gap:8px 18px;padding:12px 0 20px;border-bottom:1px solid #d9dde4;margin:0 0 18px}
+.ml-extra-nav a{font-weight:650;font-size:.91rem;color:#174a8b}
+.ml-extra-layout{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr));gap:16px;margin:14px 0}
+.ml-extra-panel,.ml-extra-widget{border:1px solid #d9dde4;border-radius:10px;padding:16px;background:#fff;min-width:0;color:#10254a}
+.ml-extra-panel h3{color:#10254a;margin:0 0 8px}.ml-extra-panel p{line-height:1.6}
+.ml-extra-kicker{font-size:.77rem;font-weight:700;color:#806124;letter-spacing:.025em;text-transform:uppercase}
+.ml-extra-controls{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,188px),1fr));gap:12px;align-items:end;margin:10px 0}
+.ml-extra-controls label,.ml-extra-widget label{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:6px;color:#10254a;font-weight:650;font-size:.9rem}
+.ml-extra-controls input,.ml-extra-controls select,.ml-extra-widget input,.ml-extra-widget select{width:100%;min-width:0;box-sizing:border-box;font:inherit;accent-color:#174a8b}
+.ml-extra-controls select,.ml-extra-controls input[type=number]{padding:8px;border:1px solid #aab7c5;background:#fff;border-radius:5px;color:#10254a}
+.ml-extra-controls button,.ml-map-tools button{font:inherit;cursor:pointer;border:1px solid #174a8b;border-radius:6px;background:#fff;color:#174a8b;padding:8px 12px;min-height:42px}
+.ml-extra-controls [data-run],.ml-map-tools button[aria-pressed=true]{background:#174a8b;color:#fff}
+.ml-extra-controls button:disabled{opacity:.5;cursor:wait}.ml-extra-controls input:disabled{opacity:.5}
+.ml-extra-chart{min-width:0;background:#fff;padding:6px 0;color:#10254a}
+.ml-extra-chart svg{width:100%;height:auto;display:block;overflow:visible}
+.ml-extra-legend{display:flex;flex-wrap:wrap;justify-content:center;gap:6px 14px;font-size:.8rem;color:#526176;margin:8px 0}
+.ml-extra-legend span{display:inline-flex;align-items:center;gap:5px}.ml-extra-legend i{width:14px;height:4px;border-radius:2px}
+.ml-extra-table{overflow:auto;max-width:100%;border:1px solid #d9dde4;border-radius:6px}
+.ml-extra-table table{border-collapse:collapse;width:100%;font-size:.85rem;line-height:1.4;font-variant-numeric:tabular-nums}
+.ml-extra-table th,.ml-extra-table td{text-align:left;padding:9px;border-bottom:1px solid #d9dde4}.ml-extra-table th{color:#10254a;background:#edf3fa}
+.ml-extra-caption{font-size:.82rem;line-height:1.45;color:#526176}
+.ml-extra-status{padding:10px 12px;background:#edf3fa;border-left:3px solid #174a8b;color:#10254a;line-height:1.45;font-size:.92rem}
+.ml-extra-lesson{margin-top:20px;padding-top:17px;border-top:1px solid #d9dde4;scroll-margin-top:100px}.ml-extra-lesson .ml-arch-card{margin:0 0 10px}
+.ml-extra-interactive{margin:12px 0}.ml-extra-interactive summary{cursor:pointer;color:#174a8b;font-weight:650}.ml-extra-interactive .ml-extra-widget{margin-top:10px}
+.ml-map-tools{display:flex;gap:6px;flex-wrap:wrap;margin:12px 0}.ml-map-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,210px),1fr));gap:10px}
+.ml-map-node{display:block;padding:12px;border:1px solid #d9dde4;border-radius:8px;background:#fff;min-width:0;text-decoration:none!important;color:#10254a}.ml-map-node strong{color:#174a8b}.ml-map-node span{display:block;color:#526176;font-size:.86rem;line-height:1.4;margin-top:4px}.ml-map-node[hidden]{display:none!important}
+.ml-extra-flow{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:12px 0}.ml-extra-flow span{background:#edf3fa;border:1px solid #d9dde4;border-radius:6px;padding:8px 12px;font-weight:650}
+.ml-extra-quiz details{border-bottom:1px solid #d9dde4;padding:10px 0}.ml-extra-quiz summary{cursor:pointer;font-weight:650;color:#10254a}
+.ml-extra-map-note{border-left:3px solid #a87924;background:#faf7ee;padding:12px;margin:12px 0}
+@media(max-width:650px){.ml-extra-panel,.ml-extra-widget{padding:11px}.ml-extra-controls{grid-template-columns:minmax(0,1fr)}.ml-extra-table th,.ml-extra-table td{padding:8px}.ml-extra-nav{gap:10px}}
