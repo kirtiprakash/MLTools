@@ -563,6 +563,13 @@
     "answer": "With a local covariance kernel, distant points have weak covariance with observations, so predictions revert towards the prior and uncertainty increases under that model."
   },
   "clustering": {
+    "examples": [
+      ["cl-steps","Move two depots"],
+      ["cl-six","Cut a tree"],
+      ["cl-compare","Follow two rings"],
+      ["lab","Reveal the flower names"]
+    ],
+    "tutorial": "tutorials/clustering.pdf",
     "idea": "Find structure in unlabelled observations by defining similarity, density or connectivity. Different clustering objectives can produce different valid descriptions of the same data.",
     "uses": "Exploratory data analysis, grouping images or measurements and hypothesis generation.",
     "anatomy": [
