@@ -1,15 +1,15 @@
 {
-  "updated": "2026-12-20T06:37:26+00:00",
+  "updated": "2026-12-20T13:33:15+00:00",
   "views": {
     "intelligence": 151,
     "data-splitting": 84,
     "knn": 229,
-    "linear-regression": 99,
+    "linear-regression": 100,
     "logistic-regression": 85,
     "bayesian-learning": 73,
     "classification-evaluation": 76,
     "regularisation": 69,
-    "decision-trees": 72,
+    "decision-trees": 73,
     "ensemble-learning": 63,
     "svm": 89,
     "gaussian-processes": 0,
@@ -34,9 +34,9 @@
     "knowledge-grounded-ai": 0,
     "neural-dynamics": null,
     "optimisation": 87,
-    "reinforcement-learning": 75,
+    "reinforcement-learning": 76,
     "data-ethics-privacy": 1,
-    "model-comparison": 75
+    "model-comparison": 76
   },
   "unrefreshed": [
     "gaussian-processes",
