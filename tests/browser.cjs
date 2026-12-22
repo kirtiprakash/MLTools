@@ -494,6 +494,32 @@ for(const p of publishedLabs){
    assert.ok(await glance.locator('.ml-glance-vocabulary dt').count()>=4,p+' vocabulary');
    assert.equal(await glance.locator('.ml-glance-mastery').count(),1,p+' mastery question');
    assert.ok(await glance.locator('#summary-figure svg').count()>=1,p+' retained visual');
+   if(p==='regularisation'){
+     await page.evaluate(id=>window.MLToolsLabPath.select(id),units[0].id);
+     const fit=glance.locator('#summary-figure.fit-comparison');
+     assert.equal(await fit.locator('.fit-panel svg[role="img"]').count(),9,'nine matched fitting plots');
+     assert.equal(await fit.locator('.fit-metric').count(),9,'all plots report a metric');
+     const results=await fit.locator('[data-fit-row="regression"] .fit-metric').evaluateAll(rows=>rows.map(e=>[...e.querySelectorAll('strong')].map(x=>Number(x.textContent))));
+     assert.equal(results[2][0],0,'interpolator fits training data');
+     assert.ok(results[1][1]<results[0][1]&&results[1][1]<results[2][1],'quadratic has the lowest validation RMSE');
+     const classes=await fit.locator('[data-fit-row="classification"] .fit-metric').evaluateAll(rows=>rows.map(e=>[...e.querySelectorAll('strong')].map(x=>parseInt(x.textContent,10))));
+     assert.equal(classes[2][0],100,'1-NN fits its training data');
+     assert.ok(classes[1][1]>classes[0][1]&&classes[1][1]>classes[2][1],'quadratic classifier has the highest validation accuracy');
+     assert.equal(await fit.locator('.fit-validation-points:visible').count(),0);
+     await fit.locator('#fit-show-validation').check();
+     assert.equal(await fit.locator('.fit-validation-points:visible').count(),6);
+     await fit.locator('#fit-show-validation').uncheck();
+     const epoch=fit.locator('#fit-epoch');
+     await epoch.fill('1');
+     assert.equal(await fit.locator('#fit-epoch-value').textContent(),'1');
+     const initial=await fit.locator('.fit-epoch-metric').allTextContents();
+     await epoch.fill('100');
+     assert.equal(await fit.locator('#fit-epoch-value').textContent(),'100');
+     assert.notDeepEqual(await fit.locator('.fit-epoch-metric').allTextContents(),initial);
+     await epoch.fill('60');
+     assert.ok(await fit.locator('.fit-grid').evaluateAll(rows=>rows.every(e=>e.scrollWidth<=e.clientWidth+2)));
+     if(width===390)assert.equal(await fit.locator('.fit-grid').first().evaluate(e=>getComputedStyle(e).gridTemplateColumns.split(' ').length),1);
+   }
    assert.ok((await glance.locator('.ml-glance-idea').textContent()).length>35,p+' central idea');
    assert.equal(await hub.locator('.ml-guide-grid:visible,.ml-six-chapter-index:visible,.ml-path-guide-root:visible').count(),0,p+' duplicate guides');
    const supplemental=await page.locator('#ml-lab-supplement [id]').evaluateAll(nodes=>nodes.map(n=>n.id));
