@@ -26,7 +26,7 @@ body.ml-six-layout .fit-comparison .fit-row>h3,.fit-comparison .fit-row>h3{font-
 .fit-comparison .fit-key.hollow{background:white}
 .fit-comparison:not(.fit-show-validation) .fit-validation-points{display:none}
 .fit-comparison .fit-equation{margin:12px 0 8px;padding:14px 12px;border:1px solid #d9dde4;border-radius:7px;background:#f7f9fc;overflow-x:auto}
-.fit-comparison .fit-equation math{font-size:1.05rem}
+#summary-figure.fit-comparison .fit-equation math[display="block"]{font-size:1.05rem;overflow:visible!important;max-width:none!important;width:max-content;margin:4px auto 10px;padding-bottom:5px}
 .fit-comparison .fit-equation p{font-size:.84rem;line-height:1.55;margin:8px 0 0;color:#52647d}
 .fit-comparison .fit-note{color:#52647d;font-size:.84rem;line-height:1.55}
 .fit-comparison :is(input,a):focus-visible{outline:2px solid #174a8b;outline-offset:3px}

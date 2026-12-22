@@ -14,24 +14,25 @@
   const names = ['Underfitting','Good fit','Overfitting'];
   const colours = ['#916719','#176477','#b7151c'];
   const W = 300, H = 208, L = 38, R = 287, T = 17, B = 166;
-  const chartW = R-L, chartH = B-T;
+  const chartW = R-L;
   const point = (x,y,r,c,stroke='white',sw=1) => '<circle cx="'+f(x)+'" cy="'+f(y)+'" r="'+r+'" fill="'+c+'" stroke="'+stroke+'" stroke-width="'+sw+'"/>';
   const line = (p,stroke,width=2,extra='') => '<polyline points="'+p.map(q=>q.map(f).join(',')).join(' ')+'" fill="none" stroke="'+stroke+'" stroke-width="'+width+'" stroke-linecap="round" stroke-linejoin="round" '+extra+'/>';
   const text = (x,y,value,anchor='middle',size=13,fill=grey) => '<text x="'+f(x)+'" y="'+f(y)+'" text-anchor="'+anchor+'" font-size="'+size+'" fill="'+fill+'">'+value+'</text>';
-  function axes(x0,x1,y0,y1,xlabel,ylabel,xticks,yticks) {
+  function axes(x0,x1,y0,y1,xlabel,ylabel,xticks,yticks,bottom=B) {
+    const height=bottom-T;
     const x = v => L + chartW*(v-x0)/(x1-x0);
-    const y = v => B - chartH*(v-y0)/(y1-y0);
-    let svg = '<rect x="'+L+'" y="'+T+'" width="'+chartW+'" height="'+chartH+'" fill="#fff"/>';
-    for (const v of xticks) svg += '<path d="M'+f(x(v))+' '+T+'V'+B+'" stroke="'+grid+'"/>'+text(x(v),B+16,v);
+    const y = v => bottom - height*(v-y0)/(y1-y0);
+    let svg = '<rect x="'+L+'" y="'+T+'" width="'+chartW+'" height="'+height+'" fill="#fff"/>';
+    for (const v of xticks) svg += '<path d="M'+f(x(v))+' '+T+'V'+bottom+'" stroke="'+grid+'"/>'+text(x(v),bottom+16,v);
     for (const v of yticks) svg += '<path d="M'+L+' '+f(y(v))+'H'+R+'" stroke="'+grid+'"/>'+text(L-5,y(v)+4,v,'end');
-    const labels = '<path d="M'+L+' '+T+'V'+B+'H'+R+'" fill="none" stroke="'+grey+'"/>'+text((L+R)/2,201,xlabel,'middle',14)+text(5,12,ylabel,'start',13);
-    return {x,y,svg,labels};
+    const labels = '<path d="M'+L+' '+T+'V'+bottom+'H'+R+'" fill="none" stroke="'+grey+'"/>'+text((L+R)/2,bottom+35,xlabel,'middle',14)+text(L,12,ylabel,'start',13);
+    return {x,y,svg,labels,bottom,height};
   }
-  function card(row,i,model,description,metric,plot,aria) {
+  function card(row,i,model,description,metric,plot,aria,viewHeight=H) {
     const host = root.querySelector('[data-fit-row="'+row+'"][data-fit-index="'+i+'"]');
     const title = row+'-'+i+'-title';
     host.innerHTML = '<h4 style="color:'+colours[i]+'">'+names[i]+'</h4><p class="fit-model">'+model+'</p>'+
-      '<svg viewBox="0 0 '+W+' '+H+'" role="img" aria-labelledby="'+title+'"><title id="'+title+'">'+aria+'</title>'+plot+'</svg>'+
+      '<svg viewBox="0 0 '+W+' '+viewHeight+'" role="img" aria-labelledby="'+title+'"><title id="'+title+'">'+aria+'</title>'+plot+'</svg>'+
       '<p class="fit-metric">'+metric+'</p><p class="fit-description">'+description+'</p>';
   }
 
@@ -67,12 +68,12 @@
   const regNames = ['Linear least squares','Quadratic least squares','Interpolating spline'];
   const regDescriptions = ['A line cannot represent the curved relationship.','The quadratic follows the underlying trend without chasing individual deviations.','The spline fits every training observation, including its noise.'];
   models.forEach((predict,i)=>{
-    const {x,y,svg,labels}=rScale;
+    const {x,y,svg,labels,height}=rScale;
     const path=range(121,j=>{const v=-1+2*j/120;return [x(v),y(predict(v))];});
     const truePath=range(121,j=>{const v=-1+2*j/120;return [x(v),y(truth(v))];});
     const tr=rmse(regressionTrain,predict),val=rmse(regressionVal,predict);
     const id='fit-reg-clip-'+i;
-    const plot=svg+'<defs><clipPath id="'+id+'"><rect x="'+L+'" y="'+T+'" width="'+chartW+'" height="'+chartH+'"/></clipPath></defs>'+
+    const plot=svg+'<defs><clipPath id="'+id+'"><rect x="'+L+'" y="'+T+'" width="'+chartW+'" height="'+height+'"/></clipPath></defs>'+
       '<g clip-path="url(#'+id+')">'+line(truePath,grey,1.5,'stroke-dasharray="5 4"')+
       line(path,blue,2.6)+regSample(regressionTrain,false)+'<g class="fit-validation-points">'+regSample(regressionVal,true)+'</g></g>'+labels;
     card('regression',i,regNames[i],regDescriptions[i],
@@ -118,7 +119,8 @@
     return label;
   }
   const classifiers=[logistic(classTrain,false),logistic(classTrain,true),nearest];
-  const cScale=axes(-1,1,-1,1,'Feature 1','Feature 2',[-1,0,1],[-1,0,1]);
+  // Equal x/y scales preserve distances in the 1-NN decision map.
+  const cScale=axes(-1,1,-1,1,'Feature 1','Feature 2',[-1,0,1],[-1,0,1],T+chartW);
   const cNames=['Linear logistic classifier','Quadratic logistic classifier','1-nearest neighbour'];
   const cDescriptions=['One straight boundary misses the nonlinear structure.','A curved boundary captures the main separation despite label noise.','Local regions follow individual labels, including occasional noisy labels.'];
   const accuracy=(data,predict)=>Math.round(100*mean(data.map(([x,y,z])=>+(predict(x,y)===z))));
@@ -131,14 +133,14 @@
     }).join('');
   }
   classifiers.forEach((predict,i)=>{
-    const {x,y,svg,labels}=cScale,nx=70,ny=46,dx=chartW/nx,dy=chartH/ny;
+    const {x,y,svg,labels,bottom,height}=cScale,nx=70,ny=70,dx=chartW/nx,dy=height/ny;
     let region='',edge='';
     if(predict.boundary){
       // The two logistic models have an explicit boundary x(y).
       const points=range(101,j=>{const v=1-2*j/100;return [f(x(predict.boundary(v))),f(y(v))];});
       edge='M'+points.map(p=>p.join(' ')).join('L');
       const side=predict.positiveRight?R:L;
-      region=edge+'L'+side+' '+B+'V'+T+'Z';
+      region=edge+'L'+side+' '+bottom+'V'+T+'Z';
     }else{
       // Approximate the 1-NN regions and their edges on the same prediction grid.
       const cells=range(ny,j=>range(nx,k=>predict(-1+2*(k+.5)/nx,1-2*(j+.5)/ny)));
@@ -150,13 +152,13 @@
       }
     }
     const tr=accuracy(classTrain,predict),val=accuracy(classVal,predict),id='fit-class-clip-'+i;
-    const plot=svg+'<defs><clipPath id="'+id+'"><rect x="'+L+'" y="'+T+'" width="'+chartW+'" height="'+chartH+'"/></clipPath></defs>'+
-      '<g clip-path="url(#'+id+')"><rect x="'+L+'" y="'+T+'" width="'+chartW+'" height="'+chartH+'" fill="#eaf1fa"/>'+
+    const plot=svg+'<defs><clipPath id="'+id+'"><rect x="'+L+'" y="'+T+'" width="'+chartW+'" height="'+height+'"/></clipPath></defs>'+
+      '<g clip-path="url(#'+id+')"><rect x="'+L+'" y="'+T+'" width="'+chartW+'" height="'+height+'" fill="#eaf1fa"/>'+
       '<path d="'+region+'" fill="#fbe9e7"/><path d="'+edge+'" fill="none" stroke="'+ink+'" stroke-width="1.65"/>'+
       classMarks(classTrain,false)+'<g class="fit-validation-points">'+classMarks(classVal,true)+'</g></g>'+labels;
     card('classification',i,cNames[i],cDescriptions[i],
       'Accuracy: <strong>'+tr+'%</strong> train · <strong>'+val+'%</strong> validation',plot,
-      names[i]+' classification. '+cNames[i]+'. Training accuracy '+tr+'%, validation accuracy '+val+'%.');
+      names[i]+' classification. '+cNames[i]+'. Training accuracy '+tr+'%, validation accuracy '+val+'%.',bottom+42);
   });
 
   // Illustrative loss trajectories, not claims about a trained neural network.
