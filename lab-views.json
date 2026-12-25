@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-24T23:36:50+00:00",
+  "updated": "2026-12-25T06:28:39+00:00",
   "views": {
     "intelligence": 154,
     "data-splitting": 84,
@@ -7,7 +7,7 @@
     "linear-regression": 100,
     "logistic-regression": 86,
     "bayesian-learning": 73,
-    "classification-evaluation": 83,
+    "classification-evaluation": 84,
     "regularisation": 75,
     "decision-trees": 73,
     "ensemble-learning": 64,
