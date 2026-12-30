@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-30T17:47:34+00:00",
+  "updated": "2026-12-30T23:46:59+00:00",
   "views": {
     "intelligence": 154,
     "data-splitting": 84,
@@ -9,9 +9,9 @@
     "bayesian-learning": 73,
     "classification-evaluation": 95,
     "regularisation": 76,
-    "decision-trees": 73,
+    "decision-trees": 74,
     "ensemble-learning": 64,
-    "svm": 90,
+    "svm": 91,
     "gaussian-processes": 0,
     "clustering": 90,
     "probabilistic-clustering": 1,
