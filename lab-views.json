@@ -1,14 +1,14 @@
 {
-  "updated": "2026-12-30T09:34:38+00:00",
+  "updated": "2026-12-30T17:47:34+00:00",
   "views": {
     "intelligence": 154,
     "data-splitting": 84,
-    "knn": 230,
+    "knn": 232,
     "linear-regression": 100,
     "logistic-regression": 86,
     "bayesian-learning": 73,
-    "classification-evaluation": 93,
-    "regularisation": 75,
+    "classification-evaluation": 95,
+    "regularisation": 76,
     "decision-trees": 73,
     "ensemble-learning": 64,
     "svm": 90,
